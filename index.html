@@ -30,11 +30,10 @@
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL PENGATURAN AI & SINKRONISASI CLOUD (PERSIS SEPERTI REFERENSI)   -->
+  <!-- MODAL PENGATURAN AI & SINKRONISASI CLOUD                              -->
   <!-- ===================================================================== -->
   <div id="cloud-settings-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-[32px] max-w-lg w-full p-7 sm:p-8 shadow-2xl relative animate-pop">
-      <!-- Header Modal -->
       <div class="flex items-center justify-between mb-6">
         <h3 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
           Pengaturan AI & Sinkronisasi Cloud
@@ -44,9 +43,7 @@
         </button>
       </div>
 
-      <!-- Form Pengaturan -->
       <form id="cloud-settings-form" class="space-y-5">
-        <!-- Input 1: Groq API Key -->
         <div>
           <label for="modal-groq-apikey" class="block text-xs sm:text-sm font-extrabold text-slate-700 mb-2">
             Groq API Key (Opsional - Llama 3.3)
@@ -62,7 +59,6 @@
           </p>
         </div>
 
-        <!-- Input 2: Konfigurasi Firebase JSON -->
         <div>
           <label for="modal-firebase-json" class="block text-xs sm:text-sm font-extrabold text-slate-700 mb-2">
             Konfigurasi Firebase JSON (Opsional)
@@ -78,7 +74,6 @@
           </p>
         </div>
 
-        <!-- Tombol Simpan Pengaturan -->
         <div class="pt-2">
           <button
             type="submit"
@@ -150,7 +145,7 @@
             <input type="text" id="new-teacher-class" required placeholder="Contoh: Kelas 5A" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 outline-none text-sm font-bold" />
           </div>
           <div>
-            <label class="block text-xs font-extrabold text-slate-700 mb-1">Token Kelas</label>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">Kode Dasar Token</label>
             <input type="text" id="new-teacher-token" required placeholder="KLS5A" class="w-full px-4 py-2.5 rounded-xl border-2 border-amber-300 bg-amber-50 outline-none text-sm font-black uppercase text-center" />
           </div>
         </div>
@@ -232,7 +227,7 @@
             </span>
           </div>
           <p class="text-[11px] font-semibold text-slate-500 hidden sm:block">
-            Sinkronisasi Firebase Cloud • Groq AI • Proktor Real-Time
+            Sinkronisasi Firebase Cloud • Groq AI • Token Dinamis
           </p>
         </div>
       </button>
@@ -248,7 +243,6 @@
         <button data-nav="proctor" class="nav-item flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-slate-600 hover:text-emerald-700">
           <span id="nav-proctor-icon"><i data-lucide="lock" class="w-3.5 h-3.5 text-rose-500"></i></span><span>Proktor</span>
         </button>
-        <!-- Tombol Buka Modal Pengaturan AI & Sinkronisasi Cloud -->
         <button type="button" id="btn-open-cloud-settings-nav" title="Pengaturan AI & Sinkronisasi Cloud" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition-all">
           <i data-lucide="settings" class="w-4 h-4"></i>
           <span class="hidden md:inline">AI & Cloud</span>
@@ -268,13 +262,13 @@
         <div class="relative z-10 max-w-3xl space-y-4">
           <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-amber-200 border border-white/20">
             <i data-lucide="sparkles" class="w-4 h-4"></i>
-            <span>Ditenagai Groq AI (Llama 3.3) & Firebase Cloud Real-Time</span>
+            <span>Groq AI (Llama 3.3) • Firebase Cloud • Token Dinamis Otomatis</span>
           </div>
           <h2 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
             Portal Ujian Digital <span class="text-amber-300">CAT Ceria Kids</span>
           </h2>
           <p class="text-sky-100 text-sm sm:text-base leading-relaxed">
-            Atur <strong>Groq API Key & Konfigurasi Firebase JSON</strong> sekali klik, buat soal otomatis hingga 100 butir, dan anak-anak langsung dapat mengerjakan ujian di perangkat mereka secara otomatis.
+            Dilengkapi keamanan <strong>Token Dinamis</strong> yang berganti otomatis setiap beberapa menit agar siswa hanya dapat masuk saat ujian berlangsung di kelas.
           </p>
           <div class="pt-1 flex flex-wrap items-center gap-3">
             <button type="button" id="btn-home-open-settings" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-white text-indigo-900 hover:bg-amber-300 font-black text-xs sm:text-sm shadow-md transition-all">
@@ -299,7 +293,7 @@
             <div>
               <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 bg-amber-50 px-3 py-1 rounded-full">Mode Anak / Siswa</span>
               <h3 class="text-xl font-black text-slate-800 mt-2">Mulai Mengerjakan Ujian</h3>
-              <p class="text-sm text-slate-600 mt-2">Pilih kelas & gurumu, kerjakan soal Pilihan Ganda, Mencocokkan, Benar/Salah, dan Isian Singkat secara otomatis.</p>
+              <p class="text-sm text-slate-600 mt-2">Pilih kelas, masukkan token dari papan tulis guru, dan kerjakan soal interaktif dengan nyaman.</p>
             </div>
           </div>
           <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between text-amber-600 font-extrabold text-sm">
@@ -319,8 +313,8 @@
             </div>
             <div>
               <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 bg-sky-50 px-3 py-1 rounded-full">Panel Guru & AI</span>
-              <h3 class="text-xl font-black text-slate-800 mt-2">Bank Soal & Groq AI</h3>
-              <p class="text-sm text-slate-600 mt-2">Buat soal otomatis dengan Groq AI Llama 3.3 atau kelola soal manual untuk setiap kelas.</p>
+              <h3 class="text-xl font-black text-slate-800 mt-2">Bank Soal & Token Dinamis</h3>
+              <p class="text-sm text-slate-600 mt-2">Buat soal dengan Groq AI Llama 3.3, atur interval rotasi token otomatis, dan tampilkan token ke siswa.</p>
             </div>
           </div>
           <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between text-sky-600 font-extrabold text-sm">
@@ -341,7 +335,7 @@
             <div>
               <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">Ruang Pengawas Live</span>
               <h3 class="text-xl font-black text-slate-800 mt-2">Dashboard Proktor Terpadu</h3>
-              <p class="text-sm text-slate-600 mt-2">Pantau progres siswa secara real-time lintas perangkat, buka kunci pelanggaran, dan ekspor CSV.</p>
+              <p class="text-sm text-slate-600 mt-2">Pantau token aktif tiap kelas secara real-time, buka kunci pelanggaran siswa, dan ekspor nilai CSV.</p>
             </div>
           </div>
           <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between text-emerald-700 font-extrabold text-sm">
@@ -360,7 +354,7 @@
               <i data-lucide="award" class="w-9 h-9"></i>
             </div>
             <h2 class="text-2xl sm:text-3xl font-black tracking-tight">Halo, Juara Cilik!</h2>
-            <p class="text-sm font-bold text-amber-900/80 mt-1">Pilih kelas & gurumu di bawah ini untuk langsung mengerjakan soal</p>
+            <p class="text-sm font-bold text-amber-900/80 mt-1">Pilih kelas & masukkan token dari gurumu untuk mulai</p>
           </div>
 
           <form id="student-login-form" class="p-6 sm:p-8 space-y-5">
@@ -389,12 +383,19 @@
             </div>
 
             <div>
-              <label class="block text-sm font-extrabold text-slate-700 mb-1.5">Token Ujian Kelas</label>
-              <input type="text" id="student-token-input" required placeholder="Masukkan kode token..." class="w-full px-4 py-3.5 rounded-2xl border-2 border-amber-300 bg-amber-50/50 outline-none text-lg font-black tracking-widest text-center text-amber-900 uppercase" />
-              <p class="text-xs text-slate-500 mt-1.5 text-center">Token kelas terpilih: <strong id="login-token-hint" class="text-sky-700">KLS1A</strong></p>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="block text-sm font-extrabold text-slate-700">Token Ujian Kelas</label>
+                <span id="login-token-mode-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-100 text-indigo-800">
+                  <i data-lucide="refresh-cw" class="w-3 h-3"></i> Token Dinamis
+                </span>
+              </div>
+              <input type="text" id="student-token-input" required placeholder="Ketik token dari guru..." class="w-full px-4 py-3.5 rounded-2xl border-2 border-amber-300 bg-amber-50/50 outline-none text-xl font-black tracking-widest text-center text-amber-900 uppercase" />
+              <p id="login-token-helper" class="text-xs text-slate-500 mt-1.5 text-center">
+                Minta kode token terbaru yang tampil di layar Guru / Proktor.
+              </p>
             </div>
 
-            <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 text-white font-black text-lg shadow-lg flex items-center justify-center gap-2">
+            <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 text-white font-black text-lg shadow-lg flex items-center justify-center gap-2 hover:brightness-105 transition-all">
               <i data-lucide="play" class="w-6 h-6 fill-current"></i><span>MULAI UJIAN SEKARANG</span>
             </button>
           </form>
@@ -418,7 +419,7 @@
             <div id="exam-timer-box" class="flex items-center gap-2 px-4 py-2.5 rounded-2xl font-black text-lg sm:text-xl border-2 bg-sky-50 border-sky-200 text-sky-800">
               <i data-lucide="clock" class="w-5 h-5"></i><span id="exam-timer-text">15:00</span>
             </div>
-            <button id="btn-header-finish" class="px-4 py-2.5 rounded-2xl bg-emerald-500 text-white font-black text-xs sm:text-sm">Selesai Ujian</button>
+            <button id="btn-header-finish" class="px-4 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs sm:text-sm">Selesai Ujian</button>
           </div>
         </div>
 
@@ -438,13 +439,13 @@
             </div>
 
             <div class="pt-8 mt-8 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-              <button type="button" id="btn-prev-question" class="flex items-center gap-2 px-5 py-3 rounded-2xl bg-slate-100 text-slate-700 font-extrabold text-sm">
+              <button type="button" id="btn-prev-question" class="flex items-center gap-2 px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-700 font-extrabold text-sm">
                 <i data-lucide="chevron-left" class="w-5 h-5"></i><span>Sebelumnya</span>
               </button>
               <button type="button" id="btn-doubt-question" class="flex items-center gap-2 px-5 py-3 rounded-2xl font-extrabold text-sm border-2 bg-amber-50 border-amber-200 text-amber-800">
                 <i data-lucide="flag" class="w-4 h-4"></i><span>Ragu-ragu</span>
               </button>
-              <button type="button" id="btn-next-question" class="flex items-center gap-2 px-6 py-3 rounded-2xl bg-sky-600 text-white font-extrabold text-sm">
+              <button type="button" id="btn-next-question" class="flex items-center gap-2 px-6 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm">
                 <span>Selanjutnya</span><i data-lucide="chevron-right" class="w-5 h-5"></i>
               </button>
             </div>
@@ -462,7 +463,7 @@
                 <div class="flex items-center gap-2.5"><span class="w-4 h-4 rounded-md bg-amber-400 inline-block"></span><span id="legend-doubt">Ragu-ragu (0)</span></div>
                 <div class="flex items-center gap-2.5"><span class="w-4 h-4 rounded-md bg-slate-200 inline-block"></span><span id="legend-unanswered">Belum Dijawab (0)</span></div>
               </div>
-              <button type="button" id="btn-sidebar-finish" class="w-full mt-5 py-3.5 px-4 rounded-2xl bg-emerald-50 text-emerald-700 border-2 border-emerald-200 font-black text-sm flex items-center justify-center gap-2">
+              <button type="button" id="btn-sidebar-finish" class="w-full mt-5 py-3.5 px-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-2 border-emerald-200 font-black text-sm flex items-center justify-center gap-2">
                 <i data-lucide="send" class="w-4 h-4"></i><span>Kumpulkan Jawaban</span>
               </button>
             </div>
@@ -536,21 +537,22 @@
             <select id="teacher-class-selector" class="flex-1 max-w-md px-4 py-2.5 rounded-xl border-2 border-sky-300 bg-white text-sm font-black text-slate-800"></select>
           </div>
           <div class="flex items-center gap-2">
-            <button type="button" id="btn-open-add-teacher" class="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-sky-600 text-white font-extrabold text-xs sm:text-sm">
+            <button type="button" id="btn-open-add-teacher" class="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm">
               <i data-lucide="user-plus" class="w-4 h-4"></i><span>+ Tambah Guru / Kelas</span>
             </button>
-            <button type="button" id="btn-delete-teacher-class" class="p-2.5 rounded-xl bg-rose-100 text-rose-700"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            <button type="button" id="btn-delete-teacher-class" title="Hapus Kelas Ini" class="p-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
           </div>
         </div>
       </div>
 
-      <!-- Form Pengaturan Ujian Kelas Terpilih & PIN -->
-      <div class="bg-white rounded-3xl p-6 shadow-md border border-sky-100">
-        <h3 class="text-base font-black text-slate-800 mb-4 flex items-center gap-2">
+      <!-- Form Pengaturan Ujian Kelas Terpilih & Token Dinamis -->
+      <div class="bg-white rounded-3xl p-6 shadow-md border border-sky-100 space-y-5">
+        <h3 class="text-base font-black text-slate-800 flex items-center gap-2">
           <span class="w-7 h-7 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-xs font-black">1</span>
-          Identitas Guru Kelas, Judul Ujian, Token & PIN Keamanan
+          Identitas Guru Kelas, Token Dinamis & PIN Keamanan
         </h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1.5">Nama Guru Wali Kelas</label>
             <input type="text" id="cfg-teacher-name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold" />
@@ -568,12 +570,64 @@
             <input type="number" min="1" max="240" id="cfg-exam-duration" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-black text-center" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1.5">Token Kelas</label>
-            <input type="text" id="cfg-exam-token" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-amber-300 bg-amber-50 text-sm font-black text-amber-900 text-center uppercase" />
-          </div>
-          <div>
             <label class="block text-xs font-bold text-rose-700 mb-1.5">PIN Admin Global</label>
             <input type="text" id="cfg-admin-pin" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-rose-300 bg-rose-50/70 text-sm font-black text-rose-900 text-center" />
+          </div>
+        </div>
+
+        <!-- PANEL TOKEN DINAMIS LIVE -->
+        <div class="bg-gradient-to-r from-amber-50 via-yellow-50 to-orange-50 border-2 border-amber-300 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="bg-white border-2 border-amber-400 rounded-2xl px-5 py-3 text-center shadow-sm min-w-[165px]">
+              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-amber-700">Token Aktif Saat Ini</span>
+              <span id="teacher-live-token-display" class="text-2xl sm:text-3xl font-black font-mono tracking-widest text-slate-900 select-all">------</span>
+              <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mt-2">
+                <div id="teacher-token-progress" class="h-full bg-amber-500 transition-all duration-500" style="width: 100%"></div>
+              </div>
+              <span id="teacher-token-countdown" class="block text-[11px] font-extrabold text-amber-800 mt-1">Berganti dalam 05:00</span>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[11px] font-black uppercase">Keamanan Token</span>
+                <button type="button" id="btn-copy-live-token" class="text-xs font-extrabold text-sky-700 hover:underline flex items-center gap-1">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin Token
+                </button>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed max-w-md">
+                Tampilkan token ini di papan tulis/proyektor kelas. Jika mode <strong>Dinamis</strong> aktif, token berganti otomatis sesuai interval waktu.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 shrink-0">
+            <div>
+              <label class="block text-[11px] font-extrabold text-slate-600 mb-1">Mode Token</label>
+              <select id="cfg-token-mode" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs font-black text-slate-800">
+                <option value="dynamic">Dinamis (Otomatis)</option>
+                <option value="static">Statis (Tetap)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-slate-600 mb-1">Interval Ganti</label>
+              <select id="cfg-token-interval" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs font-black text-slate-800">
+                <option value="1">Setiap 1 Menit</option>
+                <option value="2">Setiap 2 Menit</option>
+                <option value="3">Setiap 3 Menit</option>
+                <option value="5" selected>Setiap 5 Menit</option>
+                <option value="10">Setiap 10 Menit</option>
+                <option value="15">Setiap 15 Menit</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-slate-600 mb-1">Kode Dasar / Statis</label>
+              <div class="flex items-center gap-1">
+                <input type="text" id="cfg-exam-token" class="w-full px-2.5 py-2 rounded-xl border border-amber-300 bg-white text-xs font-black text-center uppercase" />
+                <button type="button" id="btn-rotate-token-now" title="Acak Token Sekarang" class="p-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-amber-950 font-black">
+                  <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -740,7 +794,6 @@
                 <button type="submit" id="btn-save-manual" class="flex-1 py-3 px-4 rounded-2xl bg-sky-600 text-white font-black text-sm shadow-md flex items-center justify-center gap-2">
                   <i data-lucide="plus" class="w-4 h-4"></i><span>Tambah ke Daftar Soal</span>
                 </button>
-                <button type="button" id="btn-cancel-edit" class="hidden py-3 px-4 rounded-2xl bg-slate-200 text-slate-700 font-bold text-sm">Batal</button>
               </div>
             </form>
           </div>
@@ -755,8 +808,8 @@
                 <span id="bank-soal-title">Bank Soal Kelas (0 / 100 Soal)</span>
               </h3>
               <div class="flex items-center gap-2">
-                <button id="btn-clear-all-questions" class="text-xs font-bold text-rose-600 px-3 py-1.5 rounded-xl hover:bg-rose-50">Kosongkan</button>
-                <button id="btn-reset-default-questions" class="text-xs font-bold text-sky-600 px-3 py-1.5 rounded-xl hover:bg-sky-50">Muat Contoh</button>
+                <button type="button" id="btn-clear-all-questions" class="text-xs font-bold text-rose-600 px-3 py-1.5 rounded-xl hover:bg-rose-50">Kosongkan</button>
+                <button type="button" id="btn-reset-default-questions" class="text-xs font-bold text-sky-600 px-3 py-1.5 rounded-xl hover:bg-sky-50">Muat Contoh</button>
               </div>
             </div>
 
@@ -816,6 +869,18 @@
             <i data-lucide="download" class="w-4 h-4"></i><span>Ekspor CSV</span>
           </button>
         </div>
+      </div>
+
+      <!-- Papan Token Dinamis Live Semua Kelas di Proktor -->
+      <div class="bg-white rounded-3xl p-5 shadow-sm border border-amber-200">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-xs font-black uppercase tracking-wider text-amber-800 flex items-center gap-1.5">
+            <i data-lucide="key-round" class="w-4 h-4 text-amber-600"></i>
+            <span>Token Aktif Live Per Kelas (Otomatis Diperbarui)</span>
+          </h3>
+          <span class="text-[11px] font-bold text-slate-400">Bagikan token di bawah kepada siswa yang siap ujian</span>
+        </div>
+        <div id="proctor-live-tokens-bar" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
       </div>
 
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -882,7 +947,7 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT UTAMA: MODAL CONFIG + GROQ AI + FIREBASE REALTIME SYNC     -->
+  <!-- JAVASCRIPT UTAMA: TOKEN DINAMIS + GROQ AI + FIREBASE REALTIME SYNC    -->
   <!-- ===================================================================== -->
   <script type="module">
     import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -926,6 +991,9 @@
           examTitle: 'Penilaian Harian Tematik & Berhitung Dasar',
           durationMinutes: 15,
           token: 'KLS1A',
+          tokenMode: 'dynamic',
+          tokenIntervalMinutes: 5,
+          tokenSalt: 101,
           questions: [
             {
               id: 'g1-q1',
@@ -969,20 +1037,17 @@
       ]
     };
 
-    // State Konfigurasi Eksternal (Groq + Firebase)
     let externalConfig = {
       groqApiKey: '',
       firebaseConfig: null
     };
 
-    // Variabel Firebase Aktif
     let db = null;
     let configDocRef = null;
     let logsDocRef = null;
     let sessionsColRef = null;
     let isFirebaseConnected = false;
 
-    // State Data Aplikasi
     let appData = JSON.parse(localStorage.getItem(LOCAL_KEYS.FALLBACK_DATA) || 'null') || JSON.parse(JSON.stringify(DEFAULT_APP_DATA));
     let sessionsData = JSON.parse(localStorage.getItem(LOCAL_KEYS.FALLBACK_SESSIONS) || '[]');
     let logsData = JSON.parse(localStorage.getItem(LOCAL_KEYS.FALLBACK_LOGS) || '[]');
@@ -1017,31 +1082,133 @@
     };
 
     let studentTimerInterval = null;
+    let lastViolationTimestamp = 0;
 
     // =========================================================================
-    // 1. PARSER & MODAL PENGATURAN AI & SINKRONISASI CLOUD (SUDAH DIPERBAIKI)
+    // 0. ENGINE TOKEN DINAMIS OTOMATIS (TOTP-STYLE DETERMINISTIC)
+    // =========================================================================
+    function computeDynamicTokenFromSeed(seedStr, windowIndex) {
+      // Karakter mudah dibaca anak-anak (tanpa O, 0, I, 1 agar tidak tertukar)
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const input = `${seedStr}::${windowIndex}`;
+      let h1 = 0x811c9dc5;
+      let h2 = 0x1b873593;
+      for (let i = 0; i < input.length; i++) {
+        const ch = input.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 ^= (ch + i * 17);
+        h2 = Math.imul(h2, 0x85ebca6b);
+      }
+      let combined = ((h1 >>> 0) * 4294967296) + (h2 >>> 0);
+      let code = '';
+      for (let i = 0; i < 6; i++) {
+        code += chars[combined % chars.length];
+        combined = Math.floor(combined / chars.length) + ((h1 >>> (i * 3)) & 0xff);
+      }
+      return code;
+    }
+
+    function getTeacherTokenState(teacher, nowMs = Date.now()) {
+      const mode = teacher.tokenMode || 'dynamic';
+      const baseSeed = `${teacher.id}-${teacher.token || 'KLS'}-${teacher.tokenSalt || 1}`;
+      if (mode === 'static') {
+        return {
+          mode: 'static',
+          currentToken: (teacher.token || 'KLS1A').toUpperCase(),
+          previousToken: null,
+          remainingSeconds: 0,
+          totalSeconds: 0,
+          progressPercent: 100
+        };
+      }
+
+      const intervalMinutes = Math.max(1, Number(teacher.tokenIntervalMinutes) || 5);
+      const intervalMs = intervalMinutes * 60 * 1000;
+      const currentWindow = Math.floor(nowMs / intervalMs);
+      const elapsedInWindow = nowMs % intervalMs;
+      const remainingSeconds = Math.max(1, Math.ceil((intervalMs - elapsedInWindow) / 1000));
+      const totalSeconds = intervalMinutes * 60;
+
+      return {
+        mode: 'dynamic',
+        currentToken: computeDynamicTokenFromSeed(baseSeed, currentWindow),
+        previousToken: elapsedInWindow <= 20000 ? computeDynamicTokenFromSeed(baseSeed, currentWindow - 1) : null,
+        remainingSeconds,
+        totalSeconds,
+        progressPercent: Math.max(0, Math.min(100, (remainingSeconds / totalSeconds) * 100)),
+        intervalMinutes
+      };
+    }
+
+    function verifyStudentToken(teacher, enteredToken) {
+      const clean = (enteredToken || '').trim().toUpperCase();
+      if (!clean) return false;
+      const state = getTeacherTokenState(teacher);
+      if (clean === state.currentToken) return true;
+      // Grace period 20 detik pertama setelah token berganti
+      if (state.previousToken && clean === state.previousToken) return true;
+      return false;
+    }
+
+    function updateDynamicTokenTickers() {
+      const now = Date.now();
+      if (activeView === 'teacher') {
+        const teacher = getActiveTeacher();
+        const tState = getTeacherTokenState(teacher, now);
+        const tokenEl = document.getElementById('teacher-live-token-display');
+        const progEl = document.getElementById('teacher-token-progress');
+        const countEl = document.getElementById('teacher-token-countdown');
+
+        if (tokenEl) tokenEl.textContent = tState.currentToken;
+        if (tState.mode === 'dynamic') {
+          if (progEl) progEl.style.width = `${tState.progressPercent}%`;
+          if (countEl) countEl.textContent = `Berganti otomatis dalam ${formatTime(tState.remainingSeconds)}`;
+        } else {
+          if (progEl) progEl.style.width = '100%';
+          if (countEl) countEl.textContent = 'Mode Statis (Tidak berganti otomatis)';
+        }
+      }
+
+      if (activeView === 'proctor') {
+        const bar = document.getElementById('proctor-live-tokens-bar');
+        if (bar) {
+          bar.innerHTML = appData.teachers.map((t) => {
+            const st = getTeacherTokenState(t, now);
+            return `
+              <div class="p-3 rounded-2xl bg-amber-50/80 border border-amber-200 flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-xs font-black text-slate-800">${escapeHtml(t.className)}</p>
+                  <p class="text-[11px] font-bold text-slate-500">${st.mode === 'dynamic' ? `Ganti dalam ${formatTime(st.remainingSeconds)}` : 'Token Statis'}</p>
+                </div>
+                <span class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 font-mono font-black text-sm tracking-widest text-amber-900 select-all shadow-xs">
+                  ${st.currentToken}
+                </span>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+    }
+
+    // =========================================================================
+    // 1. PARSER & MODAL PENGATURAN AI & SINKRONISASI CLOUD
     // =========================================================================
     function parseFirebaseConfigInput(rawText) {
       const cleaned = rawText.trim();
       if (!cleaned) return null;
-
-      // 1. Coba parse langsung jika sudah berupa JSON murni
       try {
         return JSON.parse(cleaned);
       } catch (_) {}
 
-      // 2. Ekstrak blok kurung kurawal { ... } dari salinan kode JS Firebase Console
       const match = cleaned.match(/\{[\s\S]*\}/);
       if (!match) {
         throw new Error("Tidak ditemukan objek { ... } pada konfigurasi Firebase.");
       }
 
       try {
-        // Evaluasi aman khusus objek literal JS (menangani key tanpa tanda kutip, kutip satu, dan trailing comma)
         const obj = Function('"use strict"; return (' + match[0] + ')')();
-        if (obj && typeof obj === 'object') {
-          return obj;
-        }
+        if (obj && typeof obj === 'object') return obj;
       } catch (e) {
         throw new Error("Format konfigurasi Firebase tidak valid. Pastikan salin mulai dari { sampai }.");
       }
@@ -1062,7 +1229,6 @@
     }
 
     async function loadExternalConfigOnBoot() {
-      // 1. Cek jika link dibuka dengan parameter ?fb=... (Auto-Sync untuk anak-anak!)
       const params = new URLSearchParams(window.location.search);
       const urlFb = params.get('fb');
       let openedViaStudentAutoLink = false;
@@ -1082,7 +1248,6 @@
         }
       }
 
-      // 2. Muat dari localStorage
       try {
         const stored = JSON.parse(localStorage.getItem(LOCAL_KEYS.EXT_CONFIG) || 'null');
         if (stored) {
@@ -1097,12 +1262,11 @@
 
       updateAIModeBanner();
 
-      // 3. Hubungkan ke Firebase jika tersedia
       if (externalConfig.firebaseConfig && externalConfig.firebaseConfig.apiKey) {
         await connectToFirebase(externalConfig.firebaseConfig);
         if (openedViaStudentAutoLink) {
           switchView('student');
-          showToast('Terhubung otomatis ke kelas! Silakan isi nama & mulai ujian.', 'success');
+          showToast('Terhubung otomatis ke kelas! Silakan isi nama & token dari guru.', 'success');
         }
       } else {
         updateCloudBadge(false);
@@ -1120,7 +1284,6 @@
         logsDocRef = doc(db, "cat_ceria_data", "proctor_logs");
         sessionsColRef = collection(db, "cat_ceria_sessions");
 
-        // Cek apakah dokumen cloud sudah ada; jika belum, unggah data lokal saat ini
         const snap = await getDoc(configDocRef);
         if (!snap.exists()) {
           await setDoc(configDocRef, appData);
@@ -1129,7 +1292,6 @@
           appData = snap.data();
         }
 
-        // Listener Real-time Paket Soal & Kelas (Otomatis muncul di perangkat anak-anak!)
         onSnapshot(configDocRef, (docSnap) => {
           if (docSnap.exists()) {
             const incoming = docSnap.data();
@@ -1143,7 +1305,6 @@
           }
         });
 
-        // Listener Real-time Sesi Ujian Siswa
         onSnapshot(sessionsColRef, (querySnap) => {
           const list = [];
           querySnap.forEach((d) => list.push(d.data()));
@@ -1153,7 +1314,6 @@
           refreshAllUI();
         });
 
-        // Listener Real-time Log Aktivitas
         onSnapshot(logsDocRef, (docSnap) => {
           if (docSnap.exists()) {
             logsData = docSnap.data().items || [];
@@ -1286,7 +1446,7 @@
     }
 
     // =========================================================================
-    // 3. GENERATOR SOAL (GROQ LLAMA 3.3 JIKA ADA KEY, FALLBACK TEMPLATE JIKA KOSONG)
+    // 3. GENERATOR SOAL (GROQ LLAMA 3.3 / FALLBACK TEMPLATE)
     // =========================================================================
     function generateFallbackTemplateQuestions(topic, qType, grade, cognitiveMode, count) {
       const cleanTopic = topic.trim() || 'Pengetahuan Umum';
@@ -1495,8 +1655,49 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
     }
 
     // =========================================================================
-    // 4. UI HELPERS, UJIAN SISWA, PANEL GURU & PROKTOR
+    // 4. ANTI-CHEATING & UI HELPERS
     // =========================================================================
+    async function triggerStudentViolation(reason) {
+      if (activeView !== 'student' || studentState.stage !== 'exam' || studentState.isLocked) return;
+      const now = Date.now();
+      if (now - lastViolationTimestamp < 2500) return;
+      lastViolationTimestamp = now;
+
+      studentState.violations += 1;
+      const teacher = getTeacherById(studentState.teacherId);
+      const badge = document.getElementById('exam-violation-badge');
+      const badgeTxt = document.getElementById('exam-violation-text');
+
+      if (badge && badgeTxt) {
+        badgeTxt.textContent = `Pelanggaran: ${studentState.violations}/3`;
+        badge.className = 'hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-extrabold border bg-rose-50 border-rose-300 text-rose-700';
+      }
+
+      if (studentState.violations >= 3) {
+        studentState.isLocked = true;
+        document.getElementById('cheating-warning-modal').classList.add('hidden');
+        document.getElementById('student-locked-overlay').classList.remove('hidden');
+        await upsertStudentSession({
+          id: studentState.sessionId,
+          status: 'locked',
+          violations: studentState.violations,
+          remainingSeconds: studentState.remainingSeconds
+        });
+        await addLog(`${studentState.name} (${teacher.className})`, `TERKUNCI (3x pelanggaran: ${reason})`, 'danger');
+      } else {
+        document.getElementById('warning-reason-text').textContent = reason;
+        document.getElementById('warning-count-badge').textContent = `Peringatan ke-${studentState.violations} dari 3`;
+        document.getElementById('cheating-warning-modal').classList.remove('hidden');
+        await upsertStudentSession({
+          id: studentState.sessionId,
+          violations: studentState.violations,
+          remainingSeconds: studentState.remainingSeconds
+        });
+        await addLog(`${studentState.name} (${teacher.className})`, `Peringatan ${studentState.violations}/3: ${reason}`, 'warning');
+      }
+      lucide.createIcons();
+    }
+
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
       const colors = {
@@ -1570,6 +1771,7 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
       });
       updateNavbarUI();
       refreshAllUI();
+      updateDynamicTokenTickers();
       lucide.createIcons();
     }
 
@@ -1600,14 +1802,19 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
     }
 
     function renderHomeView() {
-      document.getElementById('home-classes-pills').innerHTML = appData.teachers.map((t) => `
-        <div class="bg-white/15 backdrop-blur-md px-3.5 py-2 rounded-2xl border border-white/25 flex items-center gap-2">
-          <span class="font-black text-amber-300">${escapeHtml(t.className)}</span>
-          <span class="text-sky-100">• ${escapeHtml(t.teacherName)}</span>
-          <span class="bg-amber-400 text-amber-950 px-2 py-0.5 rounded-lg font-black text-[11px]">${escapeHtml(t.token)}</span>
-          <span class="text-white/80 font-bold">(${t.questions.length} Soal)</span>
-        </div>
-      `).join('');
+      document.getElementById('home-classes-pills').innerHTML = appData.teachers.map((t) => {
+        const isDyn = (t.tokenMode || 'dynamic') === 'dynamic';
+        return `
+          <div class="bg-white/15 backdrop-blur-md px-3.5 py-2 rounded-2xl border border-white/25 flex items-center gap-2">
+            <span class="font-black text-amber-300">${escapeHtml(t.className)}</span>
+            <span class="text-sky-100">• ${escapeHtml(t.teacherName)}</span>
+            <span class="bg-amber-400 text-amber-950 px-2 py-0.5 rounded-lg font-black text-[11px]">
+              ${isDyn ? `Token Dinamis (${t.tokenIntervalMinutes || 5}m)` : escapeHtml(t.token)}
+            </span>
+            <span class="text-white/80 font-bold">(${t.questions.length} Soal)</span>
+          </div>
+        `;
+      }).join('');
       document.getElementById('home-teacher-count').textContent = `Kelola ${appData.teachers.length} Ruang Guru Kelas`;
       const activeCount = sessionsData.filter((s) => s.status === 'active').length;
       document.getElementById('home-proctor-count').textContent = `Pantau (${activeCount} Aktif)`;
@@ -1633,14 +1840,29 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
 
     function updateStudentLoginCardInfo() {
       const teacher = getTeacherById(document.getElementById('student-class-select').value);
+      const isDyn = (teacher.tokenMode || 'dynamic') === 'dynamic';
       document.getElementById('login-exam-subject').textContent = `${teacher.className} • ${teacher.teacherName}`;
       document.getElementById('login-exam-title').textContent = teacher.examTitle;
       document.getElementById('login-exam-duration').textContent = `${teacher.durationMinutes} Menit • ${teacher.questions.length} Soal`;
-      document.getElementById('login-token-hint').textContent = teacher.token;
+
+      const modeBadge = document.getElementById('login-token-mode-badge');
+      const helperEl = document.getElementById('login-token-helper');
+      if (isDyn) {
+        modeBadge.innerHTML = `<i data-lucide="refresh-cw" class="w-3 h-3"></i> Dinamis (Ganti tiap ${teacher.tokenIntervalMinutes || 5} mnt)`;
+        helperEl.textContent = `Minta kode token terbaru yang tampil di layar Guru / Proktor.`;
+      } else {
+        modeBadge.innerHTML = `<i data-lucide="key-round" class="w-3 h-3"></i> Token Kelas`;
+        helperEl.textContent = `Masukkan kode token kelas yang diberikan gurumu.`;
+      }
+      lucide.createIcons();
     }
 
     async function startStudentExam(teacherId, name, absen) {
       const teacher = getTeacherById(teacherId);
+      if (!teacher.questions || teacher.questions.length === 0) {
+        showToast('Paket soal kelas ini masih kosong! Hubungi guru terlebih dahulu.', 'warning');
+        return;
+      }
       const totalSec = teacher.durationMinutes * 60;
       const newId = 'student-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5);
       const shuffledMap = {};
@@ -1815,7 +2037,9 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
         navGrid.appendChild(b);
       });
       const ansCount = countStudentAnsweredQuestions(questions);
+      const doubtCount = Object.values(studentState.doubtful).filter(Boolean).length;
       document.getElementById('legend-answered').textContent = `Sudah Dijawab (${ansCount})`;
+      document.getElementById('legend-doubt').textContent = `Ragu-ragu (${doubtCount})`;
       document.getElementById('legend-unanswered').textContent = `Belum Dijawab (${totalQ - ansCount})`;
     }
 
@@ -1913,12 +2137,23 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
       document.getElementById('cfg-exam-title').value = teacher.examTitle;
       document.getElementById('cfg-exam-duration').value = teacher.durationMinutes;
       document.getElementById('cfg-exam-token').value = teacher.token;
+      document.getElementById('cfg-token-mode').value = teacher.tokenMode || 'dynamic';
+      document.getElementById('cfg-token-interval').value = String(teacher.tokenIntervalMinutes || 5);
       document.getElementById('cfg-admin-pin').value = appData.adminPin || '123456';
 
       const totalQ = teacher.questions.length;
       document.getElementById('bank-soal-title').textContent = `Bank Soal ${teacher.className} (${totalQ} / 100 Soal)`;
       document.getElementById('capacity-label').textContent = `${totalQ} / 100 Soal`;
       document.getElementById('capacity-bar').style.width = `${Math.min(100, totalQ)}%`;
+
+      const lotsCount = teacher.questions.filter((q) => (q.cognitiveLevel || 'MOTS') === 'LOTS').length;
+      const motsCount = teacher.questions.filter((q) => (q.cognitiveLevel || 'MOTS') === 'MOTS').length;
+      const hotsCount = teacher.questions.filter((q) => (q.cognitiveLevel || 'MOTS') === 'HOTS').length;
+      document.getElementById('cognitive-summary-badges').innerHTML = `
+        <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">LOTS: ${lotsCount}</span>
+        <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">MOTS: ${motsCount}</span>
+        <span class="px-2 py-0.5 rounded-md bg-fuchsia-100 text-fuchsia-900">HOTS: ${hotsCount}</span>
+      `;
 
       const listEl = document.getElementById('teacher-questions-list');
       const filtered = teacher.questions
@@ -1949,6 +2184,7 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
           </div>`;
         }).join('');
       }
+      updateDynamicTokenTickers();
       lucide.createIcons();
     }
 
@@ -1973,8 +2209,9 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
             <td class="py-3 px-3 text-xs font-extrabold">${s.answeredCount}/${s.totalQuestions} Soal</td>
             <td class="py-3 px-3 text-xs font-black">${s.status === 'finished' ? `Nilai: ${s.score}` : formatTime(s.remainingSeconds)}</td>
             <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${s.status === 'locked' ? 'bg-rose-100 text-rose-800' : s.status === 'finished' ? 'bg-emerald-100 text-emerald-800' : 'bg-sky-100 text-sky-800'}">${s.status}</span></td>
-            <td class="py-3 px-3 text-right">
+            <td class="py-3 px-3 text-right space-x-1">
               ${s.status === 'locked' ? `<button type="button" data-proctor-action="unlock" data-sid="${s.id}" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">Buka Kunci</button>` : ''}
+              ${s.status === 'active' ? `<button type="button" data-proctor-action="add_time" data-sid="${s.id}" class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-700 text-xs font-extrabold">+5m</button>` : ''}
               ${s.status === 'active' ? `<button type="button" data-proctor-action="force_finish" data-sid="${s.id}" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-extrabold">Selesaikan</button>` : ''}
             </td>
           </tr>
@@ -1987,6 +2224,7 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
           <p class="text-slate-600 mt-1">${escapeHtml(l.message)}</p>
         </div>
       `).join('');
+      updateDynamicTokenTickers();
       lucide.createIcons();
     }
 
@@ -2005,13 +2243,26 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
       refreshAllUI();
       lucide.createIcons();
 
-      // Buka & Tutup Modal "Pengaturan AI & Sinkronisasi Cloud"
+      // Interval 1 detik untuk menghitung mundur token dinamis secara real-time
+      setInterval(updateDynamicTokenTickers, 1000);
+
+      // Anti-cheating listener (pindah tab / kehilangan fokus)
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) triggerStudentViolation('Siswa membuka tab atau aplikasi lain');
+      });
+      window.addEventListener('blur', () => {
+        triggerStudentViolation('Jendela ujian kehilangan fokus layar');
+      });
+      document.getElementById('btn-acknowledge-warning').onclick = () => {
+        document.getElementById('cheating-warning-modal').classList.add('hidden');
+      };
+
+      // Modal Pengaturan AI & Sinkronisasi Cloud
       document.getElementById('btn-open-cloud-settings-nav').onclick = openCloudSettingsModal;
       document.getElementById('btn-home-open-settings').onclick = openCloudSettingsModal;
       document.getElementById('btn-teacher-open-settings').onclick = openCloudSettingsModal;
       document.getElementById('btn-close-cloud-settings').onclick = closeCloudSettingsModal;
 
-      // Simpan Pengaturan dari Modal (Dengan try...finally agar tombol tidak pernah macet)
       document.getElementById('cloud-settings-form').onsubmit = async (e) => {
         e.preventDefault();
         const groqKey = document.getElementById('modal-groq-apikey').value.trim();
@@ -2037,10 +2288,7 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
         lucide.createIcons();
 
         try {
-          externalConfig = {
-            groqApiKey: groqKey,
-            firebaseConfig: parsedFb
-          };
+          externalConfig = { groqApiKey: groqKey, firebaseConfig: parsedFb };
           localStorage.setItem(LOCAL_KEYS.EXT_CONFIG, JSON.stringify(externalConfig));
           updateAIModeBanner();
 
@@ -2051,18 +2299,13 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
               showToast('Groq API & Firebase Cloud berhasil disimpan dan terhubung!', 'success');
             } else {
               closeCloudSettingsModal();
-              showToast('Groq API tersimpan di perangkat, namun koneksi Firebase gagal (cek Rules/internet).', 'warning');
+              showToast('Groq API tersimpan di perangkat, namun koneksi Firebase gagal.', 'warning');
             }
           } else {
             isFirebaseConnected = false;
             updateCloudBadge(false);
             closeCloudSettingsModal();
-            showToast(
-              groqKey
-                ? 'Groq API Key berhasil disimpan! (Mode Lokal)'
-                : 'Pengaturan disimpan (Template Bawaan & Mode Lokal).',
-              'success'
-            );
+            showToast(groqKey ? 'Groq API Key berhasil disimpan!' : 'Pengaturan disimpan.', 'success');
           }
         } finally {
           submitBtn.disabled = false;
@@ -2096,7 +2339,7 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
         }
       };
 
-      // Login & Ujian Siswa
+      // Login & Ujian Siswa (Validasi Token Dinamis / Statis)
       document.getElementById('student-class-select').onchange = updateStudentLoginCardInfo;
       document.getElementById('student-login-form').onsubmit = (e) => {
         e.preventDefault();
@@ -2105,8 +2348,9 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
         const name = document.getElementById('student-name-input').value.trim();
         const absen = document.getElementById('student-absen-input').value.trim();
         const token = document.getElementById('student-token-input').value.trim().toUpperCase();
-        if (token !== teacher.token.toUpperCase()) {
-          showToast(`Token kelas salah! Token untuk ${teacher.className} adalah "${teacher.token}".`, 'error');
+
+        if (!verifyStudentToken(teacher, token)) {
+          showToast(`Token salah atau sudah kedaluwarsa! Cek token terbaru di layar gurumu.`, 'error');
           return;
         }
         startStudentExam(teacherId, name, absen);
@@ -2131,11 +2375,43 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
       document.getElementById('btn-toggle-review').onclick = () => { studentState.showReview = !studentState.showReview; renderStudentResult(); };
       document.getElementById('btn-result-home').onclick = () => { studentState.stage = 'login'; switchView('home'); };
 
-      // Panel Guru
+      // Panel Guru & Kontrol Token Dinamis
       document.getElementById('teacher-class-selector').onchange = (e) => {
         appData.activeTeacherId = e.target.value;
         renderTeacherPanel();
       };
+
+      document.getElementById('cfg-token-mode').onchange = async (e) => {
+        const teacher = getActiveTeacher();
+        teacher.tokenMode = e.target.value;
+        await saveAppData();
+        updateDynamicTokenTickers();
+        showToast(`Mode token diubah menjadi ${e.target.value === 'dynamic' ? 'Dinamis (Otomatis)' : 'Statis'}.`, 'info');
+      };
+
+      document.getElementById('cfg-token-interval').onchange = async (e) => {
+        const teacher = getActiveTeacher();
+        teacher.tokenIntervalMinutes = parseInt(e.target.value, 10) || 5;
+        await saveAppData();
+        updateDynamicTokenTickers();
+        showToast(`Interval pergantian token diatur ke ${teacher.tokenIntervalMinutes} menit.`, 'info');
+      };
+
+      document.getElementById('btn-rotate-token-now').onclick = async () => {
+        const teacher = getActiveTeacher();
+        teacher.tokenSalt = (teacher.tokenSalt || 1) + Math.floor(Math.random() * 900) + 10;
+        await saveAppData();
+        updateDynamicTokenTickers();
+        showToast('Token kelas berhasil diacak ulang sekarang!', 'success');
+      };
+
+      document.getElementById('btn-copy-live-token').onclick = () => {
+        const current = document.getElementById('teacher-live-token-display').textContent;
+        navigator.clipboard.writeText(current).then(() => {
+          showToast(`Token "${current}" disalin ke clipboard!`, 'success');
+        });
+      };
+
       document.getElementById('btn-teacher-save-settings').onclick = async () => {
         const teacher = getActiveTeacher();
         teacher.teacherName = document.getElementById('cfg-teacher-name').value.trim() || teacher.teacherName;
@@ -2143,12 +2419,57 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
         teacher.examTitle = document.getElementById('cfg-exam-title').value.trim() || teacher.examTitle;
         teacher.durationMinutes = Math.max(1, parseInt(document.getElementById('cfg-exam-duration').value, 10) || 15);
         teacher.token = (document.getElementById('cfg-exam-token').value.trim() || 'KLS1A').toUpperCase();
+        teacher.tokenMode = document.getElementById('cfg-token-mode').value;
+        teacher.tokenIntervalMinutes = parseInt(document.getElementById('cfg-token-interval').value, 10) || 5;
         appData.adminPin = document.getElementById('cfg-admin-pin').value.trim() || '123456';
         await saveAppData();
-        showToast('Paket kelas berhasil disimpan & disinkronkan!', 'success');
+        showToast('Paket kelas & pengaturan token berhasil disimpan!', 'success');
       };
 
-      // Tambah Kelas Baru
+      // Pratinjau Soal Modal
+      document.getElementById('btn-teacher-preview').onclick = () => {
+        const teacher = getActiveTeacher();
+        document.getElementById('preview-subtitle').textContent = `${teacher.className} • ${teacher.examTitle} (${teacher.questions.length} Soal)`;
+        const letters = ['A', 'B', 'C', 'D'];
+        document.getElementById('preview-content').innerHTML = teacher.questions.length === 0
+          ? `<p class="text-center text-slate-400 font-bold py-8">Belum ada soal dalam paket ini.</p>`
+          : teacher.questions.map((q, i) => {
+              let detail = '';
+              if (q.type === 'mcq') {
+                detail = `<ul class="mt-2 space-y-1 text-xs">${q.options.map((o, idx) => `<li class="${idx === q.correctIndex ? 'font-black text-emerald-700' : 'text-slate-600'}">${letters[idx]}. ${escapeHtml(o)} ${idx === q.correctIndex ? '✓' : ''}</li>`).join('')}</ul>`;
+              } else if (q.type === 'tf') {
+                detail = `<p class="mt-1 text-xs font-black text-emerald-700">Kunci: ${q.correctBool ? 'BENAR' : 'SALAH'}</p>`;
+              } else if (q.type === 'short') {
+                detail = `<p class="mt-1 text-xs font-black text-emerald-700">Kunci: ${escapeHtml(q.correctText)}</p>`;
+              } else if (q.type === 'match') {
+                detail = `<ul class="mt-1 text-xs text-emerald-700 font-bold">${(q.pairs || []).map((p) => `<li>• ${escapeHtml(p.left)} → ${escapeHtml(p.right)}</li>`).join('')}</ul>`;
+              }
+              return `<div class="p-4 rounded-2xl border border-slate-200 bg-slate-50">
+                <p class="font-extrabold text-sm text-slate-800">${i + 1}. ${escapeHtml(q.question)}</p>
+                ${detail}
+              </div>`;
+            }).join('');
+        document.getElementById('preview-modal').classList.remove('hidden');
+        lucide.createIcons();
+      };
+      document.getElementById('btn-close-preview').onclick = () => document.getElementById('preview-modal').classList.add('hidden');
+
+      // Kosongkan & Muat Contoh Soal
+      document.getElementById('btn-clear-all-questions').onclick = async () => {
+        if (!confirm('Kosongkan semua soal di kelas ini?')) return;
+        const teacher = getActiveTeacher();
+        teacher.questions = [];
+        await saveAppData();
+        showToast('Daftar soal berhasil dikosongkan.', 'info');
+      };
+      document.getElementById('btn-reset-default-questions').onclick = async () => {
+        const teacher = getActiveTeacher();
+        teacher.questions = JSON.parse(JSON.stringify(DEFAULT_APP_DATA.teachers[0].questions));
+        await saveAppData();
+        showToast('Contoh soal bawaan berhasil dimuat.', 'success');
+      };
+
+      // Tambah & Hapus Kelas
       document.getElementById('btn-open-add-teacher').onclick = () => document.getElementById('add-teacher-modal').classList.remove('hidden');
       document.getElementById('btn-close-add-teacher').onclick = () => document.getElementById('add-teacher-modal').classList.add('hidden');
       document.getElementById('btn-cancel-add-teacher').onclick = () => document.getElementById('add-teacher-modal').classList.add('hidden');
@@ -2160,6 +2481,9 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
           teacherName: document.getElementById('new-teacher-name').value.trim(),
           className: document.getElementById('new-teacher-class').value.trim(),
           token: document.getElementById('new-teacher-token').value.trim().toUpperCase(),
+          tokenMode: 'dynamic',
+          tokenIntervalMinutes: 5,
+          tokenSalt: Math.floor(Math.random() * 500) + 10,
           examTitle: document.getElementById('new-teacher-exam-title').value.trim(),
           durationMinutes: 20,
           questions: JSON.parse(JSON.stringify(DEFAULT_APP_DATA.teachers[0].questions))
@@ -2169,15 +2493,31 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
         document.getElementById('add-teacher-modal').classList.add('hidden');
         showToast('Ruang kelas baru berhasil dibuat!', 'success');
       };
+      document.getElementById('btn-delete-teacher-class').onclick = async () => {
+        if (appData.teachers.length <= 1) {
+          showToast('Minimal harus ada 1 ruang kelas aktif.', 'warning');
+          return;
+        }
+        const active = getActiveTeacher();
+        if (!confirm(`Hapus ruang kelas "${active.className}"?`)) return;
+        appData.teachers = appData.teachers.filter((t) => t.id !== active.id);
+        appData.activeTeacherId = appData.teachers[0].id;
+        await saveAppData();
+        showToast('Ruang kelas dihapus.', 'info');
+      };
 
       // Tab AI vs Manual
       document.getElementById('tab-btn-ai').onclick = () => {
         document.getElementById('ai-generator-form').classList.remove('hidden');
         document.getElementById('manual-question-form').classList.add('hidden');
+        document.getElementById('tab-btn-ai').className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-indigo-600 to-sky-600 text-white shadow-sm';
+        document.getElementById('tab-btn-manual').className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600';
       };
       document.getElementById('tab-btn-manual').onclick = () => {
         document.getElementById('ai-generator-form').classList.add('hidden');
         document.getElementById('manual-question-form').classList.remove('hidden');
+        document.getElementById('tab-btn-manual').className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-sky-600 to-indigo-600 text-white shadow-sm';
+        document.getElementById('tab-btn-ai').className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600';
       };
 
       // Slider Jumlah Soal AI
@@ -2206,16 +2546,36 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
       document.querySelectorAll('.manual-type-btn').forEach((b) => {
         b.onclick = () => {
           manualQuestionType = b.getAttribute('data-manual-type');
+          document.querySelectorAll('.manual-type-btn').forEach((btn) => {
+            btn.className = btn === b
+              ? 'manual-type-btn py-2 px-1.5 rounded-lg text-[11px] font-extrabold bg-white text-sky-700 shadow-sm'
+              : 'manual-type-btn py-2 px-1.5 rounded-lg text-[11px] font-extrabold text-slate-600';
+          });
           ['mcq', 'match', 'tf', 'short'].forEach((t) => {
             document.getElementById(`manual-fields-${t}`).classList.toggle('hidden', t !== manualQuestionType);
           });
         };
       });
       document.querySelectorAll('.correct-selector').forEach((b) => {
-        b.onclick = () => { selectedCorrectOption = parseInt(b.getAttribute('data-correct-btn'), 10); };
+        b.onclick = () => {
+          selectedCorrectOption = parseInt(b.getAttribute('data-correct-btn'), 10);
+          document.querySelectorAll('.correct-selector').forEach((btn, i) => {
+            btn.className = i === selectedCorrectOption
+              ? 'correct-selector w-9 h-9 rounded-xl font-black text-sm shrink-0 bg-emerald-500 text-white'
+              : 'correct-selector w-9 h-9 rounded-xl font-black text-sm shrink-0 bg-slate-100 text-slate-600';
+          });
+        };
       });
-      document.getElementById('tf-btn-true').onclick = () => { selectedTfAnswer = true; };
-      document.getElementById('tf-btn-false').onclick = () => { selectedTfAnswer = false; };
+      document.getElementById('tf-btn-true').onclick = () => {
+        selectedTfAnswer = true;
+        document.getElementById('tf-btn-true').className = 'py-3 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-800 font-black text-sm';
+        document.getElementById('tf-btn-false').className = 'py-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-600 font-black text-sm';
+      };
+      document.getElementById('tf-btn-false').onclick = () => {
+        selectedTfAnswer = false;
+        document.getElementById('tf-btn-false').className = 'py-3 rounded-2xl border-2 border-rose-500 bg-rose-50 text-rose-800 font-black text-sm';
+        document.getElementById('tf-btn-true').className = 'py-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-600 font-black text-sm';
+      };
 
       document.getElementById('manual-question-form').onsubmit = async (e) => {
         e.preventDefault();
@@ -2266,19 +2626,66 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
       // Proktor Actions
       document.getElementById('proctor-class-filter').onchange = (e) => { proctorClassFilter = e.target.value; renderProctorDashboard(); };
       document.querySelectorAll('.proctor-filter-btn').forEach((b) => {
-        b.onclick = () => { proctorStatusFilter = b.getAttribute('data-proctor-filter'); renderProctorDashboard(); };
+        b.onclick = () => {
+          proctorStatusFilter = b.getAttribute('data-proctor-filter');
+          document.querySelectorAll('.proctor-filter-btn').forEach((btn) => {
+            btn.className = btn === b
+              ? 'proctor-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm'
+              : 'proctor-filter-btn px-3 py-1.5 rounded-lg text-slate-500';
+          });
+          renderProctorDashboard();
+        };
       });
+
+      document.getElementById('btn-add-sim-student').onclick = async () => {
+        const teacher = getActiveTeacher();
+        const names = ['Budi Santoso', 'Citra Lestari', 'Dimas Pratama', 'Eka Putri', 'Fajar Nugroho'];
+        const randName = names[Math.floor(Math.random() * names.length)];
+        const sid = 'sim-' + Date.now();
+        await upsertStudentSession({
+          id: sid,
+          createdAt: Date.now(),
+          teacherId: teacher.id,
+          className: teacher.className,
+          teacherName: teacher.teacherName,
+          name: randName,
+          absen: String(Math.floor(Math.random() * 30) + 1).padStart(2, '0'),
+          status: 'active',
+          answeredCount: Math.min(teacher.questions.length, 2),
+          totalQuestions: teacher.questions.length,
+          remainingSeconds: teacher.durationMinutes * 60,
+          violations: 0,
+          score: null
+        });
+        renderProctorDashboard();
+        showToast(`Peserta simulasi ${randName} ditambahkan.`, 'info');
+      };
+
+      document.getElementById('btn-export-csv').onclick = () => {
+        const rows = [['Nama', 'Absen', 'Kelas', 'Status', 'Dijawab', 'Total Soal', 'Nilai']];
+        sessionsData.forEach((s) => {
+          rows.push([s.name, s.absen, s.className, s.status, s.answeredCount, s.totalQuestions, s.score ?? '-']);
+        });
+        const csvContent = 'data:text/csv;charset=utf-8,' + rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const link = document.createElement('a');
+        link.href = encodeURI(csvContent);
+        link.download = `Rekap_Ujian_CAT_Ceria_${new Date().toISOString().slice(0, 10)}.csv`;
+        link.click();
+      };
+
       document.getElementById('proctor-students-tbody').onclick = async (e) => {
         const btn = e.target.closest('[data-proctor-action]');
         if (!btn) return;
         const sid = btn.getAttribute('data-sid');
         const action = btn.getAttribute('data-proctor-action');
+        const target = sessionsData.find((s) => s.id === sid);
+        if (!target) return;
         if (action === 'unlock') await upsertStudentSession({ id: sid, status: 'active', violations: 0 });
-        if (action === 'force_finish') await upsertStudentSession({ id: sid, status: 'finished' });
+        if (action === 'add_time') await upsertStudentSession({ id: sid, remainingSeconds: (target.remainingSeconds || 0) + 300 });
+        if (action === 'force_finish') await upsertStudentSession({ id: sid, status: 'finished', score: target.score ?? 0 });
         renderProctorDashboard();
       };
     });
   </script>
 </body>
 </html>
-Processed and analyzed in code
