@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAT Ceria Kids - Firebase Cloud, Groq AI & Proktor</title>
+  <title>CAT Ceria Kids - Firebase Cloud, Groq AI TKA SD HOTS & Proktor</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Nunito -->
@@ -46,7 +46,7 @@
       <form id="cloud-settings-form" class="space-y-5">
         <div>
           <label for="modal-groq-apikey" class="block text-xs sm:text-sm font-extrabold text-slate-700 mb-2">
-            Groq API Key (Opsional - Llama 3.3)
+            Groq API Key (Opsional - Llama 3.3 70B)
           </label>
           <input
             type="text"
@@ -55,7 +55,7 @@
             class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none font-mono text-sm text-slate-800 placeholder:text-slate-400 transition-all"
           />
           <p class="text-xs text-slate-500 mt-1.5">
-            Kosongkan untuk menggunakan template cerdas bawaan.
+            Kosongkan untuk menggunakan template cerdas TKA SD HOTS bawaan.
           </p>
         </div>
 
@@ -151,7 +151,7 @@
         </div>
         <div>
           <label class="block text-xs font-extrabold text-slate-700 mb-1">Judul Paket Ujian Awal</label>
-          <input type="text" id="new-teacher-exam-title" required placeholder="Contoh: Penilaian Harian Tematik" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 outline-none text-sm font-bold" />
+          <input type="text" id="new-teacher-exam-title" required placeholder="Contoh: Simulasi TKA SD Literasi & Numerasi" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 outline-none text-sm font-bold" />
         </div>
         <div class="grid grid-cols-2 gap-3 pt-2">
           <button type="button" id="btn-cancel-add-teacher" class="py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">Batal</button>
@@ -227,7 +227,7 @@
             </span>
           </div>
           <p class="text-[11px] font-semibold text-slate-500 hidden sm:block">
-            Sinkronisasi Firebase Cloud • Groq AI • Token Dinamis
+            Generator TKA SD HOTS • Firebase Cloud • Token Dinamis
           </p>
         </div>
       </button>
@@ -262,13 +262,13 @@
         <div class="relative z-10 max-w-3xl space-y-4">
           <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-amber-200 border border-white/20">
             <i data-lucide="sparkles" class="w-4 h-4"></i>
-            <span>Groq AI (Llama 3.3) • Firebase Cloud • Token Dinamis Otomatis</span>
+            <span>Standar TKA SD HOTS (Literasi & Numerasi) • Token Dinamis Otomatis</span>
           </div>
           <h2 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
             Portal Ujian Digital <span class="text-amber-300">CAT Ceria Kids</span>
           </h2>
           <p class="text-sky-100 text-sm sm:text-base leading-relaxed">
-            Dilengkapi keamanan <strong>Token Dinamis</strong> yang berganti otomatis setiap beberapa menit agar siswa hanya dapat masuk saat ujian berlangsung di kelas.
+            Dilengkapi generator soal cerdas berbasis stimulus ala <strong>Tes Kemampuan Akademik (TKA) SD kategori HOTS</strong> serta keamanan <strong>Token Dinamis</strong> yang berganti otomatis setiap beberapa menit.
           </p>
           <div class="pt-1 flex flex-wrap items-center gap-3">
             <button type="button" id="btn-home-open-settings" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-white text-indigo-900 hover:bg-amber-300 font-black text-xs sm:text-sm shadow-md transition-all">
@@ -293,7 +293,7 @@
             <div>
               <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 bg-amber-50 px-3 py-1 rounded-full">Mode Anak / Siswa</span>
               <h3 class="text-xl font-black text-slate-800 mt-2">Mulai Mengerjakan Ujian</h3>
-              <p class="text-sm text-slate-600 mt-2">Pilih kelas, masukkan token dari papan tulis guru, dan kerjakan soal interaktif dengan nyaman.</p>
+              <p class="text-sm text-slate-600 mt-2">Pilih kelas, masukkan token terbaru dari gurumu, dan latih kemampuan penalaran TKA SD HOTS.</p>
             </div>
           </div>
           <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between text-amber-600 font-extrabold text-sm">
@@ -313,8 +313,8 @@
             </div>
             <div>
               <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 bg-sky-50 px-3 py-1 rounded-full">Panel Guru & AI</span>
-              <h3 class="text-xl font-black text-slate-800 mt-2">Bank Soal & Token Dinamis</h3>
-              <p class="text-sm text-slate-600 mt-2">Buat soal dengan Groq AI Llama 3.3, atur interval rotasi token otomatis, dan tampilkan token ke siswa.</p>
+              <h3 class="text-xl font-black text-slate-800 mt-2">Generator TKA SD HOTS</h3>
+              <p class="text-sm text-slate-600 mt-2">Susun soal penalaran berbasis stimulus & studi kasus ala TKA SD dengan Groq AI Llama 3.3 serta atur token dinamis.</p>
             </div>
           </div>
           <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between text-sky-600 font-extrabold text-sm">
@@ -430,11 +430,11 @@
                 <div class="flex items-center gap-2">
                   <span id="question-number-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-2xl bg-sky-600 text-white font-black text-sm">Soal 1</span>
                   <span id="question-type-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-indigo-50 text-indigo-700 border border-indigo-200 font-extrabold text-xs">Pilihan Ganda</span>
-                  <span id="question-cognitive-badge" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-2xl bg-emerald-50 text-emerald-800 border border-emerald-200 font-extrabold text-xs">LOTS</span>
+                  <span id="question-cognitive-badge" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-2xl bg-fuchsia-100 text-fuchsia-900 border border-fuchsia-300 font-extrabold text-xs">HOTS</span>
                 </div>
                 <span id="question-doubt-badge" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-100 text-amber-800 text-xs font-extrabold">Ragu-ragu</span>
               </div>
-              <p id="question-text-display" class="text-lg sm:text-xl font-extrabold text-slate-800 leading-relaxed mb-6">Memuat pertanyaan...</p>
+              <div id="question-text-display" class="text-base sm:text-lg font-extrabold text-slate-800 leading-relaxed mb-6 whitespace-pre-line">Memuat pertanyaan...</div>
               <div id="answer-interaction-container" class="space-y-3.5"></div>
             </div>
 
@@ -509,7 +509,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-2 text-sky-600 font-bold text-sm">
               <i data-lucide="book-open" class="w-5 h-5"></i>
-              <span>PANEL GURU KELAS & GENERATOR GROQ AI</span>
+              <span>PANEL GURU KELAS & GENERATOR TKA SD HOTS</span>
             </div>
             <h2 class="text-2xl font-black text-slate-800 mt-1">Manajemen Paket Ujian & Bank Soal</h2>
           </div>
@@ -645,52 +645,52 @@
               </button>
             </div>
 
-            <!-- FORM GROQ AI / TEMPLATE GENERATOR -->
+            <!-- FORM GROQ AI / TEMPLATE GENERATOR TKA SD HOTS -->
             <form id="ai-generator-form" class="space-y-4">
-              <div id="ai-mode-banner" class="bg-indigo-50/80 border border-indigo-100 rounded-2xl p-4 flex items-start gap-3">
-                <i data-lucide="bot" class="w-6 h-6 text-indigo-600 shrink-0 mt-0.5"></i>
-                <p id="ai-mode-description" class="text-xs text-indigo-900 leading-relaxed">
-                  <strong>Groq Llama 3.3 / Template Cerdas:</strong> Buat soal otomatis untuk anak-anak lalu sinkronkan ke perangkat siswa.
+              <div id="ai-mode-banner" class="bg-fuchsia-50/80 border border-fuchsia-200 rounded-2xl p-4 flex items-start gap-3">
+                <i data-lucide="brain-circuit" class="w-6 h-6 text-fuchsia-600 shrink-0 mt-0.5"></i>
+                <p id="ai-mode-description" class="text-xs text-fuchsia-950 leading-relaxed">
+                  <strong>Generator Standar TKA SD (HOTS):</strong> Menyusun soal berbasis stimulus literasi & numerasi, studi kasus, serta penalaran analitis tingkat tinggi.
                 </p>
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1.5">Topik / Materi Pelajaran</label>
-                <textarea rows="2" id="ai-topic-input" placeholder="Contoh: Ekosistem Sawah, Perkalian Pecahan, Sejarah Kemerdekaan..." class="w-full px-4 py-2.5 rounded-2xl border border-slate-200 text-sm font-semibold">Siklus Air dan Perubahan Wujud Benda</textarea>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Topik / Konteks Materi Pelajaran</label>
+                <textarea rows="2" id="ai-topic-input" placeholder="Contoh: Ekosistem Sawah & Rantai Makanan, Perbandingan Pecahan & Rasio, Perubahan Wujud Benda..." class="w-full px-4 py-2.5 rounded-2xl border border-slate-200 text-sm font-semibold">Literasi Sains: Siklus Air, Penguapan & Dampak Kekeringan di Lingkungan</textarea>
               </div>
 
               <div class="grid grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Tipe Soal</label>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Bentuk Soal TKA</label>
                   <select id="ai-type-select" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-extrabold bg-white text-indigo-900">
-                    <option value="mixed" selected>Campuran (Semua Tipe)</option>
-                    <option value="mcq">Pilihan Ganda (A,B,C,D)</option>
-                    <option value="match">Mencocokkan / Jodohkan</option>
-                    <option value="tf">Benar / Salah</option>
-                    <option value="short">Isian Singkat</option>
+                    <option value="mixed" selected>Campuran TKA (Semua Bentuk)</option>
+                    <option value="mcq">Pilihan Ganda Analitis (A,B,C,D)</option>
+                    <option value="match">Menjodohkan Konsep & Fakta</option>
+                    <option value="tf">Evaluasi Pernyataan (Benar/Salah)</option>
+                    <option value="short">Isian Singkat Numerasi/Literasi</option>
                   </select>
                 </div>
                 <div>
                   <label class="block text-xs font-bold text-slate-700 mb-1.5">Jenjang Kelas</label>
                   <select id="ai-grade-select" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold bg-white">
-                    <option value="TK / PAUD">TK / PAUD</option>
-                    <option value="Kelas 1 SD">Kelas 1 SD</option>
-                    <option value="Kelas 2 SD">Kelas 2 SD</option>
-                    <option value="Kelas 3 SD">Kelas 3 SD</option>
-                    <option value="Kelas 4 SD" selected>Kelas 4 SD</option>
-                    <option value="Kelas 5 SD">Kelas 5 SD</option>
-                    <option value="Kelas 6 SD">Kelas 6 SD</option>
+                    <option value="Kelas 1 SD">Kelas 1 SD (Fase A)</option>
+                    <option value="Kelas 2 SD">Kelas 2 SD (Fase A)</option>
+                    <option value="Kelas 3 SD">Kelas 3 SD (Fase B)</option>
+                    <option value="Kelas 4 SD">Kelas 4 SD (Fase B)</option>
+                    <option value="Kelas 5 SD" selected>Kelas 5 SD (Fase C - TKA)</option>
+                    <option value="Kelas 6 SD">Kelas 6 SD (Fase C - TKA)</option>
                   </select>
                 </div>
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1.5">Level Kognitif (Taksonomi Bloom)</label>
-                <select id="ai-cognitive-select" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-indigo-200 text-xs sm:text-sm font-extrabold bg-indigo-50/40 text-indigo-950">
-                  <option value="proportional" selected>Campuran Proporsional (LOTS, MOTS, HOTS)</option>
-                  <option value="LOTS">LOTS (C1-C2: Mengingat & Memahami)</option>
-                  <option value="MOTS">MOTS (C3: Mengaplikasikan)</option>
-                  <option value="HOTS">HOTS (C4-C6: Penalaran & Analisis Tinggi)</option>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Standar Kognitif & Gaya Soal</label>
+                <select id="ai-cognitive-select" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-fuchsia-300 text-xs sm:text-sm font-extrabold bg-fuchsia-50/40 text-fuchsia-950">
+                  <option value="HOTS" selected>TKA SD HOTS (C4-C6: Stimulus, Penalaran & Analisis)</option>
+                  <option value="HOTS_OLYMPIAD">TKA SD HOTS Ekstra (Penalaran Multi-Langkah & Logika)</option>
+                  <option value="proportional">Campuran TKA (Dominan HOTS 60%, MOTS 30%, LOTS 10%)</option>
+                  <option value="MOTS">MOTS (C3: Penerapan Konsep Kontekstual)</option>
+                  <option value="LOTS">LOTS (C1-C2: Pemahaman Dasar)</option>
                 </select>
               </div>
 
@@ -724,8 +724,8 @@
                 </label>
               </div>
 
-              <button type="submit" id="btn-generate-ai" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-500 text-white font-black text-sm shadow-lg flex items-center justify-center gap-2">
-                <i data-lucide="sparkles" class="w-5 h-5"></i><span id="btn-generate-ai-label">Generate 5 Soal Sekarang</span>
+              <button type="submit" id="btn-generate-ai" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-fuchsia-600 via-indigo-600 to-sky-500 text-white font-black text-sm shadow-lg flex items-center justify-center gap-2">
+                <i data-lucide="sparkles" class="w-5 h-5"></i><span id="btn-generate-ai-label">Generate 5 Soal TKA HOTS</span>
               </button>
             </form>
 
@@ -745,15 +745,15 @@
                   <label class="block text-xs font-bold text-slate-700 mb-1.5">Level</label>
                   <select id="manual-cognitive-select" class="w-full px-2.5 py-2 rounded-xl border-2 border-indigo-200 bg-indigo-50/40 text-xs font-extrabold text-indigo-950">
                     <option value="LOTS">LOTS</option>
-                    <option value="MOTS" selected>MOTS</option>
-                    <option value="HOTS">HOTS</option>
+                    <option value="MOTS">MOTS</option>
+                    <option value="HOTS" selected>HOTS</option>
                   </select>
                 </div>
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1.5">Pertanyaan / Instruksi Soal</label>
-                <textarea rows="2" id="manual-q-text" placeholder="Tuliskan pertanyaan..." class="w-full px-4 py-2.5 rounded-2xl border border-slate-200 text-sm font-semibold"></textarea>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Stimulus & Pertanyaan Soal</label>
+                <textarea rows="3" id="manual-q-text" placeholder="Tuliskan narasi stimulus singkat lalu pertanyaan analitis..." class="w-full px-4 py-2.5 rounded-2xl border border-slate-200 text-sm font-semibold"></textarea>
               </div>
 
               <div id="manual-fields-mcq" class="space-y-2.5">
@@ -782,11 +782,11 @@
 
               <div id="manual-fields-short" class="hidden space-y-2">
                 <label class="block text-xs font-bold text-slate-700">Kunci Jawaban Singkat (pisahkan koma untuk variasi)</label>
-                <input type="text" id="manual-short-answer" placeholder="Contoh: Jakarta, DKI Jakarta" class="w-full px-4 py-2.5 rounded-xl border-2 border-emerald-300 text-sm font-extrabold" />
+                <input type="text" id="manual-short-answer" placeholder="Contoh: 24, 24 liter" class="w-full px-4 py-2.5 rounded-xl border-2 border-emerald-300 text-sm font-extrabold" />
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1.5">Pembahasan Singkat</label>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Pembahasan Analitis</label>
                 <input type="text" id="manual-explanation" class="w-full px-4 py-2 rounded-xl border border-slate-200 text-sm" />
               </div>
 
@@ -809,7 +809,7 @@
               </h3>
               <div class="flex items-center gap-2">
                 <button type="button" id="btn-clear-all-questions" class="text-xs font-bold text-rose-600 px-3 py-1.5 rounded-xl hover:bg-rose-50">Kosongkan</button>
-                <button type="button" id="btn-reset-default-questions" class="text-xs font-bold text-sky-600 px-3 py-1.5 rounded-xl hover:bg-sky-50">Muat Contoh</button>
+                <button type="button" id="btn-reset-default-questions" class="text-xs font-bold text-sky-600 px-3 py-1.5 rounded-xl hover:bg-sky-50">Muat Contoh TKA</button>
               </div>
             </div>
 
@@ -835,9 +835,9 @@
                 </select>
                 <select id="bank-cognitive-filter" class="sm:col-span-3 px-3 py-2 rounded-xl border border-indigo-200 bg-indigo-50/50 text-xs font-extrabold">
                   <option value="all">Semua Level</option>
-                  <option value="LOTS">LOTS</option>
-                  <option value="MOTS">MOTS</option>
                   <option value="HOTS">HOTS</option>
+                  <option value="MOTS">MOTS</option>
+                  <option value="LOTS">LOTS</option>
                 </select>
               </div>
             </div>
@@ -947,7 +947,7 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT UTAMA: TOKEN DINAMIS + GROQ AI + FIREBASE REALTIME SYNC    -->
+  <!-- JAVASCRIPT UTAMA: TOKEN DINAMIS + GROQ AI TKA SD HOTS + FIREBASE SYNC -->
   <!-- ===================================================================== -->
   <script type="module">
     import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -962,22 +962,22 @@
 
     const LOCAL_KEYS = {
       EXT_CONFIG: 'cat_ceria_external_config_v2',
-      FALLBACK_DATA: 'cat_ceria_fallback_data_v2',
+      FALLBACK_DATA: 'cat_ceria_fallback_data_v3',
       FALLBACK_SESSIONS: 'cat_ceria_fallback_sessions_v2',
       FALLBACK_LOGS: 'cat_ceria_fallback_logs_v2'
     };
 
     const TYPE_LABELS = {
-      mcq: { label: 'Pilihan Ganda', badge: 'bg-sky-100 text-sky-800 border-sky-200' },
-      match: { label: 'Mencocokkan', badge: 'bg-purple-100 text-purple-800 border-purple-200' },
-      tf: { label: 'Benar / Salah', badge: 'bg-amber-100 text-amber-800 border-amber-200' },
-      short: { label: 'Isian Singkat', badge: 'bg-emerald-100 text-emerald-800 border-emerald-200' }
+      mcq: { label: 'Pilihan Ganda Analitis', badge: 'bg-sky-100 text-sky-800 border-sky-200' },
+      match: { label: 'Menjodohkan Konsep', badge: 'bg-purple-100 text-purple-800 border-purple-200' },
+      tf: { label: 'Evaluasi Benar/Salah', badge: 'bg-amber-100 text-amber-800 border-amber-200' },
+      short: { label: 'Isian Singkat Penalaran', badge: 'bg-emerald-100 text-emerald-800 border-emerald-200' }
     };
 
     const COGNITIVE_LABELS = {
-      LOTS: { label: 'LOTS (C1-C2)', shortLabel: 'LOTS • Dasar', badge: 'bg-emerald-100 text-emerald-800 border-emerald-300' },
-      MOTS: { label: 'MOTS (C3)', shortLabel: 'MOTS • Menengah', badge: 'bg-amber-100 text-amber-900 border-amber-300' },
-      HOTS: { label: 'HOTS (C4-C6)', shortLabel: 'HOTS • Penalaran Tinggi', badge: 'bg-fuchsia-100 text-fuchsia-900 border-fuchsia-300' }
+      LOTS: { label: 'LOTS (C1-C2)', shortLabel: 'LOTS • Pemahaman', badge: 'bg-emerald-100 text-emerald-800 border-emerald-300' },
+      MOTS: { label: 'MOTS (C3)', shortLabel: 'MOTS • Penerapan', badge: 'bg-amber-100 text-amber-900 border-amber-300' },
+      HOTS: { label: 'TKA SD HOTS (C4-C6)', shortLabel: 'TKA SD • HOTS', badge: 'bg-fuchsia-100 text-fuchsia-900 border-fuchsia-300' }
     };
 
     const DEFAULT_APP_DATA = {
@@ -987,50 +987,55 @@
         {
           id: 'guru-1',
           teacherName: 'Bu Sari Indah, S.Pd',
-          className: 'Kelas 1A',
-          examTitle: 'Penilaian Harian Tematik & Berhitung Dasar',
-          durationMinutes: 15,
-          token: 'KLS1A',
+          className: 'Kelas 5A',
+          examTitle: 'Simulasi TKA SD — Literasi Sains & Numerasi HOTS',
+          durationMinutes: 20,
+          token: 'TKA5A',
           tokenMode: 'dynamic',
           tokenIntervalMinutes: 5,
           tokenSalt: 101,
           questions: [
             {
-              id: 'g1-q1',
+              id: 'tka-q1',
               type: 'mcq',
-              cognitiveLevel: 'LOTS',
-              question: 'Hasil penjumlahan dari 7 + 5 adalah...',
-              options: ['10', '11', '12', '13'],
-              correctIndex: 2,
-              explanation: '7 ditambah 5 sama dengan 12.'
-            },
-            {
-              id: 'g1-q2',
-              type: 'match',
-              cognitiveLevel: 'MOTS',
-              question: 'Cocokkan nama hewan di sebelah kiri dengan makanannya di sebelah kanan!',
-              pairs: [
-                { left: 'Kelinci', right: 'Wortel' },
-                { left: 'Sapi', right: 'Rumput' },
-                { left: 'Kucing', right: 'Ikan' }
+              cognitiveLevel: 'HOTS',
+              question: 'Perhatikan catatan pengamatan siswa berikut:\n"Di sebuah desa dekat hutan, warga menebang banyak pohon di lereng bukit untuk dijadikan lahan parkir beton. Enam bulan kemudian, sumur warga mulai kering saat kemarau, tetapi desa sering banjir lumpur saat hujan lebat."\n\nBerdasarkan peristiwa tersebut, analisis manakah yang paling tepat menjelaskan hubungan kedua masalah itu?',
+              options: [
+                'Lapisan beton dan hilangnya akar pohon menghambat air hujan meresap ke tanah (infiltrasi) sehingga air langsung mengalir deras di permukaan.',
+                'Penebangan pohon menyebabkan curah hujan di desa meningkat dua kali lipat sepanjang tahun.',
+                'Sumur warga kering karena air tanah menguap lebih cepat akibat pantulan cahaya dari lahan beton.',
+                'Banjir lumpur hanya terjadi karena saluran air desa tersumbat daun-daun kering dari hutan.'
               ],
-              explanation: 'Kelinci makan wortel, sapi makan rumput, dan kucing makan ikan.'
+              correctIndex: 0,
+              explanation: 'Akar pohon dan tanah terbuka berfungsi menyerap air hujan menjadi cadangan air tanah. Ketika diganti beton dan pohon ditebang, air hujan tidak dapat meresap (infiltrasi turun) sehingga memicu banjir saat hujan dan kekeringan sumur saat kemarau.'
             },
             {
-              id: 'g1-q3',
+              id: 'tka-q2',
+              type: 'match',
+              cognitiveLevel: 'HOTS',
+              question: 'Dalam percobaan perpindahan kalor di laboratorium sekolah, siswa menguji empat kejadian berbeda. Pasangkan setiap kejadian di kiri dengan analisis perpindahan panas yang tepat di kanan!',
+              pairs: [
+                { left: 'Ujung sendok logam terasa panas setelah dicelupkan ke teh hangat', right: 'Konduksi (panas merambat melalui zat padat tanpa perpindahan partikel)' },
+                { left: 'Air di bagian atas panci ikut mendidih meski api hanya memanaskan dasar panci', right: 'Konveksi (aliran panas disertai perpindahan partikel air yang memuai)' },
+                { left: 'Tubuh terasa hangat saat duduk di dekat api unggun pada malam hari', right: 'Radiasi (pancaran gelombang panas tanpa memerlukan zat perantara)' }
+              ],
+              explanation: 'Logam menghantarkan panas secara konduksi, aliran air panas bergerak naik secara konveksi, dan panas api unggun memancar lewat udara secara radiasi.'
+            },
+            {
+              id: 'tka-q3',
               type: 'tf',
-              cognitiveLevel: 'LOTS',
-              question: 'Matahari terbit di sebelah timur pada pagi hari.',
+              cognitiveLevel: 'HOTS',
+              question: 'Evaluasi Pernyataan Numerasi:\n"Toko Buku Ceria menjual 1 paket berisi 4 buku tulis seharga Rp18.000, sedangkan harga satuan buku yang sama adalah Rp5.000. Jika Rina membutuhkan tepat 10 buku tulis dan ingin membayar semurah mungkin, maka total uang minimal yang harus dibayar Rina adalah Rp46.000."',
               correctBool: true,
-              explanation: 'Benar, matahari terbit di arah timur dan terbenam di arah barat.'
+              explanation: 'Untuk membeli 10 buku dengan biaya minimal: beli 2 paket (2 × 4 = 8 buku) seharga 2 × Rp18.000 = Rp36.000, ditambah 2 buku satuan seharga 2 × Rp5.000 = Rp10.000. Total = Rp36.000 + Rp10.000 = Rp46.000 (Benar).'
             },
             {
-              id: 'g1-q4',
+              id: 'tka-q4',
               type: 'short',
               cognitiveLevel: 'HOTS',
-              question: 'Ani membawa 15 permen. Ia membagikan 6 permen kepada adiknya dan membeli lagi 4 permen di warung. Berapa jumlah permen Ani sekarang?',
-              correctText: '13, 13 permen',
-              explanation: '15 - 6 = 9 permen, lalu 9 + 4 = 13 permen.'
+              question: 'Stimulus Numerasi:\nSebuah tangki penampungan air sekolah mula-mula berisi 240 liter air. Pada pagi hari, air digunakan sebanyak 3/8 bagian untuk menyiram kebun sekolah. Siang harinya, petugas mengisi kembali tangki tersebut sebanyak 65 liter.\n\nBerapa liter air yang ada di dalam tangki sekarang? (Tulis angkanya saja)',
+              correctText: '215, 215 liter',
+              explanation: 'Air yang digunakan = 3/8 × 240 = 90 liter. Sisa air = 240 - 90 = 150 liter. Setelah diisi 65 liter, total air = 150 + 65 = 215 liter.'
             }
           ]
         }
@@ -1088,7 +1093,6 @@
     // 0. ENGINE TOKEN DINAMIS OTOMATIS (TOTP-STYLE DETERMINISTIC)
     // =========================================================================
     function computeDynamicTokenFromSeed(seedStr, windowIndex) {
-      // Karakter mudah dibaca anak-anak (tanpa O, 0, I, 1 agar tidak tertukar)
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
       const input = `${seedStr}::${windowIndex}`;
       let h1 = 0x811c9dc5;
@@ -1146,7 +1150,6 @@
       if (!clean) return false;
       const state = getTeacherTokenState(teacher);
       if (clean === state.currentToken) return true;
-      // Grace period 20 detik pertama setelah token berganti
       if (state.previousToken && clean === state.previousToken) return true;
       return false;
     }
@@ -1181,7 +1184,7 @@
                   <p class="text-xs font-black text-slate-800">${escapeHtml(t.className)}</p>
                   <p class="text-[11px] font-bold text-slate-500">${st.mode === 'dynamic' ? `Ganti dalam ${formatTime(st.remainingSeconds)}` : 'Token Statis'}</p>
                 </div>
-                <span class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 font-mono font-black text-sm tracking-widest text-amber-900 select-all shadow-xs">
+                <span class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 font-mono font-black text-sm tracking-widest text-amber-900 select-all">
                   ${st.currentToken}
                 </span>
               </div>
@@ -1352,9 +1355,9 @@
       const desc = document.getElementById('ai-mode-description');
       if (!desc) return;
       if (externalConfig.groqApiKey && externalConfig.groqApiKey.trim()) {
-        desc.innerHTML = `<strong>Groq AI Aktif (Llama 3.3 70B):</strong> Soal disusun langsung secara cerdas oleh AI sesuai topik & jenjang kelas Anda.`;
+        desc.innerHTML = `<strong>Groq AI Aktif (Llama 3.3 70B • Mode TKA SD HOTS):</strong> Soal disusun otomatis berbasis stimulus, studi kasus literasi/numerasi, dan penalaran kritis C4–C6.`;
       } else {
-        desc.innerHTML = `<strong>Mode Template Cerdas Bawaan:</strong> Isi <em>Groq API Key</em> di menu <strong>AI & Cloud</strong> jika ingin generate soal dengan AI Llama 3.3.`;
+        desc.innerHTML = `<strong>Mode Template Cerdas TKA SD HOTS:</strong> Isi <em>Groq API Key</em> di menu <strong>AI & Cloud</strong> untuk menghasilkan soal studi kasus tak terbatas dengan Llama 3.3.`;
       }
     }
 
@@ -1446,58 +1449,77 @@
     }
 
     // =========================================================================
-    // 3. GENERATOR SOAL (GROQ LLAMA 3.3 / FALLBACK TEMPLATE)
+    // 3. GENERATOR SOAL TKA SD HOTS (GROQ LLAMA 3.3 & TEMPLATE STIMULUS)
     // =========================================================================
     function generateFallbackTemplateQuestions(topic, qType, grade, cognitiveMode, count) {
-      const cleanTopic = topic.trim() || 'Pengetahuan Umum';
+      const cleanTopic = topic.trim() || 'Literasi & Numerasi Lingkungan';
       const allTypes = ['mcq', 'match', 'tf', 'short'];
-      const levels = cognitiveMode === 'proportional' ? ['LOTS', 'MOTS', 'HOTS'] : [cognitiveMode];
+      const effectiveCog = (cognitiveMode === 'HOTS' || cognitiveMode === 'HOTS_OLYMPIAD') ? 'HOTS' : cognitiveMode;
+      const levels = effectiveCog === 'proportional' ? ['HOTS', 'HOTS', 'MOTS', 'HOTS', 'LOTS'] : [effectiveCog];
       const generated = [];
+
+      const scenarios = [
+        `Sekelompok siswa ${grade} melakukan pengamatan lapangan terkait "${cleanTopic}". Mereka mencatat bahwa perubahan satu faktor utama langsung memengaruhi keseimbangan sistem secara keseluruhan.`,
+        `Dalam proyek penelitian kelas mengenai "${cleanTopic}", Dina membandingkan dua kondisi berbeda: Kondisi A memiliki perlakuan teratur, sedangkan Kondisi B dibiarkan tanpa pengendalian selama 2 minggu.`,
+        `Perhatikan data laporan sekolah tentang "${cleanTopic}": Pada minggu pertama tercatat kenaikan efisiensi sebesar 25%, namun pada minggu kedua terjadi kendala teknis yang menurunkan hasil sebesar 10% dari capaian minggu pertama.`,
+        `Budi dan Rina berdiskusi tentang penerapan "${cleanTopic}" dalam kehidupan sehari-hari. Budi berpendapat bahwa langkah pencegahan sejak awal jauh lebih efektif daripada memperbaiki dampak yang sudah terjadi.`
+      ];
 
       for (let i = 0; i < count; i++) {
         const chosenType = qType === 'mixed' ? allTypes[i % allTypes.length] : qType;
         const cogLevel = levels[i % levels.length];
         const num = i + 1;
-        const id = `tpl-${Date.now()}-${num}-${Math.random().toString(36).slice(2, 5)}`;
+        const id = `tka-tpl-${Date.now()}-${num}-${Math.random().toString(36).slice(2, 5)}`;
+        const stim = scenarios[i % scenarios.length];
 
         if (chosenType === 'mcq') {
           generated.push({
             id, type: 'mcq', cognitiveLevel: cogLevel,
-            question: `[${grade} • ${cogLevel}] Pertanyaan ke-${num} mengenai "${cleanTopic}": Manakah pernyataan yang paling tepat?`,
+            question: `Stimulus TKA #${num}:\n"${stim}"\n\nBerdasarkan informasi di atas, simpulan analitis manakah yang paling logis dan tepat?`,
             options: [
-              `Konsep utama tentang ${cleanTopic}`,
-              `Pernyataan yang kurang tepat mengenai ${cleanTopic}`,
-              `Contoh yang tidak berhubungan dengan ${cleanTopic}`,
-              `Kesimpulan keliru tentang ${cleanTopic}`
+              `Setiap perubahan variabel pada "${cleanTopic}" menimbulkan hubungan sebab-akibat yang perlu dianalisis secara menyeluruh sebelum mengambil keputusan.`,
+              `Faktor lingkungan tidak memiliki pengaruh sama sekali terhadap hasil pengamatan pada "${cleanTopic}".`,
+              `Kesimpulan akhir dapat ditentukan tanpa membandingkan data awal dan data akhir pengamatan.`,
+              `Perbedaan hasil antara dua kondisi percobaan hanya disebabkan oleh faktor kebetulan semata.`
             ],
             correctIndex: 0,
-            explanation: `Jawaban A adalah konsep yang benar mengenai ${cleanTopic}.`
+            explanation: `Soal tipe TKA SD menuntut analisis hubungan sebab-akibat berdasarkan bukti pada stimulus. Opsi A mencerminkan penalaran ilmiah yang tepat mengenai ${cleanTopic}.`
           });
         } else if (chosenType === 'match') {
           generated.push({
             id, type: 'match', cognitiveLevel: cogLevel,
-            question: `[${grade} • ${cogLevel}] Cocokkan istilah pada materi "${cleanTopic}" berikut dengan pasangannya!`,
+            question: `Analisis Hubungan Konsep TKA #${num} (${cleanTopic}):\nPasangkan setiap kondisi pengamatan di sebelah kiri dengan dampak logis yang paling tepat di sebelah kanan!`,
             pairs: [
-              { left: `Istilah A (${cleanTopic})`, right: `Penjelasan A` },
-              { left: `Istilah B (${cleanTopic})`, right: `Penjelasan B` },
-              { left: `Istilah C (${cleanTopic})`, right: `Penjelasan C` }
+              { left: `Penerapan prinsip "${cleanTopic}" secara terukur`, right: `Meningkatkan efektivitas dan mencegah dampak negatif jangka panjang` },
+              { left: `Pengabaian faktor pengendali pada "${cleanTopic}"`, right: `Memicu ketidakseimbangan sistem dan menurunkan kualitas hasil` },
+              { left: `Evaluasi data berkala pada "${cleanTopic}"`, right: `Menemukan akar masalah lebih dini untuk perbaikan tepat sasaran` }
             ],
-            explanation: `Setiap istilah dipasangkan sesuai konsep ${cleanTopic}.`
+            explanation: `Penalaran TKA SD menguji kemampuan menghubungkan kondisi (sebab) dengan konsekuensi logisnya (akibat) pada materi ${cleanTopic}.`
           });
         } else if (chosenType === 'tf') {
           const isTrue = num % 2 === 1;
           generated.push({
             id, type: 'tf', cognitiveLevel: cogLevel,
-            question: `[${grade} • ${cogLevel}] Pernyataan ke-${num}: Memahami materi "${cleanTopic}" membantu kita menyelesaikan masalah sehari-hari.`,
+            question: `Evaluasi Pernyataan TKA #${num}:\n"${stim}"\n\nPernyataan: ${
+              isTrue
+                ? `Dengan membandingkan data sebelum dan sesudah perlakuan pada "${cleanTopic}", siswa dapat membuktikan hubungan sebab-akibat secara objektif.`
+                : `Dalam kajian "${cleanTopic}", satu kali pengamatan tanpa data pembanding sudah cukup untuk memastikan bahwa semua faktor lain tidak berpengaruh.`
+            }`,
             correctBool: isTrue,
-            explanation: isTrue ? `Pernyataan tersebut benar.` : `Pernyataan tersebut salah.`
+            explanation: isTrue
+              ? `Benar, perbandingan kondisi sebelum dan sesudah perlakuan merupakan dasar penalaran analitis dalam soal TKA.`
+              : `Salah, dalam penalaran ilmiah/TKA diperlukan data pembanding yang terkontrol untuk memastikan hubungan sebab-akibat.`
           });
         } else {
+          const baseVal = 40 + (num * 10);
+          const partVal = baseVal / 2;
+          const addVal = 15;
+          const ans = baseVal - partVal + addVal;
           generated.push({
             id, type: 'short', cognitiveLevel: cogLevel,
-            question: `[${grade} • ${cogLevel}] Tuliskan kata kunci utama dari topik "${cleanTopic}" pada soal ke-${num}!`,
-            correctText: `${cleanTopic}, benar`,
-            explanation: `Kata kunci utamanya adalah ${cleanTopic}.`
+            question: `Penalaran Numerasi TKA #${num} (${cleanTopic}):\nDalam kegiatan praktik "${cleanTopic}", tersedia ${baseVal} unit bahan pengamatan. Sebanyak 1/2 bagian digunakan pada tahap pertama, kemudian guru menambahkan ${addVal} unit bahan cadangan. Berapa total unit bahan yang tersedia sekarang? (Tulis angkanya saja)`,
+            correctText: `${ans}, ${ans} unit`,
+            explanation: `Tahap pertama menggunakan 1/2 × ${baseVal} = ${partVal} unit. Sisa = ${baseVal} - ${partVal} = ${partVal} unit. Ditambah ${addVal} unit cadangan menjadi ${ans} unit.`
           });
         }
       }
@@ -1506,32 +1528,41 @@
 
     async function requestGroqBatch({ apiKey, topic, qType, grade, cognitiveMode, count, startNumber }) {
       const typeInstruction = {
-        mixed: "Campurkan secara bervariasi tipe soal: 'mcq' (pilihan ganda 4 opsi), 'match' (menjodohkan 3-4 pasang), 'tf' (benar/salah), dan 'short' (isian singkat).",
-        mcq: "Semua soal WAJIB bertipe 'mcq' (Pilihan Ganda dengan 4 opsi jawaban).",
-        match: "Semua soal WAJIB bertipe 'match' (Mencocokkan / Menjodohkan minimal 3 pasang item).",
-        tf: "Semua soal WAJIB bertipe 'tf' (Pernyataan Benar / Salah).",
-        short: "Semua soal WAJIB bertipe 'short' (Isian Singkat dengan 1-2 kata/angka kunci)."
-      }[qType] || "Campurkan variasi tipe soal.";
+        mixed: "Campurkan secara bervariasi bentuk soal khas TKA SD / ANBK: 'mcq' (pilihan ganda analitis 4 opsi), 'match' (menjodohkan sebab-akibat/konsep 3-4 pasang), 'tf' (evaluasi kebenaran pernyataan berbasis stimulus), dan 'short' (isian singkat penalaran numerasi/literasi).",
+        mcq: "Semua soal WAJIB bertipe 'mcq' (Pilihan Ganda Analitis 4 opsi dengan pengecoh/distractor yang logis).",
+        match: "Semua soal WAJIB bertipe 'match' (Menjodohkan analisis kondisi/konsep di kiri dengan dampak/simpulan logis di kanan, 3-4 pasang).",
+        tf: "Semua soal WAJIB bertipe 'tf' (Evaluasi Pernyataan Benar/Salah berdasarkan stimulus kasus).",
+        short: "Semua soal WAJIB bertipe 'short' (Isian Singkat berbasis masalah multi-langkah dengan jawaban pasti berupa angka atau 1-2 kata kunci)."
+      }[qType] || "Campurkan variasi bentuk soal TKA SD.";
 
       const cogInstruction = {
-        proportional: "Bagilah level kognitif secara proporsional: 30% LOTS, 40% MOTS, dan 30% HOTS.",
-        LOTS: "Semua soal berlevel 'LOTS' (C1-C2).",
-        MOTS: "Semua soal berlevel 'MOTS' (C3).",
-        HOTS: "Semua soal berlevel 'HOTS' (C4-C6)."
-      }[cognitiveMode] || "Campurkan LOTS, MOTS, HOTS.";
+        HOTS: "WAJIB 100% berlevel 'HOTS' (C4 Menganalisis, C5 Mengevaluasi, C6 Menyimpulkan/Merancang) sesuai standar Tes Kemampuan Akademik (TKA) SD & ANBK. DILARANG membuat soal hafalan langsung seperti 'Apa arti...', 'Sebutkan...', atau perkalian/penjumlahan satu langkah sederhana!",
+        HOTS_OLYMPIAD: "WAJIB 100% berlevel 'HOTS' tingkat tinggi (setara TKA SD unggulan / OSN tingkat dasar): menuntut penalaran deduktif, pemecahan masalah 2-3 langkah, analisis tabel/data teks, dan evaluasi argumen.",
+        proportional: "Bagilah proporsi kognitif: 60% 'HOTS' (C4-C6 berbasis stimulus TKA SD), 30% 'MOTS' (C3 penerapan kontekstual), dan 10% 'LOTS' (C2 pemahaman konsep).",
+        MOTS: "Semua soal berlevel 'MOTS' (C3: menerapkan konsep dalam situasi nyata siswa SD).",
+        LOTS: "Semua soal berlevel 'LOTS' (C1-C2: pemahaman konsep dasar)."
+      }[cognitiveMode] || "WAJIB 100% HOTS standar TKA SD.";
 
-      const systemPrompt = `Anda adalah pembuat soal ujian sekolah dasar/anak-anak profesional berbahasa Indonesia.
+      const systemPrompt = `Anda adalah tim penyusun soal Tes Kemampuan Akademik (TKA) Sekolah Dasar dan Asesmen Nasional (ANBK) tingkat nasional yang sangat cerdas dan berpengalaman.
+
+KARAKTERISTIK WAJIB SOAL TKA SD HOTS:
+1. BERBASIS STIMULUS (Context-Rich): Setiap soal WAJIB diawali stimulus singkat yang menarik bagi anak SD (berupa narasi pengamatan sains, cerita kehidupan sehari-hari, mini-data/angka hasil percobaan, atau dialog dua siswa yang berbeda pendapat) sebelum kalimat tanya.
+2. PENALARAN TINGKAT TINGGI (C4-C6): Siswa tidak bisa menjawab hanya dengan menebak atau menghafal buku teks. Siswa harus menghubungkan informasi dalam stimulus, membandingkan dua kondisi, menghitung multi-langkah (untuk numerasi), atau mengevaluasi kesimpulan yang paling logis.
+3. PENGECOH (DISTRACTOR) CERDAS: Pada pilihan ganda, opsi yang salah harus tampak masuk akal bagi siswa yang kurang teliti membaca stimulus (misalnya kesalahan dalam satu langkah logika), bukan opsi yang konyol atau jelas salah.
+4. BAHASA RAMAH ANAK & JELAS: Gunakan bahasa Indonesia baku yang komunikatif, jelas, dan sesuai usia siswa SD, tanpa ambiguitas.
+5. PEMBAHASAN RUNUT: Bagian 'explanation' harus menjelaskan langkah demi langkah cara menganalisis stimulus hingga menemukan jawaban benar.
+
 Anda WAJIB merespons HANYA dalam format JSON valid: { "questions": [ ... ] }.
-Skema setiap item:
-1. "mcq": { "type": "mcq", "cognitiveLevel": "LOTS"|"MOTS"|"HOTS", "question": "...", "options": ["A", "B", "C", "D"], "correctIndex": 0..3, "explanation": "..." }
-2. "match": { "type": "match", "cognitiveLevel": "LOTS"|"MOTS"|"HOTS", "question": "...", "pairs": [{"left": "...", "right": "..."}], "explanation": "..." }
-3. "tf": { "type": "tf", "cognitiveLevel": "LOTS"|"MOTS"|"HOTS", "question": "...", "correctBool": true|false, "explanation": "..." }
-4. "short": { "type": "short", "cognitiveLevel": "LOTS"|"MOTS"|"HOTS", "question": "...", "correctText": "...", "explanation": "..." }`;
+Skema setiap objek soal di dalam array "questions":
+1. "mcq": { "type": "mcq", "cognitiveLevel": "HOTS"|"MOTS"|"LOTS", "question": "Stimulus + Pertanyaan analitis", "options": ["Opsi A", "Opsi B", "Opsi C", "Opsi D"], "correctIndex": 0..3, "explanation": "Langkah analisis jawaban" }
+2. "match": { "type": "match", "cognitiveLevel": "HOTS"|"MOTS"|"LOTS", "question": "Stimulus + Instruksi menjodohkan", "pairs": [{"left": "Kondisi/Premis", "right": "Analisis/Dampak"}], "explanation": "Penjelasan hubungan pasangan" }
+3. "tf": { "type": "tf", "cognitiveLevel": "HOTS"|"MOTS"|"LOTS", "question": "Stimulus + Pernyataan yang harus dievaluasi", "correctBool": true|false, "explanation": "Alasan mengapa pernyataan benar/salah" }
+4. "short": { "type": "short", "cognitiveLevel": "HOTS"|"MOTS"|"LOTS", "question": "Stimulus masalah + Pertanyaan isian singkat (cantumkan instruksi format jawaban, misal: Tulis angkanya saja)", "correctText": "jawaban utama, variasi jawaban", "explanation": "Langkah penyelesaian" }`;
 
-      const userPrompt = `Buatkan tepat ${count} butir soal ujian baru (mulai variasi ke-${startNumber}) untuk siswa "${grade}" dengan topik "${topic}".
-Aturan Tipe: ${typeInstruction}
-Aturan Level: ${cogInstruction}
-Pastikan bahasa ramah anak, jelas, dan akurat.`;
+      const userPrompt = `Susun tepat ${count} butir soal TKA SD yang cerdas, unik, dan tidak berulang (mulai variasi ke-${startNumber}) untuk jenjang "${grade}" dengan topik/konteks "${topic}".
+Ketentuan Bentuk Soal: ${typeInstruction}
+Ketentuan Level Kognitif: ${cogInstruction}
+Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji daya nalar kritis siswa SD.`;
 
       const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
@@ -1541,7 +1572,7 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
         },
         body: JSON.stringify({
           model: "llama-3.3-70b-versatile",
-          temperature: 0.7,
+          temperature: 0.72,
           response_format: { type: "json_object" },
           messages: [
             { role: "system", content: systemPrompt },
@@ -1560,15 +1591,15 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
       const rawList = Array.isArray(parsed.questions) ? parsed.questions : [];
 
       return rawList.map((item, idx) => {
-        const id = `groq-${Date.now()}-${startNumber + idx}-${Math.random().toString(36).slice(2, 5)}`;
+        const id = `groq-tka-${Date.now()}-${startNumber + idx}-${Math.random().toString(36).slice(2, 5)}`;
         const cog = ['LOTS', 'MOTS', 'HOTS'].includes(String(item.cognitiveLevel).toUpperCase())
           ? String(item.cognitiveLevel).toUpperCase()
-          : 'MOTS';
+          : 'HOTS';
 
         if (item.type === 'match' && Array.isArray(item.pairs) && item.pairs.length >= 2) {
           return {
             id, type: 'match', cognitiveLevel: cog,
-            question: String(item.question || 'Cocokkan pasangan berikut!'),
+            question: String(item.question || 'Analisislah pasangan konsep berikut!'),
             pairs: item.pairs.slice(0, 4).map((p) => ({ left: String(p.left || ''), right: String(p.right || '') })),
             explanation: String(item.explanation || '')
           };
@@ -1619,11 +1650,11 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
       try {
         let generated = [];
         if (apiKey) {
-          const batchSize = 15;
+          const batchSize = 10;
           const totalBatches = Math.ceil(finalCount / batchSize);
           for (let b = 0; b < totalBatches; b++) {
             const batchCount = Math.min(batchSize, finalCount - generated.length);
-            btn.innerHTML = `<i data-lucide="refresh-cw" class="w-5 h-5 animate-spin"></i><span>Groq Llama 3.3 menyusun ${generated.length + batchCount}/${finalCount} soal...</span>`;
+            btn.innerHTML = `<i data-lucide="refresh-cw" class="w-5 h-5 animate-spin"></i><span>Menyusun ${generated.length + batchCount}/${finalCount} soal TKA HOTS...</span>`;
             lucide.createIcons();
             const batchItems = await requestGroqBatch({
               apiKey, topic, qType, grade, cognitiveMode, count: batchCount, startNumber: generated.length + 1
@@ -1640,16 +1671,16 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
         await saveAppData();
         await addLog(
           `${teacher.teacherName} (${teacher.className})`,
-          `Membuat ${generated.length} soal (${apiKey ? 'Groq Llama 3.3' : 'Template'}) topik "${topic}".`,
+          `Membuat ${generated.length} soal TKA SD HOTS (${apiKey ? 'Groq Llama 3.3' : 'Template'}) topik "${topic}".`,
           'success'
         );
-        showToast(`${generated.length} soal berhasil dibuat & siap dikerjakan siswa!`, 'success');
+        showToast(`${generated.length} soal TKA SD HOTS berhasil dibuat & disinkronkan!`, 'success');
       } catch (err) {
         console.error(err);
         showToast("Gagal membuat soal: " + err.message, "error");
       } finally {
         btn.disabled = false;
-        btn.innerHTML = `<i data-lucide="sparkles" class="w-5 h-5"></i><span id="btn-generate-ai-label">Generate ${document.getElementById('ai-count-input').value} Soal Sekarang</span>`;
+        btn.innerHTML = `<i data-lucide="sparkles" class="w-5 h-5"></i><span id="btn-generate-ai-label">Generate ${document.getElementById('ai-count-input').value} Soal TKA HOTS</span>`;
         lucide.createIcons();
       }
     }
@@ -1944,7 +1975,7 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
       typeBadgeEl.textContent = typeMeta.label;
       typeBadgeEl.className = `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl border font-extrabold text-xs ${typeMeta.badge}`;
 
-      const cogMeta = COGNITIVE_LABELS[(q.cognitiveLevel || 'MOTS').toUpperCase()] || COGNITIVE_LABELS.MOTS;
+      const cogMeta = COGNITIVE_LABELS[(q.cognitiveLevel || 'HOTS').toUpperCase()] || COGNITIVE_LABELS.HOTS;
       const cogBadgeEl = document.getElementById('question-cognitive-badge');
       cogBadgeEl.textContent = cogMeta.shortLabel;
       cogBadgeEl.className = `inline-flex items-center gap-1 px-3 py-1.5 rounded-2xl border font-extrabold text-xs ${cogMeta.badge}`;
@@ -2119,9 +2150,9 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
           else if (q.type === 'match') keySummary = `Pasangan Benar: ${(q.pairs || []).map((p) => `${escapeHtml(p.left)} → ${escapeHtml(p.right)}`).join(', ')}`;
 
           return `<div class="p-4 rounded-2xl border-2 ${isOk ? 'bg-emerald-50/50 border-emerald-200' : 'bg-rose-50/50 border-rose-200'}">
-            <p class="font-extrabold text-sm text-slate-800">${idx + 1}. ${escapeHtml(q.question)}</p>
-            <p class="text-xs font-bold text-emerald-700 mt-1">${keySummary}</p>
-            ${q.explanation ? `<p class="text-xs text-slate-600 mt-1">Pembahasan: ${escapeHtml(q.explanation)}</p>` : ''}
+            <p class="font-extrabold text-sm text-slate-800 whitespace-pre-line">${idx + 1}. ${escapeHtml(q.question)}</p>
+            <p class="text-xs font-bold text-emerald-700 mt-2">${keySummary}</p>
+            ${q.explanation ? `<p class="text-xs text-slate-600 mt-1.5 bg-white/80 p-2.5 rounded-xl border border-slate-200/70"><strong>Pembahasan TKA:</strong> ${escapeHtml(q.explanation)}</p>` : ''}
           </div>`;
         }).join('');
       }
@@ -2146,13 +2177,13 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
       document.getElementById('capacity-label').textContent = `${totalQ} / 100 Soal`;
       document.getElementById('capacity-bar').style.width = `${Math.min(100, totalQ)}%`;
 
-      const lotsCount = teacher.questions.filter((q) => (q.cognitiveLevel || 'MOTS') === 'LOTS').length;
-      const motsCount = teacher.questions.filter((q) => (q.cognitiveLevel || 'MOTS') === 'MOTS').length;
-      const hotsCount = teacher.questions.filter((q) => (q.cognitiveLevel || 'MOTS') === 'HOTS').length;
+      const lotsCount = teacher.questions.filter((q) => (q.cognitiveLevel || 'HOTS') === 'LOTS').length;
+      const motsCount = teacher.questions.filter((q) => (q.cognitiveLevel || 'HOTS') === 'MOTS').length;
+      const hotsCount = teacher.questions.filter((q) => (q.cognitiveLevel || 'HOTS') === 'HOTS').length;
       document.getElementById('cognitive-summary-badges').innerHTML = `
-        <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">LOTS: ${lotsCount}</span>
-        <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">MOTS: ${motsCount}</span>
         <span class="px-2 py-0.5 rounded-md bg-fuchsia-100 text-fuchsia-900">HOTS: ${hotsCount}</span>
+        <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">MOTS: ${motsCount}</span>
+        <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">LOTS: ${lotsCount}</span>
       `;
 
       const listEl = document.getElementById('teacher-questions-list');
@@ -2161,7 +2192,7 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
         .filter(({ q }) => {
           const matchSearch = !bankSearchQuery || q.question.toLowerCase().includes(bankSearchQuery.toLowerCase());
           const matchType = bankTypeFilter === 'all' || q.type === bankTypeFilter;
-          const matchCog = bankCognitiveFilter === 'all' || (q.cognitiveLevel || 'MOTS') === bankCognitiveFilter;
+          const matchCog = bankCognitiveFilter === 'all' || (q.cognitiveLevel || 'HOTS') === bankCognitiveFilter;
           return matchSearch && matchType && matchCog;
         });
 
@@ -2170,7 +2201,7 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
       } else {
         listEl.innerHTML = filtered.map(({ q, originalIdx }) => {
           const typeMeta = TYPE_LABELS[q.type] || TYPE_LABELS.mcq;
-          const cogMeta = COGNITIVE_LABELS[(q.cognitiveLevel || 'MOTS').toUpperCase()] || COGNITIVE_LABELS.MOTS;
+          const cogMeta = COGNITIVE_LABELS[(q.cognitiveLevel || 'HOTS').toUpperCase()] || COGNITIVE_LABELS.HOTS;
           return `<div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white transition-all">
             <div class="flex items-start justify-between gap-2">
               <div class="flex flex-wrap items-center gap-1.5">
@@ -2180,7 +2211,7 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
               </div>
               <button type="button" data-delete-q="${q.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
             </div>
-            <p class="font-extrabold text-sm text-slate-800 mt-2">${escapeHtml(q.question)}</p>
+            <p class="font-extrabold text-sm text-slate-800 mt-2 whitespace-pre-line">${escapeHtml(q.question)}</p>
           </div>`;
         }).join('');
       }
@@ -2243,10 +2274,8 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
       refreshAllUI();
       lucide.createIcons();
 
-      // Interval 1 detik untuk menghitung mundur token dinamis secara real-time
       setInterval(updateDynamicTokenTickers, 1000);
 
-      // Anti-cheating listener (pindah tab / kehilangan fokus)
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) triggerStudentViolation('Siswa membuka tab atau aplikasi lain');
       });
@@ -2257,7 +2286,6 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
         document.getElementById('cheating-warning-modal').classList.add('hidden');
       };
 
-      // Modal Pengaturan AI & Sinkronisasi Cloud
       document.getElementById('btn-open-cloud-settings-nav').onclick = openCloudSettingsModal;
       document.getElementById('btn-home-open-settings').onclick = openCloudSettingsModal;
       document.getElementById('btn-teacher-open-settings').onclick = openCloudSettingsModal;
@@ -2313,11 +2341,9 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
         }
       };
 
-      // Salin Link Auto-Sync Siswa
       document.getElementById('btn-home-copy-student-link').onclick = copyStudentAutoSyncLink;
       document.getElementById('btn-teacher-copy-link').onclick = copyStudentAutoSyncLink;
 
-      // Navigasi Role & PIN
       document.getElementById('nav-brand-btn').onclick = () => navigateTo('home');
       document.querySelectorAll('.nav-item').forEach((b) => b.onclick = () => navigateTo(b.getAttribute('data-nav')));
       document.querySelectorAll('[data-role-card]').forEach((c) => c.onclick = () => navigateTo(c.getAttribute('data-role-card')));
@@ -2339,7 +2365,6 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
         }
       };
 
-      // Login & Ujian Siswa (Validasi Token Dinamis / Statis)
       document.getElementById('student-class-select').onchange = updateStudentLoginCardInfo;
       document.getElementById('student-login-form').onsubmit = (e) => {
         e.preventDefault();
@@ -2375,7 +2400,6 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
       document.getElementById('btn-toggle-review').onclick = () => { studentState.showReview = !studentState.showReview; renderStudentResult(); };
       document.getElementById('btn-result-home').onclick = () => { studentState.stage = 'login'; switchView('home'); };
 
-      // Panel Guru & Kontrol Token Dinamis
       document.getElementById('teacher-class-selector').onchange = (e) => {
         appData.activeTeacherId = e.target.value;
         renderTeacherPanel();
@@ -2405,287 +2429,4 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
         showToast('Token kelas berhasil diacak ulang sekarang!', 'success');
       };
 
-      document.getElementById('btn-copy-live-token').onclick = () => {
-        const current = document.getElementById('teacher-live-token-display').textContent;
-        navigator.clipboard.writeText(current).then(() => {
-          showToast(`Token "${current}" disalin ke clipboard!`, 'success');
-        });
-      };
-
-      document.getElementById('btn-teacher-save-settings').onclick = async () => {
-        const teacher = getActiveTeacher();
-        teacher.teacherName = document.getElementById('cfg-teacher-name').value.trim() || teacher.teacherName;
-        teacher.className = document.getElementById('cfg-class-name').value.trim() || teacher.className;
-        teacher.examTitle = document.getElementById('cfg-exam-title').value.trim() || teacher.examTitle;
-        teacher.durationMinutes = Math.max(1, parseInt(document.getElementById('cfg-exam-duration').value, 10) || 15);
-        teacher.token = (document.getElementById('cfg-exam-token').value.trim() || 'KLS1A').toUpperCase();
-        teacher.tokenMode = document.getElementById('cfg-token-mode').value;
-        teacher.tokenIntervalMinutes = parseInt(document.getElementById('cfg-token-interval').value, 10) || 5;
-        appData.adminPin = document.getElementById('cfg-admin-pin').value.trim() || '123456';
-        await saveAppData();
-        showToast('Paket kelas & pengaturan token berhasil disimpan!', 'success');
-      };
-
-      // Pratinjau Soal Modal
-      document.getElementById('btn-teacher-preview').onclick = () => {
-        const teacher = getActiveTeacher();
-        document.getElementById('preview-subtitle').textContent = `${teacher.className} • ${teacher.examTitle} (${teacher.questions.length} Soal)`;
-        const letters = ['A', 'B', 'C', 'D'];
-        document.getElementById('preview-content').innerHTML = teacher.questions.length === 0
-          ? `<p class="text-center text-slate-400 font-bold py-8">Belum ada soal dalam paket ini.</p>`
-          : teacher.questions.map((q, i) => {
-              let detail = '';
-              if (q.type === 'mcq') {
-                detail = `<ul class="mt-2 space-y-1 text-xs">${q.options.map((o, idx) => `<li class="${idx === q.correctIndex ? 'font-black text-emerald-700' : 'text-slate-600'}">${letters[idx]}. ${escapeHtml(o)} ${idx === q.correctIndex ? '✓' : ''}</li>`).join('')}</ul>`;
-              } else if (q.type === 'tf') {
-                detail = `<p class="mt-1 text-xs font-black text-emerald-700">Kunci: ${q.correctBool ? 'BENAR' : 'SALAH'}</p>`;
-              } else if (q.type === 'short') {
-                detail = `<p class="mt-1 text-xs font-black text-emerald-700">Kunci: ${escapeHtml(q.correctText)}</p>`;
-              } else if (q.type === 'match') {
-                detail = `<ul class="mt-1 text-xs text-emerald-700 font-bold">${(q.pairs || []).map((p) => `<li>• ${escapeHtml(p.left)} → ${escapeHtml(p.right)}</li>`).join('')}</ul>`;
-              }
-              return `<div class="p-4 rounded-2xl border border-slate-200 bg-slate-50">
-                <p class="font-extrabold text-sm text-slate-800">${i + 1}. ${escapeHtml(q.question)}</p>
-                ${detail}
-              </div>`;
-            }).join('');
-        document.getElementById('preview-modal').classList.remove('hidden');
-        lucide.createIcons();
-      };
-      document.getElementById('btn-close-preview').onclick = () => document.getElementById('preview-modal').classList.add('hidden');
-
-      // Kosongkan & Muat Contoh Soal
-      document.getElementById('btn-clear-all-questions').onclick = async () => {
-        if (!confirm('Kosongkan semua soal di kelas ini?')) return;
-        const teacher = getActiveTeacher();
-        teacher.questions = [];
-        await saveAppData();
-        showToast('Daftar soal berhasil dikosongkan.', 'info');
-      };
-      document.getElementById('btn-reset-default-questions').onclick = async () => {
-        const teacher = getActiveTeacher();
-        teacher.questions = JSON.parse(JSON.stringify(DEFAULT_APP_DATA.teachers[0].questions));
-        await saveAppData();
-        showToast('Contoh soal bawaan berhasil dimuat.', 'success');
-      };
-
-      // Tambah & Hapus Kelas
-      document.getElementById('btn-open-add-teacher').onclick = () => document.getElementById('add-teacher-modal').classList.remove('hidden');
-      document.getElementById('btn-close-add-teacher').onclick = () => document.getElementById('add-teacher-modal').classList.add('hidden');
-      document.getElementById('btn-cancel-add-teacher').onclick = () => document.getElementById('add-teacher-modal').classList.add('hidden');
-      document.getElementById('add-teacher-form').onsubmit = async (e) => {
-        e.preventDefault();
-        const newId = 'guru-' + Date.now();
-        appData.teachers.push({
-          id: newId,
-          teacherName: document.getElementById('new-teacher-name').value.trim(),
-          className: document.getElementById('new-teacher-class').value.trim(),
-          token: document.getElementById('new-teacher-token').value.trim().toUpperCase(),
-          tokenMode: 'dynamic',
-          tokenIntervalMinutes: 5,
-          tokenSalt: Math.floor(Math.random() * 500) + 10,
-          examTitle: document.getElementById('new-teacher-exam-title').value.trim(),
-          durationMinutes: 20,
-          questions: JSON.parse(JSON.stringify(DEFAULT_APP_DATA.teachers[0].questions))
-        });
-        appData.activeTeacherId = newId;
-        await saveAppData();
-        document.getElementById('add-teacher-modal').classList.add('hidden');
-        showToast('Ruang kelas baru berhasil dibuat!', 'success');
-      };
-      document.getElementById('btn-delete-teacher-class').onclick = async () => {
-        if (appData.teachers.length <= 1) {
-          showToast('Minimal harus ada 1 ruang kelas aktif.', 'warning');
-          return;
-        }
-        const active = getActiveTeacher();
-        if (!confirm(`Hapus ruang kelas "${active.className}"?`)) return;
-        appData.teachers = appData.teachers.filter((t) => t.id !== active.id);
-        appData.activeTeacherId = appData.teachers[0].id;
-        await saveAppData();
-        showToast('Ruang kelas dihapus.', 'info');
-      };
-
-      // Tab AI vs Manual
-      document.getElementById('tab-btn-ai').onclick = () => {
-        document.getElementById('ai-generator-form').classList.remove('hidden');
-        document.getElementById('manual-question-form').classList.add('hidden');
-        document.getElementById('tab-btn-ai').className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-indigo-600 to-sky-600 text-white shadow-sm';
-        document.getElementById('tab-btn-manual').className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600';
-      };
-      document.getElementById('tab-btn-manual').onclick = () => {
-        document.getElementById('ai-generator-form').classList.add('hidden');
-        document.getElementById('manual-question-form').classList.remove('hidden');
-        document.getElementById('tab-btn-manual').className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-sky-600 to-indigo-600 text-white shadow-sm';
-        document.getElementById('tab-btn-ai').className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600';
-      };
-
-      // Slider Jumlah Soal AI
-      const syncAiCount = (v) => {
-        const clamped = Math.max(1, Math.min(100, parseInt(v, 10) || 5));
-        document.getElementById('ai-count-input').value = clamped;
-        document.getElementById('ai-count-slider').value = clamped;
-        document.getElementById('btn-generate-ai-label').textContent = `Generate ${clamped} Soal Sekarang`;
-      };
-      document.getElementById('ai-count-input').oninput = (e) => syncAiCount(e.target.value);
-      document.getElementById('ai-count-slider').oninput = (e) => syncAiCount(e.target.value);
-      document.querySelectorAll('.quick-count-btn').forEach((b) => b.onclick = () => syncAiCount(b.getAttribute('data-quick-count')));
-
-      document.getElementById('ai-generator-form').onsubmit = (e) => {
-        e.preventDefault();
-        const topic = document.getElementById('ai-topic-input').value.trim();
-        const qType = document.getElementById('ai-type-select').value;
-        const grade = document.getElementById('ai-grade-select').value;
-        const cognitiveMode = document.getElementById('ai-cognitive-select').value;
-        const count = parseInt(document.getElementById('ai-count-input').value, 10) || 5;
-        const mode = document.querySelector('input[name="ai-insert-mode"]:checked').value;
-        handleGenerateQuestions(topic, qType, grade, cognitiveMode, count, mode);
-      };
-
-      // Input Manual Soal
-      document.querySelectorAll('.manual-type-btn').forEach((b) => {
-        b.onclick = () => {
-          manualQuestionType = b.getAttribute('data-manual-type');
-          document.querySelectorAll('.manual-type-btn').forEach((btn) => {
-            btn.className = btn === b
-              ? 'manual-type-btn py-2 px-1.5 rounded-lg text-[11px] font-extrabold bg-white text-sky-700 shadow-sm'
-              : 'manual-type-btn py-2 px-1.5 rounded-lg text-[11px] font-extrabold text-slate-600';
-          });
-          ['mcq', 'match', 'tf', 'short'].forEach((t) => {
-            document.getElementById(`manual-fields-${t}`).classList.toggle('hidden', t !== manualQuestionType);
-          });
-        };
-      });
-      document.querySelectorAll('.correct-selector').forEach((b) => {
-        b.onclick = () => {
-          selectedCorrectOption = parseInt(b.getAttribute('data-correct-btn'), 10);
-          document.querySelectorAll('.correct-selector').forEach((btn, i) => {
-            btn.className = i === selectedCorrectOption
-              ? 'correct-selector w-9 h-9 rounded-xl font-black text-sm shrink-0 bg-emerald-500 text-white'
-              : 'correct-selector w-9 h-9 rounded-xl font-black text-sm shrink-0 bg-slate-100 text-slate-600';
-          });
-        };
-      });
-      document.getElementById('tf-btn-true').onclick = () => {
-        selectedTfAnswer = true;
-        document.getElementById('tf-btn-true').className = 'py-3 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-800 font-black text-sm';
-        document.getElementById('tf-btn-false').className = 'py-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-600 font-black text-sm';
-      };
-      document.getElementById('tf-btn-false').onclick = () => {
-        selectedTfAnswer = false;
-        document.getElementById('tf-btn-false').className = 'py-3 rounded-2xl border-2 border-rose-500 bg-rose-50 text-rose-800 font-black text-sm';
-        document.getElementById('tf-btn-true').className = 'py-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-600 font-black text-sm';
-      };
-
-      document.getElementById('manual-question-form').onsubmit = async (e) => {
-        e.preventDefault();
-        const teacher = getActiveTeacher();
-        const qText = document.getElementById('manual-q-text').value.trim();
-        if (!qText) return showToast('Tulis pertanyaan terlebih dahulu!', 'warning');
-
-        const newObj = {
-          id: 'manual-' + Date.now(),
-          type: manualQuestionType,
-          cognitiveLevel: document.getElementById('manual-cognitive-select').value,
-          question: qText,
-          explanation: document.getElementById('manual-explanation').value.trim()
-        };
-
-        if (manualQuestionType === 'mcq') {
-          newObj.options = [0, 1, 2, 3].map((i) => document.getElementById(`manual-opt-${i}`).value.trim() || `Pilihan ${i + 1}`);
-          newObj.correctIndex = selectedCorrectOption;
-        } else if (manualQuestionType === 'tf') {
-          newObj.correctBool = selectedTfAnswer;
-        } else if (manualQuestionType === 'short') {
-          newObj.correctText = document.getElementById('manual-short-answer').value.trim() || 'Benar';
-        } else if (manualQuestionType === 'match') {
-          newObj.pairs = [0, 1, 2, 3]
-            .map((i) => ({ left: document.getElementById(`match-left-${i}`).value.trim(), right: document.getElementById(`match-right-${i}`).value.trim() }))
-            .filter((p) => p.left && p.right);
-        }
-
-        teacher.questions.push(newObj);
-        document.getElementById('manual-q-text').value = '';
-        await saveAppData();
-        showToast('Soal manual berhasil ditambahkan!', 'success');
-      };
-
-      // Filter & Hapus Bank Soal
-      document.getElementById('bank-search-input').oninput = (e) => { bankSearchQuery = e.target.value; renderTeacherPanel(); };
-      document.getElementById('bank-type-filter').onchange = (e) => { bankTypeFilter = e.target.value; renderTeacherPanel(); };
-      document.getElementById('bank-cognitive-filter').onchange = (e) => { bankCognitiveFilter = e.target.value; renderTeacherPanel(); };
-      document.getElementById('teacher-questions-list').onclick = async (e) => {
-        const delBtn = e.target.closest('[data-delete-q]');
-        if (delBtn) {
-          const teacher = getActiveTeacher();
-          teacher.questions = teacher.questions.filter((q) => q.id !== delBtn.getAttribute('data-delete-q'));
-          await saveAppData();
-        }
-      };
-
-      // Proktor Actions
-      document.getElementById('proctor-class-filter').onchange = (e) => { proctorClassFilter = e.target.value; renderProctorDashboard(); };
-      document.querySelectorAll('.proctor-filter-btn').forEach((b) => {
-        b.onclick = () => {
-          proctorStatusFilter = b.getAttribute('data-proctor-filter');
-          document.querySelectorAll('.proctor-filter-btn').forEach((btn) => {
-            btn.className = btn === b
-              ? 'proctor-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm'
-              : 'proctor-filter-btn px-3 py-1.5 rounded-lg text-slate-500';
-          });
-          renderProctorDashboard();
-        };
-      });
-
-      document.getElementById('btn-add-sim-student').onclick = async () => {
-        const teacher = getActiveTeacher();
-        const names = ['Budi Santoso', 'Citra Lestari', 'Dimas Pratama', 'Eka Putri', 'Fajar Nugroho'];
-        const randName = names[Math.floor(Math.random() * names.length)];
-        const sid = 'sim-' + Date.now();
-        await upsertStudentSession({
-          id: sid,
-          createdAt: Date.now(),
-          teacherId: teacher.id,
-          className: teacher.className,
-          teacherName: teacher.teacherName,
-          name: randName,
-          absen: String(Math.floor(Math.random() * 30) + 1).padStart(2, '0'),
-          status: 'active',
-          answeredCount: Math.min(teacher.questions.length, 2),
-          totalQuestions: teacher.questions.length,
-          remainingSeconds: teacher.durationMinutes * 60,
-          violations: 0,
-          score: null
-        });
-        renderProctorDashboard();
-        showToast(`Peserta simulasi ${randName} ditambahkan.`, 'info');
-      };
-
-      document.getElementById('btn-export-csv').onclick = () => {
-        const rows = [['Nama', 'Absen', 'Kelas', 'Status', 'Dijawab', 'Total Soal', 'Nilai']];
-        sessionsData.forEach((s) => {
-          rows.push([s.name, s.absen, s.className, s.status, s.answeredCount, s.totalQuestions, s.score ?? '-']);
-        });
-        const csvContent = 'data:text/csv;charset=utf-8,' + rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
-        const link = document.createElement('a');
-        link.href = encodeURI(csvContent);
-        link.download = `Rekap_Ujian_CAT_Ceria_${new Date().toISOString().slice(0, 10)}.csv`;
-        link.click();
-      };
-
-      document.getElementById('proctor-students-tbody').onclick = async (e) => {
-        const btn = e.target.closest('[data-proctor-action]');
-        if (!btn) return;
-        const sid = btn.getAttribute('data-sid');
-        const action = btn.getAttribute('data-proctor-action');
-        const target = sessionsData.find((s) => s.id === sid);
-        if (!target) return;
-        if (action === 'unlock') await upsertStudentSession({ id: sid, status: 'active', violations: 0 });
-        if (action === 'add_time') await upsertStudentSession({ id: sid, remainingSeconds: (target.remainingSeconds || 0) + 300 });
-        if (action === 'force_finish') await upsertStudentSession({ id: sid, status: 'finished', score: target.score ?? 0 });
-        renderProctorDashboard();
-      };
-    });
-  </script>
-</body>
-</html>
+      document.getElementById('btn-copy-live-token
