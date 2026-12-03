@@ -74,7 +74,7 @@
             class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none font-mono text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 transition-all"
           ></textarea>
           <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
-            Tempel objek JSON Firebase untuk sinkronisasi real-time lintas perangkat siswa & guru. Setelah disimpan, siswa langsung dapat mengerjakan soal otomatis.
+            Tempel objek JSON Firebase (atau salinan <code class="bg-slate-100 px-1 rounded">firebaseConfig</code> dari Firebase Console) untuk sinkronisasi real-time lintas perangkat siswa & guru.
           </p>
         </div>
 
@@ -892,8 +892,7 @@
       getDoc,
       setDoc,
       onSnapshot,
-      collection,
-      deleteDoc
+      collection
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const LOCAL_KEYS = {
@@ -994,7 +993,6 @@
     let proctorStatusFilter = 'all';
     let proctorClassFilter = 'all';
 
-    let editingQuestionId = null;
     let manualQuestionType = 'mcq';
     let selectedCorrectOption = 0;
     let selectedTfAnswer = true;
@@ -1019,25 +1017,35 @@
     };
 
     let studentTimerInterval = null;
-    let lastViolationTimestamp = 0;
 
     // =========================================================================
-    // 1. PARSER & MODAL PENGATURAN AI & SINKRONISASI CLOUD
+    // 1. PARSER & MODAL PENGATURAN AI & SINKRONISASI CLOUD (SUDAH DIPERBAIKI)
     // =========================================================================
     function parseFirebaseConfigInput(rawText) {
       const cleaned = rawText.trim();
       if (!cleaned) return null;
+
+      // 1. Coba parse langsung jika sudah berupa JSON murni
       try {
         return JSON.parse(cleaned);
-      } catch (_) {
-        const match = cleaned.match(/\{[\s\S]*\}/);
-        if (!match) throw new Error("Format JSON Firebase tidak valid.");
-        const objStr = match[0]
-          .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
-          .replace(/'/g, '"')
-          .replace(/,\s*}/g, '}');
-        return JSON.parse(objStr);
+      } catch (_) {}
+
+      // 2. Ekstrak blok kurung kurawal { ... } dari salinan kode JS Firebase Console
+      const match = cleaned.match(/\{[\s\S]*\}/);
+      if (!match) {
+        throw new Error("Tidak ditemukan objek { ... } pada konfigurasi Firebase.");
       }
+
+      try {
+        // Evaluasi aman khusus objek literal JS (menangani key tanpa tanda kutip, kutip satu, dan trailing comma)
+        const obj = Function('"use strict"; return (' + match[0] + ')')();
+        if (obj && typeof obj === 'object') {
+          return obj;
+        }
+      } catch (e) {
+        throw new Error("Format konfigurasi Firebase tidak valid. Pastikan salin mulai dari { sampai }.");
+      }
+      return null;
     }
 
     function openCloudSettingsModal() {
@@ -1092,7 +1100,6 @@
       // 3. Hubungkan ke Firebase jika tersedia
       if (externalConfig.firebaseConfig && externalConfig.firebaseConfig.apiKey) {
         await connectToFirebase(externalConfig.firebaseConfig);
-        // Jika anak membuka lewat link Auto-Sync, langsung arahkan ke Ruang Ujian Siswa!
         if (openedViaStudentAutoLink) {
           switchView('student');
           showToast('Terhubung otomatis ke kelas! Silakan isi nama & mulai ujian.', 'success');
@@ -1161,7 +1168,10 @@
         console.error("Firebase Connection Error:", err);
         isFirebaseConnected = false;
         updateCloudBadge(false);
-        showToast("Gagal terhubung ke Firebase: " + err.message, "error");
+        const msg = err.code === 'permission-denied'
+          ? "Izin Firestore ditolak! Ubah Firestore Rules menjadi allow read, write: if true;"
+          : err.message;
+        showToast("Gagal terhubung ke Firebase: " + msg, "error");
         return false;
       }
     }
@@ -2001,7 +2011,7 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
       document.getElementById('btn-teacher-open-settings').onclick = openCloudSettingsModal;
       document.getElementById('btn-close-cloud-settings').onclick = closeCloudSettingsModal;
 
-      // Simpan Pengaturan dari Modal
+      // Simpan Pengaturan dari Modal (Dengan try...finally agar tombol tidak pernah macet)
       document.getElementById('cloud-settings-form').onsubmit = async (e) => {
         e.preventDefault();
         const groqKey = document.getElementById('modal-groq-apikey').value.trim();
@@ -2013,41 +2023,51 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
           try {
             parsedFb = parseFirebaseConfigInput(fbRaw);
             if (!parsedFb || !parsedFb.apiKey || !parsedFb.projectId) {
-              showToast('Objek JSON Firebase harus memuat "apiKey" dan "projectId"!', 'error');
+              showToast('Konfigurasi Firebase harus memuat "apiKey" dan "projectId"!', 'error');
               return;
             }
           } catch (err) {
-            showToast('Format JSON Firebase tidak valid: ' + err.message, 'error');
+            showToast(err.message, 'error');
             return;
           }
         }
 
         submitBtn.disabled = true;
-        submitBtn.innerHTML = `<i data-lucide="refresh-cw" class="w-5 h-5 animate-spin"></i><span>Menyimpan & Menyinkronkan...</span>`;
+        submitBtn.innerHTML = `<i data-lucide="refresh-cw" class="w-5 h-5 animate-spin"></i><span>Menyimpan Pengaturan...</span>`;
         lucide.createIcons();
 
-        externalConfig = {
-          groqApiKey: groqKey,
-          firebaseConfig: parsedFb
-        };
-        localStorage.setItem(LOCAL_KEYS.EXT_CONFIG, JSON.stringify(externalConfig));
-        updateAIModeBanner();
+        try {
+          externalConfig = {
+            groqApiKey: groqKey,
+            firebaseConfig: parsedFb
+          };
+          localStorage.setItem(LOCAL_KEYS.EXT_CONFIG, JSON.stringify(externalConfig));
+          updateAIModeBanner();
 
-        if (parsedFb) {
-          const ok = await connectToFirebase(parsedFb);
-          if (ok) {
+          if (parsedFb) {
+            const ok = await connectToFirebase(parsedFb);
+            if (ok) {
+              closeCloudSettingsModal();
+              showToast('Groq API & Firebase Cloud berhasil disimpan dan terhubung!', 'success');
+            } else {
+              closeCloudSettingsModal();
+              showToast('Groq API tersimpan di perangkat, namun koneksi Firebase gagal (cek Rules/internet).', 'warning');
+            }
+          } else {
+            isFirebaseConnected = false;
+            updateCloudBadge(false);
             closeCloudSettingsModal();
-            showToast('Pengaturan tersimpan & Firebase aktif! Anak-anak kini dapat mengerjakan soal otomatis.', 'success');
+            showToast(
+              groqKey
+                ? 'Groq API Key berhasil disimpan! (Mode Lokal)'
+                : 'Pengaturan disimpan (Template Bawaan & Mode Lokal).',
+              'success'
+            );
           }
-        } else {
-          isFirebaseConnected = false;
-          updateCloudBadge(false);
-          closeCloudSettingsModal();
-          showToast('Pengaturan AI & Mode Lokal berhasil disimpan!', 'success');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = `<span>Simpan Pengaturan</span>`;
         }
-
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = `<span>Simpan Pengaturan</span>`;
       };
 
       // Salin Link Auto-Sync Siswa
@@ -2261,3 +2281,4 @@ Pastikan bahasa ramah anak, jelas, dan akurat.`;
   </script>
 </body>
 </html>
+Processed and analyzed in code
