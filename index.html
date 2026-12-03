@@ -132,7 +132,7 @@
           <h4 class="font-black text-lg">Tambah Guru Kelas Baru</h4>
           <p class="text-xs text-sky-100">Buat ruang ujian & bank soal khusus kelas baru</p>
         </div>
-        <button id="btn-close-add-teacher" class="p-2 rounded-xl bg-white/20 hover:bg-white/30 text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button type="button" id="btn-close-add-teacher" class="p-2 rounded-xl bg-white/20 hover:bg-white/30 text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form id="add-teacher-form" class="p-6 space-y-4">
         <div>
@@ -142,11 +142,11 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-extrabold text-slate-700 mb-1">Nama Kelas</label>
-            <input type="text" id="new-teacher-class" required placeholder="Contoh: Kelas 5A" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 outline-none text-sm font-bold" />
+            <input type="text" id="new-teacher-class" required placeholder="Contoh: Kelas 5B" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 outline-none text-sm font-bold" />
           </div>
           <div>
             <label class="block text-xs font-extrabold text-slate-700 mb-1">Kode Dasar Token</label>
-            <input type="text" id="new-teacher-token" required placeholder="KLS5A" class="w-full px-4 py-2.5 rounded-xl border-2 border-amber-300 bg-amber-50 outline-none text-sm font-black uppercase text-center" />
+            <input type="text" id="new-teacher-token" required placeholder="KLS5B" class="w-full px-4 py-2.5 rounded-xl border-2 border-amber-300 bg-amber-50 outline-none text-sm font-black uppercase text-center" />
           </div>
         </div>
         <div>
@@ -169,7 +169,7 @@
           <h4 class="font-extrabold text-lg">Pratinjau Paket Soal Kelas</h4>
           <p id="preview-subtitle" class="text-xs text-sky-100">Daftar seluruh soal aktif</p>
         </div>
-        <button id="btn-close-preview" class="p-2 rounded-xl bg-white/20 hover:bg-white/30 text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button type="button" id="btn-close-preview" class="p-2 rounded-xl bg-white/20 hover:bg-white/30 text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div id="preview-content" class="p-6 overflow-y-auto space-y-4"></div>
     </div>
@@ -182,7 +182,7 @@
       <h3 class="text-xl font-black text-slate-800">Ups! Jangan Tinggalkan Layar Ujian Ya!</h3>
       <p id="warning-reason-text" class="text-sm text-slate-600">Terdeteksi aktivitas keluar dari layar ujian.</p>
       <div id="warning-count-badge" class="inline-block px-4 py-2 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 font-extrabold text-sm">Peringatan ke-1 dari 3</div>
-      <button id="btn-acknowledge-warning" class="w-full py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-amber-950 font-black text-sm shadow-md">Saya Mengerti, Lanjutkan Ujian</button>
+      <button type="button" id="btn-acknowledge-warning" class="w-full py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-amber-950 font-black text-sm shadow-md">Saya Mengerti, Lanjutkan Ujian</button>
     </div>
   </div>
 
@@ -192,8 +192,8 @@
       <h3 class="text-xl font-black text-slate-800">Sudah Selesai Mengerjakan?</h3>
       <p id="confirm-finish-text" class="text-sm text-slate-600">Pastikan semua jawaban sudah diperiksa dengan teliti ya!</p>
       <div class="grid grid-cols-2 gap-3 pt-2">
-        <button id="btn-cancel-finish" class="py-3 rounded-2xl bg-slate-100 text-slate-700 font-bold text-sm">Periksa Lagi</button>
-        <button id="btn-confirm-finish" class="py-3 rounded-2xl bg-emerald-500 text-white font-black text-sm shadow-md">Ya, Kumpulkan!</button>
+        <button type="button" id="btn-cancel-finish" class="py-3 rounded-2xl bg-slate-100 text-slate-700 font-bold text-sm">Periksa Lagi</button>
+        <button type="button" id="btn-confirm-finish" class="py-3 rounded-2xl bg-emerald-500 text-white font-black text-sm shadow-md">Ya, Kumpulkan!</button>
       </div>
     </div>
   </div>
@@ -213,7 +213,7 @@
   <!-- NAVBAR GLOBAL -->
   <header class="bg-white/90 backdrop-blur-md border-b border-sky-100 sticky top-0 z-30 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <button id="nav-brand-btn" class="flex items-center gap-3 group text-left focus:outline-none">
+      <button type="button" id="nav-brand-btn" class="flex items-center gap-3 group text-left focus:outline-none">
         <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-500 to-blue-600 flex items-center justify-center text-white shadow-md">
           <i data-lucide="award" class="w-6 h-6"></i>
         </div>
@@ -233,21 +233,21 @@
       </button>
 
       <nav id="main-navbar" class="flex items-center gap-1.5 sm:gap-2 bg-slate-100/80 p-1.5 rounded-2xl border border-slate-200/60">
-        <button data-nav="home" class="nav-item px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-white text-sky-700 shadow-sm">Beranda</button>
-        <button data-nav="student" class="nav-item flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-slate-600 hover:text-amber-700">
+        <button type="button" data-nav="home" class="nav-item px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-white text-sky-700 shadow-sm">Beranda</button>
+        <button type="button" data-nav="student" class="nav-item flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-slate-600 hover:text-amber-700">
           <i data-lucide="user-check" class="w-4 h-4"></i><span>Siswa</span>
         </button>
-        <button data-nav="teacher" class="nav-item flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-slate-600 hover:text-sky-700">
+        <button type="button" data-nav="teacher" class="nav-item flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-slate-600 hover:text-sky-700">
           <span id="nav-teacher-icon"><i data-lucide="lock" class="w-3.5 h-3.5 text-rose-500"></i></span><span>Guru</span>
         </button>
-        <button data-nav="proctor" class="nav-item flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-slate-600 hover:text-emerald-700">
+        <button type="button" data-nav="proctor" class="nav-item flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-slate-600 hover:text-emerald-700">
           <span id="nav-proctor-icon"><i data-lucide="lock" class="w-3.5 h-3.5 text-rose-500"></i></span><span>Proktor</span>
         </button>
         <button type="button" id="btn-open-cloud-settings-nav" title="Pengaturan AI & Sinkronisasi Cloud" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition-all">
           <i data-lucide="settings" class="w-4 h-4"></i>
           <span class="hidden md:inline">AI & Cloud</span>
         </button>
-        <button id="nav-lock-admin-btn" class="hidden flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-extrabold">
+        <button type="button" id="nav-lock-admin-btn" class="hidden flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-extrabold" title="Kunci Admin">
           <i data-lucide="lock" class="w-3.5 h-3.5"></i>
         </button>
       </nav>
@@ -419,7 +419,7 @@
             <div id="exam-timer-box" class="flex items-center gap-2 px-4 py-2.5 rounded-2xl font-black text-lg sm:text-xl border-2 bg-sky-50 border-sky-200 text-sky-800">
               <i data-lucide="clock" class="w-5 h-5"></i><span id="exam-timer-text">15:00</span>
             </div>
-            <button id="btn-header-finish" class="px-4 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs sm:text-sm">Selesai Ujian</button>
+            <button type="button" id="btn-header-finish" class="px-4 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs sm:text-sm">Selesai Ujian</button>
           </div>
         </div>
 
@@ -490,8 +490,8 @@
               <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200"><span id="result-total-count" class="block text-2xl font-black text-sky-600">0</span><span class="text-xs font-bold text-sky-800">Total Soal</span></div>
             </div>
             <div class="flex flex-wrap items-center justify-center gap-3">
-              <button id="btn-toggle-review" class="flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-sky-600 text-white font-extrabold text-sm"><i data-lucide="book-open" class="w-4 h-4"></i><span id="btn-toggle-review-text">Lihat Pembahasan Soal</span></button>
-              <button id="btn-result-home" class="flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-slate-100 text-slate-700 font-extrabold text-sm"><i data-lucide="log-out" class="w-4 h-4"></i><span>Kembali ke Beranda</span></button>
+              <button type="button" id="btn-toggle-review" class="flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-sky-600 text-white font-extrabold text-sm"><i data-lucide="book-open" class="w-4 h-4"></i><span id="btn-toggle-review-text">Lihat Pembahasan Soal</span></button>
+              <button type="button" id="btn-result-home" class="flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-slate-100 text-slate-700 font-extrabold text-sm"><i data-lucide="log-out" class="w-4 h-4"></i><span>Kembali ke Beranda</span></button>
             </div>
           </div>
         </div>
@@ -521,10 +521,10 @@
             <button type="button" id="btn-teacher-copy-link" class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-extrabold text-sm">
               <i data-lucide="share-2" class="w-4 h-4"></i><span>Link Siswa</span>
             </button>
-            <button id="btn-teacher-preview" class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm">
+            <button type="button" id="btn-teacher-preview" class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm">
               <i data-lucide="eye" class="w-4 h-4"></i><span>Pratinjau</span>
             </button>
-            <button id="btn-teacher-save-settings" class="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-black text-sm shadow-md">
+            <button type="button" id="btn-teacher-save-settings" class="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-black text-sm shadow-md">
               <i data-lucide="check-circle-2" class="w-4 h-4"></i><span>Simpan Paket</span>
             </button>
           </div>
@@ -758,10 +758,10 @@
 
               <div id="manual-fields-mcq" class="space-y-2.5">
                 <label class="block text-xs font-bold text-slate-700">Pilihan Jawaban (Klik huruf untuk kunci)</label>
-                <div class="flex items-center gap-2"><button type="button" data-correct-btn="0" class="correct-selector w-9 h-9 rounded-xl font-black text-sm shrink-0 bg-emerald-500 text-white">A</button><input type="text" id="manual-opt-0" class="w-full px-3.5 py-2 rounded-xl border border-emerald-400 text-sm font-semibold" /></div>
-                <div class="flex items-center gap-2"><button type="button" data-correct-btn="1" class="correct-selector w-9 h-9 rounded-xl font-black text-sm shrink-0 bg-slate-100 text-slate-600">B</button><input type="text" id="manual-opt-1" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold" /></div>
-                <div class="flex items-center gap-2"><button type="button" data-correct-btn="2" class="correct-selector w-9 h-9 rounded-xl font-black text-sm shrink-0 bg-slate-100 text-slate-600">C</button><input type="text" id="manual-opt-2" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold" /></div>
-                <div class="flex items-center gap-2"><button type="button" data-correct-btn="3" class="correct-selector w-9 h-9 rounded-xl font-black text-sm shrink-0 bg-slate-100 text-slate-600">D</button><input type="text" id="manual-opt-3" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold" /></div>
+                <div class="flex items-center gap-2"><button type="button" data-correct-btn="0" class="correct-selector w-9 h-9 rounded-xl font-black text-sm shrink-0 bg-emerald-500 text-white">A</button><input type="text" id="manual-opt-0" placeholder="Opsi A" class="w-full px-3.5 py-2 rounded-xl border border-emerald-400 text-sm font-semibold" /></div>
+                <div class="flex items-center gap-2"><button type="button" data-correct-btn="1" class="correct-selector w-9 h-9 rounded-xl font-black text-sm shrink-0 bg-slate-100 text-slate-600">B</button><input type="text" id="manual-opt-1" placeholder="Opsi B" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold" /></div>
+                <div class="flex items-center gap-2"><button type="button" data-correct-btn="2" class="correct-selector w-9 h-9 rounded-xl font-black text-sm shrink-0 bg-slate-100 text-slate-600">C</button><input type="text" id="manual-opt-2" placeholder="Opsi C" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold" /></div>
+                <div class="flex items-center gap-2"><button type="button" data-correct-btn="3" class="correct-selector w-9 h-9 rounded-xl font-black text-sm shrink-0 bg-slate-100 text-slate-600">D</button><input type="text" id="manual-opt-3" placeholder="Opsi D" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold" /></div>
               </div>
 
               <div id="manual-fields-match" class="hidden space-y-2.5">
@@ -787,11 +787,11 @@
 
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1.5">Pembahasan Analitis</label>
-                <input type="text" id="manual-explanation" class="w-full px-4 py-2 rounded-xl border border-slate-200 text-sm" />
+                <input type="text" id="manual-explanation" placeholder="Jelaskan alasan jawaban yang benar..." class="w-full px-4 py-2 rounded-xl border border-slate-200 text-sm" />
               </div>
 
               <div class="flex items-center gap-2 pt-2">
-                <button type="submit" id="btn-save-manual" class="flex-1 py-3 px-4 rounded-2xl bg-sky-600 text-white font-black text-sm shadow-md flex items-center justify-center gap-2">
+                <button type="submit" id="btn-save-manual" class="flex-1 py-3 px-4 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-black text-sm shadow-md flex items-center justify-center gap-2">
                   <i data-lucide="plus" class="w-4 h-4"></i><span>Tambah ke Daftar Soal</span>
                 </button>
               </div>
@@ -859,13 +859,13 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
-          <button id="btn-proctor-lock" class="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-rose-50 text-rose-700 border border-rose-200 font-extrabold text-xs sm:text-sm">
+          <button type="button" id="btn-proctor-lock" class="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-rose-50 text-rose-700 border border-rose-200 font-extrabold text-xs sm:text-sm">
             <i data-lucide="lock" class="w-4 h-4"></i><span>Kunci Halaman</span>
           </button>
-          <button id="btn-add-sim-student" class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-sky-50 text-sky-700 border border-sky-200 font-extrabold text-xs sm:text-sm">
+          <button type="button" id="btn-add-sim-student" class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-sky-50 text-sky-700 border border-sky-200 font-extrabold text-xs sm:text-sm">
             <i data-lucide="plus" class="w-4 h-4"></i><span>+ Peserta Simulasi</span>
           </button>
-          <button id="btn-export-csv" class="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-emerald-600 text-white font-black text-xs sm:text-sm shadow-md">
+          <button type="button" id="btn-export-csv" class="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-emerald-600 text-white font-black text-xs sm:text-sm shadow-md">
             <i data-lucide="download" class="w-4 h-4"></i><span>Ekspor CSV</span>
           </button>
         </div>
@@ -878,7 +878,7 @@
             <i data-lucide="key-round" class="w-4 h-4 text-amber-600"></i>
             <span>Token Aktif Live Per Kelas (Otomatis Diperbarui)</span>
           </h3>
-          <span class="text-[11px] font-bold text-slate-400">Bagikan token di bawah kepada siswa yang siap ujian</span>
+          <span class="text-[11px] font-bold text-slate-400">Klik token untuk menyalin</span>
         </div>
         <div id="proctor-live-tokens-bar" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
       </div>
@@ -912,10 +912,10 @@
               </select>
             </div>
             <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl text-xs font-bold">
-              <button data-proctor-filter="all" class="proctor-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm">Semua</button>
-              <button data-proctor-filter="active" class="proctor-filter-btn px-3 py-1.5 rounded-lg text-slate-500">Aktif</button>
-              <button data-proctor-filter="locked" class="proctor-filter-btn px-3 py-1.5 rounded-lg text-slate-500">Terkunci</button>
-              <button data-proctor-filter="finished" class="proctor-filter-btn px-3 py-1.5 rounded-lg text-slate-500">Selesai</button>
+              <button type="button" data-proctor-filter="all" class="proctor-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm">Semua</button>
+              <button type="button" data-proctor-filter="active" class="proctor-filter-btn px-3 py-1.5 rounded-lg text-slate-500">Aktif</button>
+              <button type="button" data-proctor-filter="locked" class="proctor-filter-btn px-3 py-1.5 rounded-lg text-slate-500">Terkunci</button>
+              <button type="button" data-proctor-filter="finished" class="proctor-filter-btn px-3 py-1.5 rounded-lg text-slate-500">Selesai</button>
             </div>
           </div>
 
@@ -1184,9 +1184,9 @@
                   <p class="text-xs font-black text-slate-800">${escapeHtml(t.className)}</p>
                   <p class="text-[11px] font-bold text-slate-500">${st.mode === 'dynamic' ? `Ganti dalam ${formatTime(st.remainingSeconds)}` : 'Token Statis'}</p>
                 </div>
-                <span class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 font-mono font-black text-sm tracking-widest text-amber-900 select-all">
+                <button type="button" data-copy-token="${st.currentToken}" title="Klik untuk menyalin token" class="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 font-mono font-black text-sm tracking-widest text-amber-900 transition-colors">
                   ${st.currentToken}
-                </span>
+                </button>
               </div>
             `;
           }).join('');
@@ -1361,6 +1361,30 @@
       }
     }
 
+    function copyTextToClipboard(text, successMessage) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMessage, 'success');
+        }).catch(() => {
+          prompt('Salin teks berikut:', text);
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMessage, 'success');
+        } catch (e) {
+          prompt('Salin teks berikut:', text);
+        }
+        document.body.removeChild(ta);
+      }
+    }
+
     function copyStudentAutoSyncLink() {
       const baseUrl = window.location.origin + window.location.pathname;
       let shareUrl = baseUrl;
@@ -1370,15 +1394,10 @@
         shareUrl = `${baseUrl}?fb=${encoded}`;
       }
 
-      navigator.clipboard.writeText(shareUrl).then(() => {
-        if (externalConfig.firebaseConfig) {
-          showToast("Link Auto-Sync Siswa disalin! Saat anak membuka link ini, soal langsung sinkron otomatis.", "success");
-        } else {
-          showToast("Link halaman disalin (isi Konfigurasi Firebase JSON dulu agar sinkron lintas HP siswa).", "warning");
-        }
-      }).catch(() => {
-        prompt("Salin tautan ujian anak di bawah ini:", shareUrl);
-      });
+      const msg = externalConfig.firebaseConfig
+        ? "Link Auto-Sync Siswa disalin! Saat anak membuka link ini, soal langsung sinkron otomatis."
+        : "Link halaman disalin (isi Konfigurasi Firebase JSON dulu agar sinkron lintas HP siswa).";
+      copyTextToClipboard(shareUrl, msg);
     }
 
     // =========================================================================
@@ -1909,6 +1928,14 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
         remainingSeconds: totalSec, violations: 0, isLocked: false, showReview: false
       };
 
+      document.getElementById('exam-timer-text').textContent = formatTime(totalSec);
+      const badge = document.getElementById('exam-violation-badge');
+      const badgeTxt = document.getElementById('exam-violation-text');
+      if (badge && badgeTxt) {
+        badgeTxt.textContent = 'Pelanggaran: 0/3';
+        badge.className = 'hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-extrabold border bg-emerald-50 border-emerald-200 text-emerald-700';
+      }
+
       await upsertStudentSession({
         id: newId, createdAt: Date.now(), teacherId: teacher.id, className: teacher.className,
         teacherName: teacher.teacherName, name, absen, status: 'active', answeredCount: 0,
@@ -2042,7 +2069,7 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
       }
 
       document.getElementById('btn-prev-question').disabled = studentState.currentIdx === 0;
-      document.getElementById('btn-next-question').innerHTML = studentState.currentIdx === totalQ - 1 ? `<span>Selesai Ujian</span>` : `<span>Selanjutnya</span>`;
+      document.getElementById('btn-next-question').innerHTML = studentState.currentIdx === totalQ - 1 ? `<span>Selesai Ujian</span>` : `<span>Selanjutnya</span><i data-lucide="chevron-right" class="w-5 h-5"></i>`;
       updateQuestionNavGridOnly();
       lucide.createIcons();
     }
@@ -2117,7 +2144,7 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
         answeredCount: countStudentAnsweredQuestions(questions),
         remainingSeconds: studentState.remainingSeconds
       });
-      await addLog(`${studentState.name} (${teacher.className})`, `Selesai ujian. Nilai: ${finalScore}`, 'success');
+      await addLog(`${studentState.name} (${teacher.className})`, `Selesai ujian${forced ? ' (Otomatis/Waktu Habis)' : ''}. Nilai: ${finalScore}`, 'success');
       renderStudentView();
     }
 
@@ -2156,6 +2183,53 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
           </div>`;
         }).join('');
       }
+    }
+
+    function openPreviewModal() {
+      const teacher = getActiveTeacher();
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('preview-subtitle').textContent = `${teacher.className} • ${teacher.examTitle} (${teacher.questions.length} Soal)`;
+      const contentEl = document.getElementById('preview-content');
+
+      if (!teacher.questions.length) {
+        contentEl.innerHTML = `<div class="text-center py-10 text-slate-400 font-bold">Belum ada soal dalam paket ini.</div>`;
+      } else {
+        contentEl.innerHTML = teacher.questions.map((q, idx) => {
+          const typeMeta = TYPE_LABELS[q.type] || TYPE_LABELS.mcq;
+          const cogMeta = COGNITIVE_LABELS[(q.cognitiveLevel || 'HOTS').toUpperCase()] || COGNITIVE_LABELS.HOTS;
+          let detailHtml = '';
+          if (q.type === 'mcq') {
+            detailHtml = `<div class="mt-2.5 space-y-1.5 text-xs">${q.options.map((opt, oIdx) => `
+              <div class="px-3 py-1.5 rounded-xl border ${oIdx === q.correctIndex ? 'bg-emerald-50 border-emerald-400 text-emerald-900 font-extrabold' : 'bg-white border-slate-200 text-slate-700'}">
+                ${letters[oIdx]}. ${escapeHtml(opt)} ${oIdx === q.correctIndex ? '✓' : ''}
+              </div>`).join('')}</div>`;
+          } else if (q.type === 'tf') {
+            detailHtml = `<p class="mt-2 text-xs font-extrabold text-emerald-700">Kunci: ${q.correctBool ? 'BENAR' : 'SALAH'}</p>`;
+          } else if (q.type === 'short') {
+            detailHtml = `<p class="mt-2 text-xs font-extrabold text-emerald-700">Kunci Jawaban: ${escapeHtml(q.correctText)}</p>`;
+          } else if (q.type === 'match') {
+            detailHtml = `<div class="mt-2 space-y-1 text-xs">${(q.pairs || []).map((p) => `
+              <div class="px-3 py-1.5 rounded-xl bg-purple-50 border border-purple-200 font-bold text-purple-950">
+                ${escapeHtml(p.left)} <span class="text-purple-500">→</span> ${escapeHtml(p.right)}
+              </div>`).join('')}</div>`;
+          }
+
+          return `
+            <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70">
+              <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-sky-600 text-white font-black text-xs">No. ${idx + 1}</span>
+                <span class="px-2 py-0.5 rounded-lg border text-[11px] font-extrabold ${typeMeta.badge}">${typeMeta.label}</span>
+                <span class="px-2 py-0.5 rounded-lg border text-[11px] font-extrabold ${cogMeta.badge}">${cogMeta.label}</span>
+              </div>
+              <p class="font-extrabold text-sm text-slate-800 whitespace-pre-line">${escapeHtml(q.question)}</p>
+              ${detailHtml}
+              ${q.explanation ? `<p class="mt-2.5 text-xs text-slate-600 bg-white p-2.5 rounded-xl border border-slate-200"><strong>Pembahasan:</strong> ${escapeHtml(q.explanation)}</p>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+      document.getElementById('preview-modal').classList.remove('hidden');
+      lucide.createIcons();
     }
 
     function renderTeacherPanel() {
@@ -2209,7 +2283,7 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
                 <span class="px-2 py-0.5 rounded-lg border text-[11px] font-extrabold ${typeMeta.badge}">${typeMeta.label}</span>
                 <span class="px-2 py-0.5 rounded-lg border text-[11px] font-extrabold ${cogMeta.badge}">${cogMeta.label}</span>
               </div>
-              <button type="button" data-delete-q="${q.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              <button type="button" data-delete-q="${q.id}" title="Hapus Soal" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
             </div>
             <p class="font-extrabold text-sm text-slate-800 mt-2 whitespace-pre-line">${escapeHtml(q.question)}</p>
           </div>`;
@@ -2267,7 +2341,7 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
     }
 
     // =========================================================================
-    // 5. EVENT LISTENERS
+    // 5. EVENT LISTENERS LENGKAP
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       loadExternalConfigOnBoot();
@@ -2276,6 +2350,7 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
 
       setInterval(updateDynamicTokenTickers, 1000);
 
+      // Anti-cheating
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) triggerStudentViolation('Siswa membuka tab atau aplikasi lain');
       });
@@ -2286,6 +2361,7 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
         document.getElementById('cheating-warning-modal').classList.add('hidden');
       };
 
+      // Modal AI & Cloud
       document.getElementById('btn-open-cloud-settings-nav').onclick = openCloudSettingsModal;
       document.getElementById('btn-home-open-settings').onclick = openCloudSettingsModal;
       document.getElementById('btn-teacher-open-settings').onclick = openCloudSettingsModal;
@@ -2341,9 +2417,11 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
         }
       };
 
+      // Salin Link Siswa
       document.getElementById('btn-home-copy-student-link').onclick = copyStudentAutoSyncLink;
       document.getElementById('btn-teacher-copy-link').onclick = copyStudentAutoSyncLink;
 
+      // Navigasi & PIN Gate
       document.getElementById('nav-brand-btn').onclick = () => navigateTo('home');
       document.querySelectorAll('.nav-item').forEach((b) => b.onclick = () => navigateTo(b.getAttribute('data-nav')));
       document.querySelectorAll('[data-role-card]').forEach((c) => c.onclick = () => navigateTo(c.getAttribute('data-role-card')));
@@ -2365,6 +2443,7 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
         }
       };
 
+      // Mode Siswa
       document.getElementById('student-class-select').onchange = updateStudentLoginCardInfo;
       document.getElementById('student-login-form').onsubmit = (e) => {
         e.preventDefault();
@@ -2400,33 +2479,6 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
       document.getElementById('btn-toggle-review').onclick = () => { studentState.showReview = !studentState.showReview; renderStudentResult(); };
       document.getElementById('btn-result-home').onclick = () => { studentState.stage = 'login'; switchView('home'); };
 
+      // Panel Guru: Pemilih Kelas, Simpan Paket, Pratinjau, Tambah/Hapus Kelas
       document.getElementById('teacher-class-selector').onchange = (e) => {
-        appData.activeTeacherId = e.target.value;
-        renderTeacherPanel();
-      };
-
-      document.getElementById('cfg-token-mode').onchange = async (e) => {
-        const teacher = getActiveTeacher();
-        teacher.tokenMode = e.target.value;
-        await saveAppData();
-        updateDynamicTokenTickers();
-        showToast(`Mode token diubah menjadi ${e.target.value === 'dynamic' ? 'Dinamis (Otomatis)' : 'Statis'}.`, 'info');
-      };
-
-      document.getElementById('cfg-token-interval').onchange = async (e) => {
-        const teacher = getActiveTeacher();
-        teacher.tokenIntervalMinutes = parseInt(e.target.value, 10) || 5;
-        await saveAppData();
-        updateDynamicTokenTickers();
-        showToast(`Interval pergantian token diatur ke ${teacher.tokenIntervalMinutes} menit.`, 'info');
-      };
-
-      document.getElementById('btn-rotate-token-now').onclick = async () => {
-        const teacher = getActiveTeacher();
-        teacher.tokenSalt = (teacher.tokenSalt || 1) + Math.floor(Math.random() * 900) + 10;
-        await saveAppData();
-        updateDynamicTokenTickers();
-        showToast('Token kelas berhasil diacak ulang sekarang!', 'success');
-      };
-
-      document.getElementById('btn-copy-live-token
+        appData.activeTeacherId
