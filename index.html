@@ -175,6 +175,21 @@
     </div>
   </div>
 
+  <!-- MODAL KONFIRMASI KUSTOM (PENGGANTI CONFIRM BAWAAN BROWSER) -->
+  <div id="custom-confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-7 text-center shadow-2xl border-2 border-rose-200 space-y-4 animate-pop">
+      <div class="w-16 h-16 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
+        <i data-lucide="alert-circle" class="w-8 h-8"></i>
+      </div>
+      <h3 id="custom-confirm-title" class="text-xl font-black text-slate-800">Konfirmasi Tindakan</h3>
+      <p id="custom-confirm-message" class="text-sm text-slate-600">Apakah Anda yakin ingin melanjutkan tindakan ini?</p>
+      <div class="grid grid-cols-2 gap-3 pt-2">
+        <button type="button" id="btn-custom-confirm-cancel" class="py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Batal</button>
+        <button type="button" id="btn-custom-confirm-ok" class="py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-sm shadow-md">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL PERINGATAN PINDAH TAB & KONFIRMASI SELESAI -->
   <div id="cheating-warning-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-7 text-center shadow-2xl border-4 border-amber-400 space-y-4 animate-pop">
@@ -247,7 +262,7 @@
           <i data-lucide="settings" class="w-4 h-4"></i>
           <span class="hidden md:inline">AI & Cloud</span>
         </button>
-        <button type="button" id="nav-lock-admin-btn" class="hidden flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-extrabold" title="Kunci Admin">
+        <button type="button" id="nav-lock-admin-btn" title="Kunci Kembali Halaman Admin" class="hidden flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-extrabold">
           <i data-lucide="lock" class="w-3.5 h-3.5"></i>
         </button>
       </nav>
@@ -524,7 +539,7 @@
             <button type="button" id="btn-teacher-preview" class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm">
               <i data-lucide="eye" class="w-4 h-4"></i><span>Pratinjau</span>
             </button>
-            <button type="button" id="btn-teacher-save-settings" class="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-black text-sm shadow-md">
+            <button type="button" id="btn-teacher-save-settings" class="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-black text-sm shadow-md hover:brightness-105">
               <i data-lucide="check-circle-2" class="w-4 h-4"></i><span>Simpan Paket</span>
             </button>
           </div>
@@ -637,10 +652,10 @@
         <div class="lg:col-span-5">
           <div class="bg-white rounded-3xl p-6 shadow-md border border-sky-100">
             <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-100 rounded-2xl mb-6">
-              <button type="button" id="tab-btn-ai" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-indigo-600 to-sky-600 text-white shadow-sm">
+              <button type="button" id="tab-btn-ai" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-indigo-600 to-sky-600 text-white shadow-sm transition-all">
                 <i data-lucide="sparkles" class="w-4 h-4"></i><span>AI Generator (1-100)</span>
               </button>
-              <button type="button" id="tab-btn-manual" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600">
+              <button type="button" id="tab-btn-manual" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 transition-all">
                 <i data-lucide="plus-circle" class="w-4 h-4"></i><span id="tab-manual-label">Input Manual</span>
               </button>
             </div>
@@ -724,7 +739,7 @@
                 </label>
               </div>
 
-              <button type="submit" id="btn-generate-ai" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-fuchsia-600 via-indigo-600 to-sky-500 text-white font-black text-sm shadow-lg flex items-center justify-center gap-2">
+              <button type="submit" id="btn-generate-ai" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-fuchsia-600 via-indigo-600 to-sky-500 text-white font-black text-sm shadow-lg flex items-center justify-center gap-2 hover:brightness-105 transition-all">
                 <i data-lucide="sparkles" class="w-5 h-5"></i><span id="btn-generate-ai-label">Generate 5 Soal TKA HOTS</span>
               </button>
             </form>
@@ -758,10 +773,10 @@
 
               <div id="manual-fields-mcq" class="space-y-2.5">
                 <label class="block text-xs font-bold text-slate-700">Pilihan Jawaban (Klik huruf untuk kunci)</label>
-                <div class="flex items-center gap-2"><button type="button" data-correct-btn="0" class="correct-selector w-9 h-9 rounded-xl font-black text-sm shrink-0 bg-emerald-500 text-white">A</button><input type="text" id="manual-opt-0" placeholder="Opsi A" class="w-full px-3.5 py-2 rounded-xl border border-emerald-400 text-sm font-semibold" /></div>
-                <div class="flex items-center gap-2"><button type="button" data-correct-btn="1" class="correct-selector w-9 h-9 rounded-xl font-black text-sm shrink-0 bg-slate-100 text-slate-600">B</button><input type="text" id="manual-opt-1" placeholder="Opsi B" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold" /></div>
-                <div class="flex items-center gap-2"><button type="button" data-correct-btn="2" class="correct-selector w-9 h-9 rounded-xl font-black text-sm shrink-0 bg-slate-100 text-slate-600">C</button><input type="text" id="manual-opt-2" placeholder="Opsi C" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold" /></div>
-                <div class="flex items-center gap-2"><button type="button" data-correct-btn="3" class="correct-selector w-9 h-9 rounded-xl font-black text-sm shrink-0 bg-slate-100 text-slate-600">D</button><input type="text" id="manual-opt-3" placeholder="Opsi D" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold" /></div>
+                <div class="flex items-center gap-2"><button type="button" data-correct-btn="0" class="correct-selector w-9 h-9 rounded-xl font-black text-sm shrink-0 bg-emerald-500 text-white">A</button><input type="text" id="manual-opt-0" placeholder="Pilihan A..." class="w-full px-3.5 py-2 rounded-xl border border-emerald-400 text-sm font-semibold" /></div>
+                <div class="flex items-center gap-2"><button type="button" data-correct-btn="1" class="correct-selector w-9 h-9 rounded-xl font-black text-sm shrink-0 bg-slate-100 text-slate-600">B</button><input type="text" id="manual-opt-1" placeholder="Pilihan B..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold" /></div>
+                <div class="flex items-center gap-2"><button type="button" data-correct-btn="2" class="correct-selector w-9 h-9 rounded-xl font-black text-sm shrink-0 bg-slate-100 text-slate-600">C</button><input type="text" id="manual-opt-2" placeholder="Pilihan C..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold" /></div>
+                <div class="flex items-center gap-2"><button type="button" data-correct-btn="3" class="correct-selector w-9 h-9 rounded-xl font-black text-sm shrink-0 bg-slate-100 text-slate-600">D</button><input type="text" id="manual-opt-3" placeholder="Pilihan D..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold" /></div>
               </div>
 
               <div id="manual-fields-match" class="hidden space-y-2.5">
@@ -787,7 +802,7 @@
 
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1.5">Pembahasan Analitis</label>
-                <input type="text" id="manual-explanation" placeholder="Jelaskan alasan jawaban yang benar..." class="w-full px-4 py-2 rounded-xl border border-slate-200 text-sm" />
+                <input type="text" id="manual-explanation" placeholder="Jelaskan langkah penyelesaian soal..." class="w-full px-4 py-2 rounded-xl border border-slate-200 text-sm" />
               </div>
 
               <div class="flex items-center gap-2 pt-2">
@@ -859,13 +874,13 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
-          <button type="button" id="btn-proctor-lock" class="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-rose-50 text-rose-700 border border-rose-200 font-extrabold text-xs sm:text-sm">
+          <button type="button" id="btn-proctor-lock" class="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-extrabold text-xs sm:text-sm">
             <i data-lucide="lock" class="w-4 h-4"></i><span>Kunci Halaman</span>
           </button>
-          <button type="button" id="btn-add-sim-student" class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-sky-50 text-sky-700 border border-sky-200 font-extrabold text-xs sm:text-sm">
+          <button type="button" id="btn-add-sim-student" class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-extrabold text-xs sm:text-sm">
             <i data-lucide="plus" class="w-4 h-4"></i><span>+ Peserta Simulasi</span>
           </button>
-          <button type="button" id="btn-export-csv" class="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-emerald-600 text-white font-black text-xs sm:text-sm shadow-md">
+          <button type="button" id="btn-export-csv" class="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs sm:text-sm shadow-md">
             <i data-lucide="download" class="w-4 h-4"></i><span>Ekspor CSV</span>
           </button>
         </div>
@@ -878,7 +893,7 @@
             <i data-lucide="key-round" class="w-4 h-4 text-amber-600"></i>
             <span>Token Aktif Live Per Kelas (Otomatis Diperbarui)</span>
           </h3>
-          <span class="text-[11px] font-bold text-slate-400">Klik token untuk menyalin</span>
+          <span class="text-[11px] font-bold text-slate-400">Bagikan token di bawah kepada siswa yang siap ujian</span>
         </div>
         <div id="proctor-live-tokens-bar" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
       </div>
@@ -1090,6 +1105,55 @@
     let lastViolationTimestamp = 0;
 
     // =========================================================================
+    // HELPER: COPY CLIPBOARD AMAN DI IFRAME & KONFIRMASI KUSTOM (TANPA ALERT/CONFIRM)
+    // =========================================================================
+    function copyTextSafe(text, successMsg, fallbackLabel = 'Salin teks di bawah ini:') {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        const copied = document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        if (copied) {
+          showToast(successMsg, 'success');
+          return;
+        }
+      } catch (_) {}
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg, 'success');
+        }).catch(() => {
+          showToast(`${fallbackLabel} ${text}`, 'info');
+        });
+      } else {
+        showToast(`${fallbackLabel} ${text}`, 'info');
+      }
+    }
+
+    function openCustomConfirm(title, message, onConfirmCallback) {
+      const modal = document.getElementById('custom-confirm-modal');
+      document.getElementById('custom-confirm-title').textContent = title;
+      document.getElementById('custom-confirm-message').textContent = message;
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+
+      const okBtn = document.getElementById('btn-custom-confirm-ok');
+      const cancelBtn = document.getElementById('btn-custom-confirm-cancel');
+
+      okBtn.onclick = async () => {
+        modal.classList.add('hidden');
+        await onConfirmCallback();
+      };
+      cancelBtn.onclick = () => {
+        modal.classList.add('hidden');
+      };
+    }
+
+    // =========================================================================
     // 0. ENGINE TOKEN DINAMIS OTOMATIS (TOTP-STYLE DETERMINISTIC)
     // =========================================================================
     function computeDynamicTokenFromSeed(seedStr, windowIndex) {
@@ -1184,9 +1248,9 @@
                   <p class="text-xs font-black text-slate-800">${escapeHtml(t.className)}</p>
                   <p class="text-[11px] font-bold text-slate-500">${st.mode === 'dynamic' ? `Ganti dalam ${formatTime(st.remainingSeconds)}` : 'Token Statis'}</p>
                 </div>
-                <button type="button" data-copy-token="${st.currentToken}" title="Klik untuk menyalin token" class="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 font-mono font-black text-sm tracking-widest text-amber-900 transition-colors">
+                <span class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 font-mono font-black text-sm tracking-widest text-amber-900 select-all">
                   ${st.currentToken}
-                </button>
+                </span>
               </div>
             `;
           }).join('');
@@ -1361,30 +1425,6 @@
       }
     }
 
-    function copyTextToClipboard(text, successMessage) {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast(successMessage, 'success');
-        }).catch(() => {
-          prompt('Salin teks berikut:', text);
-        });
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast(successMessage, 'success');
-        } catch (e) {
-          prompt('Salin teks berikut:', text);
-        }
-        document.body.removeChild(ta);
-      }
-    }
-
     function copyStudentAutoSyncLink() {
       const baseUrl = window.location.origin + window.location.pathname;
       let shareUrl = baseUrl;
@@ -1397,7 +1437,8 @@
       const msg = externalConfig.firebaseConfig
         ? "Link Auto-Sync Siswa disalin! Saat anak membuka link ini, soal langsung sinkron otomatis."
         : "Link halaman disalin (isi Konfigurasi Firebase JSON dulu agar sinkron lintas HP siswa).";
-      copyTextToClipboard(shareUrl, msg);
+
+      copyTextSafe(shareUrl, msg, "Tautan Ujian Siswa:");
     }
 
     // =========================================================================
@@ -1849,6 +1890,35 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
           (nav === activeView ? 'bg-sky-600 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900');
       });
       document.getElementById('nav-lock-admin-btn').classList.toggle('hidden', !isAdminUnlocked);
+
+      const lockIconHtml = isAdminUnlocked
+        ? `<i data-lucide="unlock" class="w-3.5 h-3.5 text-emerald-500"></i>`
+        : `<i data-lucide="lock" class="w-3.5 h-3.5 text-rose-500"></i>`;
+
+      const navTeacherIcon = document.getElementById('nav-teacher-icon');
+      const navProctorIcon = document.getElementById('nav-proctor-icon');
+      if (navTeacherIcon) navTeacherIcon.innerHTML = lockIconHtml;
+      if (navProctorIcon) navProctorIcon.innerHTML = lockIconHtml;
+
+      const homeTeacherBadge = document.getElementById('home-teacher-lock-badge');
+      const homeProctorBadge = document.getElementById('home-proctor-lock-badge');
+      if (homeTeacherBadge && homeProctorBadge) {
+        if (isAdminUnlocked) {
+          const unlockedCls = 'inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-extrabold border bg-emerald-50 border-emerald-200 text-emerald-700';
+          const unlockedHtml = `<i data-lucide="unlock" class="w-3.5 h-3.5"></i><span>Terbuka</span>`;
+          homeTeacherBadge.className = unlockedCls;
+          homeTeacherBadge.innerHTML = unlockedHtml;
+          homeProctorBadge.className = unlockedCls;
+          homeProctorBadge.innerHTML = unlockedHtml;
+        } else {
+          const lockedCls = 'inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-extrabold border bg-rose-50 border-rose-200 text-rose-700';
+          const lockedHtml = `<i data-lucide="lock" class="w-3.5 h-3.5"></i><span>Terkunci PIN</span>`;
+          homeTeacherBadge.className = lockedCls;
+          homeTeacherBadge.innerHTML = lockedHtml;
+          homeProctorBadge.className = lockedCls;
+          homeProctorBadge.innerHTML = lockedHtml;
+        }
+      }
     }
 
     function renderHomeView() {
@@ -1928,14 +1998,6 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
         remainingSeconds: totalSec, violations: 0, isLocked: false, showReview: false
       };
 
-      document.getElementById('exam-timer-text').textContent = formatTime(totalSec);
-      const badge = document.getElementById('exam-violation-badge');
-      const badgeTxt = document.getElementById('exam-violation-text');
-      if (badge && badgeTxt) {
-        badgeTxt.textContent = 'Pelanggaran: 0/3';
-        badge.className = 'hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-extrabold border bg-emerald-50 border-emerald-200 text-emerald-700';
-      }
-
       await upsertStudentSession({
         id: newId, createdAt: Date.now(), teacherId: teacher.id, className: teacher.className,
         teacherName: teacher.teacherName, name, absen, status: 'active', answeredCount: 0,
@@ -1948,6 +2010,7 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
 
     function startStudentTimer() {
       clearInterval(studentTimerInterval);
+      document.getElementById('exam-timer-text').textContent = formatTime(studentState.remainingSeconds);
       studentTimerInterval = setInterval(() => {
         if (studentState.stage !== 'exam' || studentState.isLocked) return;
         studentState.remainingSeconds -= 1;
@@ -2144,7 +2207,7 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
         answeredCount: countStudentAnsweredQuestions(questions),
         remainingSeconds: studentState.remainingSeconds
       });
-      await addLog(`${studentState.name} (${teacher.className})`, `Selesai ujian${forced ? ' (Otomatis/Waktu Habis)' : ''}. Nilai: ${finalScore}`, 'success');
+      await addLog(`${studentState.name} (${teacher.className})`, `Selesai ujian. Nilai: ${finalScore}`, 'success');
       renderStudentView();
     }
 
@@ -2183,53 +2246,6 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
           </div>`;
         }).join('');
       }
-    }
-
-    function openPreviewModal() {
-      const teacher = getActiveTeacher();
-      const letters = ['A', 'B', 'C', 'D'];
-      document.getElementById('preview-subtitle').textContent = `${teacher.className} • ${teacher.examTitle} (${teacher.questions.length} Soal)`;
-      const contentEl = document.getElementById('preview-content');
-
-      if (!teacher.questions.length) {
-        contentEl.innerHTML = `<div class="text-center py-10 text-slate-400 font-bold">Belum ada soal dalam paket ini.</div>`;
-      } else {
-        contentEl.innerHTML = teacher.questions.map((q, idx) => {
-          const typeMeta = TYPE_LABELS[q.type] || TYPE_LABELS.mcq;
-          const cogMeta = COGNITIVE_LABELS[(q.cognitiveLevel || 'HOTS').toUpperCase()] || COGNITIVE_LABELS.HOTS;
-          let detailHtml = '';
-          if (q.type === 'mcq') {
-            detailHtml = `<div class="mt-2.5 space-y-1.5 text-xs">${q.options.map((opt, oIdx) => `
-              <div class="px-3 py-1.5 rounded-xl border ${oIdx === q.correctIndex ? 'bg-emerald-50 border-emerald-400 text-emerald-900 font-extrabold' : 'bg-white border-slate-200 text-slate-700'}">
-                ${letters[oIdx]}. ${escapeHtml(opt)} ${oIdx === q.correctIndex ? '✓' : ''}
-              </div>`).join('')}</div>`;
-          } else if (q.type === 'tf') {
-            detailHtml = `<p class="mt-2 text-xs font-extrabold text-emerald-700">Kunci: ${q.correctBool ? 'BENAR' : 'SALAH'}</p>`;
-          } else if (q.type === 'short') {
-            detailHtml = `<p class="mt-2 text-xs font-extrabold text-emerald-700">Kunci Jawaban: ${escapeHtml(q.correctText)}</p>`;
-          } else if (q.type === 'match') {
-            detailHtml = `<div class="mt-2 space-y-1 text-xs">${(q.pairs || []).map((p) => `
-              <div class="px-3 py-1.5 rounded-xl bg-purple-50 border border-purple-200 font-bold text-purple-950">
-                ${escapeHtml(p.left)} <span class="text-purple-500">→</span> ${escapeHtml(p.right)}
-              </div>`).join('')}</div>`;
-          }
-
-          return `
-            <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70">
-              <div class="flex flex-wrap items-center gap-1.5 mb-2">
-                <span class="px-2.5 py-0.5 rounded-lg bg-sky-600 text-white font-black text-xs">No. ${idx + 1}</span>
-                <span class="px-2 py-0.5 rounded-lg border text-[11px] font-extrabold ${typeMeta.badge}">${typeMeta.label}</span>
-                <span class="px-2 py-0.5 rounded-lg border text-[11px] font-extrabold ${cogMeta.badge}">${cogMeta.label}</span>
-              </div>
-              <p class="font-extrabold text-sm text-slate-800 whitespace-pre-line">${escapeHtml(q.question)}</p>
-              ${detailHtml}
-              ${q.explanation ? `<p class="mt-2.5 text-xs text-slate-600 bg-white p-2.5 rounded-xl border border-slate-200"><strong>Pembahasan:</strong> ${escapeHtml(q.explanation)}</p>` : ''}
-            </div>
-          `;
-        }).join('');
-      }
-      document.getElementById('preview-modal').classList.remove('hidden');
-      lucide.createIcons();
     }
 
     function renderTeacherPanel() {
@@ -2283,13 +2299,71 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
                 <span class="px-2 py-0.5 rounded-lg border text-[11px] font-extrabold ${typeMeta.badge}">${typeMeta.label}</span>
                 <span class="px-2 py-0.5 rounded-lg border text-[11px] font-extrabold ${cogMeta.badge}">${cogMeta.label}</span>
               </div>
-              <button type="button" data-delete-q="${q.id}" title="Hapus Soal" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              <button type="button" data-delete-q="${q.id}" title="Hapus Soal" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
             </div>
             <p class="font-extrabold text-sm text-slate-800 mt-2 whitespace-pre-line">${escapeHtml(q.question)}</p>
           </div>`;
         }).join('');
       }
       updateDynamicTokenTickers();
+      lucide.createIcons();
+    }
+
+    function openPreviewModal() {
+      const teacher = getActiveTeacher();
+      const modal = document.getElementById('preview-modal');
+      const subtitle = document.getElementById('preview-subtitle');
+      const content = document.getElementById('preview-content');
+
+      subtitle.textContent = `${teacher.className} • ${teacher.examTitle} (${teacher.questions.length} Soal • ${teacher.durationMinutes} Menit)`;
+
+      if (!teacher.questions || teacher.questions.length === 0) {
+        content.innerHTML = `<div class="text-center py-12 text-slate-400 font-bold text-sm">Belum ada soal di paket kelas ini.</div>`;
+      } else {
+        const letters = ['A', 'B', 'C', 'D'];
+        content.innerHTML = teacher.questions.map((q, idx) => {
+          const typeMeta = TYPE_LABELS[q.type] || TYPE_LABELS.mcq;
+          const cogMeta = COGNITIVE_LABELS[(q.cognitiveLevel || 'HOTS').toUpperCase()] || COGNITIVE_LABELS.HOTS;
+          let detailHtml = '';
+
+          if (q.type === 'mcq' && Array.isArray(q.options)) {
+            detailHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">` +
+              q.options.map((opt, oIdx) => `
+                <div class="px-3 py-2 rounded-xl text-xs font-bold border ${oIdx === q.correctIndex ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-white border-slate-200 text-slate-600'}">
+                  <span class="font-black mr-1.5">${letters[oIdx]}.</span>${escapeHtml(opt)}
+                </div>
+              `).join('') + `</div>`;
+          } else if (q.type === 'tf') {
+            detailHtml = `<p class="mt-2.5 text-xs font-extrabold text-emerald-700">Kunci Jawaban: ${q.correctBool ? 'BENAR' : 'SALAH'}</p>`;
+          } else if (q.type === 'short') {
+            detailHtml = `<p class="mt-2.5 text-xs font-extrabold text-emerald-700">Kunci Jawaban: ${escapeHtml(q.correctText)}</p>`;
+          } else if (q.type === 'match' && Array.isArray(q.pairs)) {
+            detailHtml = `<div class="mt-3 space-y-1.5">` +
+              q.pairs.map((p) => `
+                <div class="text-xs bg-white p-2 rounded-xl border border-purple-200 flex items-center justify-between gap-2">
+                  <span class="font-bold text-slate-800">${escapeHtml(p.left)}</span>
+                  <span class="text-purple-600 font-black">→</span>
+                  <span class="font-extrabold text-emerald-700">${escapeHtml(p.right)}</span>
+                </div>
+              `).join('') + `</div>`;
+          }
+
+          return `
+            <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-lg bg-sky-600 text-white font-black text-xs">Soal ${idx + 1}</span>
+                <span class="px-2 py-0.5 rounded-lg border text-[11px] font-extrabold ${typeMeta.badge}">${typeMeta.label}</span>
+                <span class="px-2 py-0.5 rounded-lg border text-[11px] font-extrabold ${cogMeta.badge}">${cogMeta.label}</span>
+              </div>
+              <p class="font-extrabold text-sm text-slate-800 whitespace-pre-line">${escapeHtml(q.question)}</p>
+              ${detailHtml}
+              ${q.explanation ? `<p class="text-xs text-slate-600 bg-white p-2.5 rounded-xl border border-slate-200 mt-2"><strong>Pembahasan:</strong> ${escapeHtml(q.explanation)}</p>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      modal.classList.remove('hidden');
       lucide.createIcons();
     }
 
@@ -2313,27 +2387,66 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
             <td class="py-3 px-3"><p class="font-extrabold text-slate-800">${escapeHtml(s.name)}</p><p class="text-[11px] font-bold text-sky-700">${escapeHtml(s.className)} • Absen ${escapeHtml(s.absen)}</p></td>
             <td class="py-3 px-3 text-xs font-extrabold">${s.answeredCount}/${s.totalQuestions} Soal</td>
             <td class="py-3 px-3 text-xs font-black">${s.status === 'finished' ? `Nilai: ${s.score}` : formatTime(s.remainingSeconds)}</td>
-            <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${s.status === 'locked' ? 'bg-rose-100 text-rose-800' : s.status === 'finished' ? 'bg-emerald-100 text-emerald-800' : 'bg-sky-100 text-sky-800'}">${s.status}</span></td>
+            <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-full text-xs font-extrabold uppercase ${s.status === 'locked' ? 'bg-rose-100 text-rose-800' : s.status === 'finished' ? 'bg-emerald-100 text-emerald-800' : 'bg-sky-100 text-sky-800'}">${s.status}</span></td>
             <td class="py-3 px-3 text-right space-x-1">
-              ${s.status === 'locked' ? `<button type="button" data-proctor-action="unlock" data-sid="${s.id}" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">Buka Kunci</button>` : ''}
-              ${s.status === 'active' ? `<button type="button" data-proctor-action="add_time" data-sid="${s.id}" class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-700 text-xs font-extrabold">+5m</button>` : ''}
-              ${s.status === 'active' ? `<button type="button" data-proctor-action="force_finish" data-sid="${s.id}" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-extrabold">Selesaikan</button>` : ''}
+              ${s.status === 'locked' ? `<button type="button" data-proctor-action="unlock" data-sid="${s.id}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">Buka Kunci</button>` : ''}
+              ${s.status === 'active' ? `<button type="button" data-proctor-action="add_time" data-sid="${s.id}" class="px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-700 text-xs font-extrabold">+5m</button>` : ''}
+              ${s.status === 'active' ? `<button type="button" data-proctor-action="force_finish" data-sid="${s.id}" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-extrabold">Selesaikan</button>` : ''}
             </td>
           </tr>
         `).join('');
       }
 
-      document.getElementById('proctor-logs-list').innerHTML = logsData.map((l) => `
-        <div class="p-3 rounded-2xl border bg-slate-50 text-xs">
-          <div class="flex justify-between font-extrabold text-slate-700"><span>${escapeHtml(l.studentName)}</span><span class="text-slate-400">${escapeHtml(l.time)}</span></div>
-          <p class="text-slate-600 mt-1">${escapeHtml(l.message)}</p>
-        </div>
-      `).join('');
+      document.getElementById('proctor-logs-list').innerHTML = logsData.length === 0
+        ? `<div class="text-center py-8 text-slate-400 text-xs font-bold">Belum ada catatan aktivitas.</div>`
+        : logsData.map((l) => `
+          <div class="p-3 rounded-2xl border bg-slate-50 text-xs">
+            <div class="flex justify-between font-extrabold text-slate-700"><span>${escapeHtml(l.studentName)}</span><span class="text-slate-400">${escapeHtml(l.time)}</span></div>
+            <p class="text-slate-600 mt-1">${escapeHtml(l.message)}</p>
+          </div>
+        `).join('');
       updateDynamicTokenTickers();
       lucide.createIcons();
     }
 
+    function exportProctorResultsCsv() {
+      const classFiltered = proctorClassFilter === 'all'
+        ? sessionsData
+        : sessionsData.filter((s) => s.teacherId === proctorClassFilter);
+
+      if (classFiltered.length === 0) {
+        showToast('Belum ada data peserta ujian untuk diekspor.', 'warning');
+        return;
+      }
+
+      const headers = ['Nama Siswa', 'No Absen', 'Kelas', 'Guru Wali Kelas', 'Status', 'Terjawab', 'Total Soal', 'Pelanggaran', 'Nilai Akhir'];
+      const rows = classFiltered.map((s) => [
+        `"${String(s.name || '').replace(/"/g, '""')}"`,
+        `"${String(s.absen || '').replace(/"/g, '""')}"`,
+        `"${String(s.className || '').replace(/"/g, '""')}"`,
+        `"${String(s.teacherName || '').replace(/"/g, '""')}"`,
+        `"${String(s.status || '').toUpperCase()}"`,
+        s.answeredCount ?? 0,
+        s.totalQuestions ?? 0,
+        s.violations ?? 0,
+        s.score !== null && s.score !== undefined ? s.score : '-'
+      ].join(','));
+
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `Hasil_Ujian_CAT_Ceria_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('File CSV hasil ujian berhasil diunduh!', 'success');
+    }
+
     function refreshAllUI() {
+      updateNavbarUI();
       if (activeView === 'home') renderHomeView();
       if (activeView === 'student') renderStudentView();
       if (activeView === 'teacher') renderTeacherPanel();
@@ -2341,7 +2454,7 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
     }
 
     // =========================================================================
-    // 5. EVENT LISTENERS LENGKAP
+    // 5. EVENT LISTENERS (LENGKAP & AKTIF 100%)
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       loadExternalConfigOnBoot();
@@ -2350,7 +2463,7 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
 
       setInterval(updateDynamicTokenTickers, 1000);
 
-      // Anti-cheating
+      // Anti-cheating listeners
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) triggerStudentViolation('Siswa membuka tab atau aplikasi lain');
       });
@@ -2361,7 +2474,7 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
         document.getElementById('cheating-warning-modal').classList.add('hidden');
       };
 
-      // Modal AI & Cloud
+      // Modal Pengaturan Cloud & AI
       document.getElementById('btn-open-cloud-settings-nav').onclick = openCloudSettingsModal;
       document.getElementById('btn-home-open-settings').onclick = openCloudSettingsModal;
       document.getElementById('btn-teacher-open-settings').onclick = openCloudSettingsModal;
@@ -2417,21 +2530,28 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
         }
       };
 
-      // Salin Link Siswa
+      // Salin Link Ujian Siswa
       document.getElementById('btn-home-copy-student-link').onclick = copyStudentAutoSyncLink;
       document.getElementById('btn-teacher-copy-link').onclick = copyStudentAutoSyncLink;
 
-      // Navigasi & PIN Gate
+      // Navigasi Global & Kartu Role Beranda
       document.getElementById('nav-brand-btn').onclick = () => navigateTo('home');
-      document.querySelectorAll('.nav-item').forEach((b) => b.onclick = () => navigateTo(b.getAttribute('data-nav')));
-      document.querySelectorAll('[data-role-card]').forEach((c) => c.onclick = () => navigateTo(c.getAttribute('data-role-card')));
+      document.querySelectorAll('.nav-item').forEach((b) => {
+        b.onclick = () => navigateTo(b.getAttribute('data-nav'));
+      });
+      document.querySelectorAll('[data-role-card]').forEach((c) => {
+        c.onclick = () => navigateTo(c.getAttribute('data-role-card'));
+      });
       document.getElementById('nav-lock-admin-btn').onclick = lockAdminPages;
       document.getElementById('btn-proctor-lock').onclick = lockAdminPages;
 
+      // Modal PIN Admin
       document.getElementById('btn-fill-default-pin').onclick = () => {
         document.getElementById('pin-input').value = appData.adminPin || '123456';
       };
-      document.getElementById('btn-cancel-pin').onclick = () => document.getElementById('pin-modal').classList.add('hidden');
+      document.getElementById('btn-cancel-pin').onclick = () => {
+        document.getElementById('pin-modal').classList.add('hidden');
+      };
       document.getElementById('pin-form').onsubmit = (e) => {
         e.preventDefault();
         if (document.getElementById('pin-input').value.trim() === (appData.adminPin || '123456')) {
@@ -2443,7 +2563,7 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
         }
       };
 
-      // Mode Siswa
+      // Mode Siswa: Login & Navigasi Soal
       document.getElementById('student-class-select').onchange = updateStudentLoginCardInfo;
       document.getElementById('student-login-form').onsubmit = (e) => {
         e.preventDefault();
@@ -2461,24 +2581,478 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
       };
 
       document.getElementById('btn-prev-question').onclick = () => {
-        if (studentState.currentIdx > 0) { studentState.currentIdx--; renderStudentExamQuestion(); }
+        if (studentState.currentIdx > 0) {
+          studentState.currentIdx--;
+          renderStudentExamQuestion();
+        }
       };
       document.getElementById('btn-next-question').onclick = () => {
         const totalQ = getTeacherById(studentState.teacherId).questions.length;
-        if (studentState.currentIdx < totalQ - 1) { studentState.currentIdx++; renderStudentExamQuestion(); }
-        else document.getElementById('confirm-finish-modal').classList.remove('hidden');
+        if (studentState.currentIdx < totalQ - 1) {
+          studentState.currentIdx++;
+          renderStudentExamQuestion();
+        } else {
+          document.getElementById('confirm-finish-modal').classList.remove('hidden');
+        }
       };
       document.getElementById('btn-doubt-question').onclick = () => {
         studentState.doubtful[studentState.currentIdx] = !studentState.doubtful[studentState.currentIdx];
         renderStudentExamQuestion();
       };
-      document.getElementById('btn-header-finish').onclick = () => document.getElementById('confirm-finish-modal').classList.remove('hidden');
-      document.getElementById('btn-sidebar-finish').onclick = () => document.getElementById('confirm-finish-modal').classList.remove('hidden');
-      document.getElementById('btn-cancel-finish').onclick = () => document.getElementById('confirm-finish-modal').classList.add('hidden');
+      document.getElementById('btn-header-finish').onclick = () => {
+        document.getElementById('confirm-finish-modal').classList.remove('hidden');
+      };
+      document.getElementById('btn-sidebar-finish').onclick = () => {
+        document.getElementById('confirm-finish-modal').classList.remove('hidden');
+      };
+      document.getElementById('btn-cancel-finish').onclick = () => {
+        document.getElementById('confirm-finish-modal').classList.add('hidden');
+      };
       document.getElementById('btn-confirm-finish').onclick = () => finishStudentExam(false);
-      document.getElementById('btn-toggle-review').onclick = () => { studentState.showReview = !studentState.showReview; renderStudentResult(); };
-      document.getElementById('btn-result-home').onclick = () => { studentState.stage = 'login'; switchView('home'); };
+      document.getElementById('btn-toggle-review').onclick = () => {
+        studentState.showReview = !studentState.showReview;
+        renderStudentResult();
+      };
+      document.getElementById('btn-result-home').onclick = () => {
+        studentState.stage = 'login';
+        switchView('home');
+      };
 
-      // Panel Guru: Pemilih Kelas, Simpan Paket, Pratinjau, Tambah/Hapus Kelas
+      // =======================================================================
+      // PANEL GURU: IDENTITAS, TOKEN, TAMBAH/HAPUS KELAS, PRATINJAU & SIMPAN
+      // =======================================================================
       document.getElementById('teacher-class-selector').onchange = (e) => {
-        appData.activeTeacherId
+        appData.activeTeacherId = e.target.value;
+        renderTeacherPanel();
+      };
+
+      document.getElementById('cfg-token-mode').onchange = async (e) => {
+        const teacher = getActiveTeacher();
+        teacher.tokenMode = e.target.value;
+        await saveAppData();
+        updateDynamicTokenTickers();
+        showToast(`Mode token diubah menjadi ${e.target.value === 'dynamic' ? 'Dinamis (Otomatis)' : 'Statis'}.`, 'info');
+      };
+
+      document.getElementById('cfg-token-interval').onchange = async (e) => {
+        const teacher = getActiveTeacher();
+        teacher.tokenIntervalMinutes = parseInt(e.target.value, 10) || 5;
+        await saveAppData();
+        updateDynamicTokenTickers();
+        showToast(`Interval pergantian token diatur ke ${teacher.tokenIntervalMinutes} menit.`, 'info');
+      };
+
+      document.getElementById('btn-rotate-token-now').onclick = async () => {
+        const teacher = getActiveTeacher();
+        teacher.tokenSalt = (teacher.tokenSalt || 1) + Math.floor(Math.random() * 900) + 10;
+        await saveAppData();
+        updateDynamicTokenTickers();
+        showToast('Token kelas berhasil diacak ulang sekarang!', 'success');
+      };
+
+      document.getElementById('btn-copy-live-token').onclick = () => {
+        const teacher = getActiveTeacher();
+        const tState = getTeacherTokenState(teacher);
+        copyTextSafe(tState.currentToken, `Token aktif (${tState.currentToken}) berhasil disalin!`, 'Token Aktif:');
+      };
+
+      document.getElementById('btn-teacher-save-settings').onclick = async () => {
+        const teacher = getActiveTeacher();
+        const tName = document.getElementById('cfg-teacher-name').value.trim();
+        const cName = document.getElementById('cfg-class-name').value.trim();
+        const eTitle = document.getElementById('cfg-exam-title').value.trim();
+        const dur = parseInt(document.getElementById('cfg-exam-duration').value, 10) || 15;
+        const baseTok = document.getElementById('cfg-exam-token').value.trim().toUpperCase() || 'KLS1A';
+        const newPin = document.getElementById('cfg-admin-pin').value.trim();
+
+        if (!tName || !cName || !eTitle) {
+          showToast('Nama Guru, Nama Kelas, dan Judul Ujian tidak boleh kosong!', 'warning');
+          return;
+        }
+        if (newPin.length < 4) {
+          showToast('PIN Admin minimal 4 karakter!', 'warning');
+          return;
+        }
+
+        teacher.teacherName = tName;
+        teacher.className = cName;
+        teacher.examTitle = eTitle;
+        teacher.durationMinutes = Math.max(1, Math.min(240, dur));
+        teacher.token = baseTok;
+        teacher.tokenMode = document.getElementById('cfg-token-mode').value;
+        teacher.tokenIntervalMinutes = parseInt(document.getElementById('cfg-token-interval').value, 10) || 5;
+        appData.adminPin = newPin;
+
+        await saveAppData();
+        await addLog(`${tName} (${cName})`, `Memperbarui pengaturan paket ujian "${eTitle}".`, 'info');
+        showToast('Pengaturan paket ujian & PIN berhasil disimpan!', 'success');
+      };
+
+      // Modal Pratinjau Soal
+      document.getElementById('btn-teacher-preview').onclick = openPreviewModal;
+      document.getElementById('btn-close-preview').onclick = () => {
+        document.getElementById('preview-modal').classList.add('hidden');
+      };
+
+      // Modal Tambah Guru / Kelas Baru
+      document.getElementById('btn-open-add-teacher').onclick = () => {
+        document.getElementById('add-teacher-form').reset();
+        document.getElementById('add-teacher-modal').classList.remove('hidden');
+        lucide.createIcons();
+      };
+      document.getElementById('btn-close-add-teacher').onclick = () => {
+        document.getElementById('add-teacher-modal').classList.add('hidden');
+      };
+      document.getElementById('btn-cancel-add-teacher').onclick = () => {
+        document.getElementById('add-teacher-modal').classList.add('hidden');
+      };
+
+      document.getElementById('add-teacher-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const tName = document.getElementById('new-teacher-name').value.trim();
+        const cName = document.getElementById('new-teacher-class').value.trim();
+        const tok = document.getElementById('new-teacher-token').value.trim().toUpperCase() || 'KLSNEW';
+        const eTitle = document.getElementById('new-teacher-exam-title').value.trim();
+
+        const newId = 'guru-' + Date.now();
+        appData.teachers.push({
+          id: newId,
+          teacherName: tName,
+          className: cName,
+          examTitle: eTitle,
+          durationMinutes: 20,
+          token: tok,
+          tokenMode: 'dynamic',
+          tokenIntervalMinutes: 5,
+          tokenSalt: Math.floor(Math.random() * 500) + 10,
+          questions: JSON.parse(JSON.stringify(DEFAULT_APP_DATA.teachers[0].questions))
+        });
+        appData.activeTeacherId = newId;
+        document.getElementById('add-teacher-modal').classList.add('hidden');
+        await saveAppData();
+        await addLog(tName, `Membuat ruang kelas baru: ${cName}.`, 'success');
+        showToast(`Ruang ${cName} (${tName}) berhasil ditambahkan!`, 'success');
+      };
+
+      document.getElementById('btn-delete-teacher-class').onclick = () => {
+        if (appData.teachers.length <= 1) {
+          showToast('Minimal harus tersisa 1 ruang guru/kelas!', 'warning');
+          return;
+        }
+        const teacher = getActiveTeacher();
+        openCustomConfirm(
+          `Hapus ${teacher.className}?`,
+          `Seluruh bank soal milik ${teacher.teacherName} (${teacher.className}) akan dihapus permanen.`,
+          async () => {
+            appData.teachers = appData.teachers.filter((t) => t.id !== teacher.id);
+            appData.activeTeacherId = appData.teachers[0].id;
+            await saveAppData();
+            showToast(`Ruang ${teacher.className} berhasil dihapus.`, 'info');
+          }
+        );
+      };
+
+      // =======================================================================
+      // PANEL GURU: TAB AI GENERATOR & TAB INPUT MANUAL
+      // =======================================================================
+      const tabAiBtn = document.getElementById('tab-btn-ai');
+      const tabManualBtn = document.getElementById('tab-btn-manual');
+      const aiFormEl = document.getElementById('ai-generator-form');
+      const manualFormEl = document.getElementById('manual-question-form');
+
+      tabAiBtn.onclick = () => {
+        tabAiBtn.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-indigo-600 to-sky-600 text-white shadow-sm transition-all';
+        tabManualBtn.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 transition-all';
+        aiFormEl.classList.remove('hidden');
+        manualFormEl.classList.add('hidden');
+      };
+
+      tabManualBtn.onclick = () => {
+        tabManualBtn.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-sky-600 to-indigo-600 text-white shadow-sm transition-all';
+        tabAiBtn.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 transition-all';
+        manualFormEl.classList.remove('hidden');
+        aiFormEl.classList.add('hidden');
+      };
+
+      // Sinkronisasi Slider, Input Angka & Tombol Cepat Jumlah Soal AI
+      const aiCountInput = document.getElementById('ai-count-input');
+      const aiCountSlider = document.getElementById('ai-count-slider');
+      const aiGenBtnLabel = document.getElementById('btn-generate-ai-label');
+
+      function syncAiCountUI(val) {
+        const clamped = Math.max(1, Math.min(100, parseInt(val, 10) || 5));
+        aiCountInput.value = clamped;
+        aiCountSlider.value = clamped;
+        aiGenBtnLabel.textContent = `Generate ${clamped} Soal TKA HOTS`;
+
+        document.querySelectorAll('.quick-count-btn').forEach((btn) => {
+          const qVal = parseInt(btn.getAttribute('data-quick-count'), 10);
+          if (qVal === clamped) {
+            btn.className = 'quick-count-btn px-2.5 py-1 rounded-lg bg-indigo-100 border border-indigo-300 text-xs font-extrabold text-indigo-800';
+          } else {
+            btn.className = 'quick-count-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-extrabold text-slate-700';
+          }
+        });
+      }
+
+      aiCountInput.oninput = (e) => syncAiCountUI(e.target.value);
+      aiCountSlider.oninput = (e) => syncAiCountUI(e.target.value);
+      document.querySelectorAll('.quick-count-btn').forEach((btn) => {
+        btn.onclick = () => syncAiCountUI(btn.getAttribute('data-quick-count'));
+      });
+
+      aiFormEl.onsubmit = async (e) => {
+        e.preventDefault();
+        const topic = document.getElementById('ai-topic-input').value.trim();
+        const qType = document.getElementById('ai-type-select').value;
+        const grade = document.getElementById('ai-grade-select').value;
+        const cognitiveMode = document.getElementById('ai-cognitive-select').value;
+        const count = parseInt(aiCountInput.value, 10) || 5;
+        const insertMode = document.querySelector('input[name="ai-insert-mode"]:checked')?.value || 'append';
+
+        if (!topic) {
+          showToast('Silakan ketik topik materi pelajaran terlebih dahulu!', 'warning');
+          return;
+        }
+        await handleGenerateQuestions(topic, qType, grade, cognitiveMode, count, insertMode);
+      };
+
+      // Input Manual: Ganti Tipe Soal, Pilih Kunci A/B/C/D, Pilih Benar/Salah & Simpan
+      document.querySelectorAll('.manual-type-btn').forEach((btn) => {
+        btn.onclick = () => {
+          manualQuestionType = btn.getAttribute('data-manual-type');
+          document.querySelectorAll('.manual-type-btn').forEach((b) => {
+            b.className = b === btn
+              ? 'manual-type-btn py-2 px-1.5 rounded-lg text-[11px] font-extrabold bg-white text-sky-700 shadow-sm'
+              : 'manual-type-btn py-2 px-1.5 rounded-lg text-[11px] font-extrabold text-slate-600';
+          });
+          ['mcq', 'match', 'tf', 'short'].forEach((t) => {
+            document.getElementById(`manual-fields-${t}`).classList.toggle('hidden', t !== manualQuestionType);
+          });
+        };
+      });
+
+      document.querySelectorAll('.correct-selector').forEach((btn) => {
+        btn.onclick = () => {
+          selectedCorrectOption = parseInt(btn.getAttribute('data-correct-btn'), 10);
+          document.querySelectorAll('.correct-selector').forEach((b, idx) => {
+            const optInput = document.getElementById(`manual-opt-${idx}`);
+            if (idx === selectedCorrectOption) {
+              b.className = 'correct-selector w-9 h-9 rounded-xl font-black text-sm shrink-0 bg-emerald-500 text-white';
+              if (optInput) optInput.className = 'w-full px-3.5 py-2 rounded-xl border border-emerald-400 text-sm font-semibold';
+            } else {
+              b.className = 'correct-selector w-9 h-9 rounded-xl font-black text-sm shrink-0 bg-slate-100 text-slate-600';
+              if (optInput) optInput.className = 'w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold';
+            }
+          });
+        };
+      });
+
+      const tfTrueBtn = document.getElementById('tf-btn-true');
+      const tfFalseBtn = document.getElementById('tf-btn-false');
+      tfTrueBtn.onclick = () => {
+        selectedTfAnswer = true;
+        tfTrueBtn.className = 'py-3 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-800 font-black text-sm';
+        tfFalseBtn.className = 'py-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-600 font-black text-sm';
+      };
+      tfFalseBtn.onclick = () => {
+        selectedTfAnswer = false;
+        tfFalseBtn.className = 'py-3 rounded-2xl border-2 border-rose-500 bg-rose-50 text-rose-800 font-black text-sm';
+        tfTrueBtn.className = 'py-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-600 font-black text-sm';
+      };
+
+      manualFormEl.onsubmit = async (e) => {
+        e.preventDefault();
+        const teacher = getActiveTeacher();
+        if (teacher.questions.length >= 100) {
+          showToast('Kapasitas bank soal kelas sudah mencapai batas maksimal 100 soal!', 'warning');
+          return;
+        }
+
+        const qText = document.getElementById('manual-q-text').value.trim();
+        const cogLevel = document.getElementById('manual-cognitive-select').value;
+        const explanation = document.getElementById('manual-explanation').value.trim();
+
+        if (!qText) {
+          showToast('Pertanyaan soal wajib diisi!', 'warning');
+          return;
+        }
+
+        const newQ = {
+          id: 'manual-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          type: manualQuestionType,
+          cognitiveLevel: cogLevel,
+          question: qText,
+          explanation
+        };
+
+        if (manualQuestionType === 'mcq') {
+          const opts = [0, 1, 2, 3].map((i) => document.getElementById(`manual-opt-${i}`).value.trim());
+          if (opts.some((o) => !o)) {
+            showToast('Keempat pilihan jawaban (A, B, C, D) wajib diisi!', 'warning');
+            return;
+          }
+          newQ.options = opts;
+          newQ.correctIndex = selectedCorrectOption;
+        } else if (manualQuestionType === 'match') {
+          const pairs = [];
+          for (let i = 0; i < 4; i++) {
+            const l = document.getElementById(`match-left-${i}`).value.trim();
+            const r = document.getElementById(`match-right-${i}`).value.trim();
+            if (l && r) pairs.push({ left: l, right: r });
+          }
+          if (pairs.length < 2) {
+            showToast('Isi minimal 2 pasangan item kiri & kanan!', 'warning');
+            return;
+          }
+          newQ.pairs = pairs;
+        } else if (manualQuestionType === 'tf') {
+          newQ.correctBool = selectedTfAnswer;
+        } else if (manualQuestionType === 'short') {
+          const shortAns = document.getElementById('manual-short-answer').value.trim();
+          if (!shortAns) {
+            showToast('Kunci jawaban singkat wajib diisi!', 'warning');
+            return;
+          }
+          newQ.correctText = shortAns;
+        }
+
+        teacher.questions.push(newQ);
+        manualFormEl.reset();
+        await saveAppData();
+        showToast('Soal manual berhasil ditambahkan ke bank soal!', 'success');
+      };
+
+      // Bank Soal: Cari, Filter, Hapus Satuan, Kosongkan, Muat Contoh TKA
+      document.getElementById('bank-search-input').oninput = (e) => {
+        bankSearchQuery = e.target.value;
+        renderTeacherPanel();
+      };
+      document.getElementById('bank-type-filter').onchange = (e) => {
+        bankTypeFilter = e.target.value;
+        renderTeacherPanel();
+      };
+      document.getElementById('bank-cognitive-filter').onchange = (e) => {
+        bankCognitiveFilter = e.target.value;
+        renderTeacherPanel();
+      };
+
+      document.getElementById('teacher-questions-list').onclick = async (e) => {
+        const delBtn = e.target.closest('[data-delete-q]');
+        if (!delBtn) return;
+        const qId = delBtn.getAttribute('data-delete-q');
+        const teacher = getActiveTeacher();
+        teacher.questions = teacher.questions.filter((q) => q.id !== qId);
+        await saveAppData();
+        showToast('Soal berhasil dihapus dari daftar.', 'info');
+      };
+
+      document.getElementById('btn-clear-all-questions').onclick = () => {
+        const teacher = getActiveTeacher();
+        if (teacher.questions.length === 0) return;
+        openCustomConfirm(
+          'Kosongkan Semua Soal?',
+          `Semua ${teacher.questions.length} soal di ${teacher.className} akan dihapus.`,
+          async () => {
+            teacher.questions = [];
+            await saveAppData();
+            showToast('Seluruh soal pada kelas ini telah dikosongkan.', 'info');
+          }
+        );
+      };
+
+      document.getElementById('btn-reset-default-questions').onclick = async () => {
+        const teacher = getActiveTeacher();
+        const sampleQuestions = JSON.parse(JSON.stringify(DEFAULT_APP_DATA.teachers[0].questions)).map((q, idx) => ({
+          ...q,
+          id: `tka-sample-${Date.now()}-${idx}`
+        }));
+        teacher.questions = [...teacher.questions, ...sampleQuestions].slice(0, 100);
+        await saveAppData();
+        showToast('4 contoh soal standar TKA SD HOTS berhasil ditambahkan!', 'success');
+      };
+
+      // =======================================================================
+      // DASHBOARD PROKTOR: FILTER, AKSI SISWA, TAMBAH SIMULASI & EKSPOR CSV
+      // =======================================================================
+      document.getElementById('proctor-class-filter').onchange = (e) => {
+        proctorClassFilter = e.target.value;
+        renderProctorDashboard();
+      };
+
+      document.querySelectorAll('.proctor-filter-btn').forEach((btn) => {
+        btn.onclick = () => {
+          proctorStatusFilter = btn.getAttribute('data-proctor-filter');
+          document.querySelectorAll('.proctor-filter-btn').forEach((b) => {
+            b.className = b === btn
+              ? 'proctor-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm'
+              : 'proctor-filter-btn px-3 py-1.5 rounded-lg text-slate-500';
+          });
+          renderProctorDashboard();
+        };
+      });
+
+      document.getElementById('proctor-students-tbody').onclick = async (e) => {
+        const actionBtn = e.target.closest('[data-proctor-action]');
+        if (!actionBtn) return;
+
+        const action = actionBtn.getAttribute('data-proctor-action');
+        const sid = actionBtn.getAttribute('data-sid');
+        const session = sessionsData.find((s) => s.id === sid);
+        if (!session) return;
+
+        if (action === 'unlock') {
+          await upsertStudentSession({ id: sid, status: 'active', violations: 0 });
+          await addLog(`Proktor → ${session.name}`, 'Membuka kunci layar ujian siswa.', 'success');
+          showToast(`Kunci ujian ${session.name} berhasil dibuka!`, 'success');
+        } else if (action === 'add_time') {
+          const updatedSec = (session.remainingSeconds || 0) + 300;
+          await upsertStudentSession({ id: sid, remainingSeconds: updatedSec });
+          await addLog(`Proktor → ${session.name}`, 'Menambahkan waktu ujian +5 menit.', 'info');
+          showToast(`Berhasil menambah waktu +5 menit untuk ${session.name}.`, 'success');
+        } else if (action === 'force_finish') {
+          await upsertStudentSession({
+            id: sid,
+            status: 'finished',
+            score: session.score !== null ? session.score : Math.round(((session.answeredCount || 0) / Math.max(1, session.totalQuestions || 1)) * 100)
+          });
+          await addLog(`Proktor → ${session.name}`, 'Menyelesaikan sesi ujian siswa secara paksa.', 'warning');
+          showToast(`Sesi ujian ${session.name} telah diselesaikan.`, 'info');
+        }
+        renderProctorDashboard();
+      };
+
+      document.getElementById('btn-add-sim-student').onclick = async () => {
+        const teacher = getActiveTeacher();
+        const sampleNames = ['Raka Pratama', 'Nabila Putri', 'Fajar Ramadhan', 'Zahra Aulia', 'Dimas Saputra', 'Kirana Dewi'];
+        const randomName = sampleNames[Math.floor(Math.random() * sampleNames.length)];
+        const randomAbsen = String(Math.floor(Math.random() * 32) + 1).padStart(2, '0');
+        const totalQ = Math.max(1, teacher.questions.length);
+        const answered = Math.floor(Math.random() * totalQ);
+        const simId = 'sim-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5);
+
+        await upsertStudentSession({
+          id: simId,
+          createdAt: Date.now(),
+          teacherId: teacher.id,
+          className: teacher.className,
+          teacherName: teacher.teacherName,
+          name: `${randomName} (Simulasi)`,
+          absen: randomAbsen,
+          status: 'active',
+          answeredCount: answered,
+          totalQuestions: totalQ,
+          remainingSeconds: (teacher.durationMinutes || 15) * 60 - 120,
+          violations: 0,
+          score: null
+        });
+        await addLog(`${randomName} (${teacher.className})`, 'Peserta simulasi bergabung ke ruang ujian.', 'info');
+        renderProctorDashboard();
+        showToast(`Peserta simulasi "${randomName}" ditambahkan!`, 'success');
+      };
+
+      document.getElementById('btn-export-csv').onclick = exportProctorResultsCsv;
+    });
+  </script>
+</body>
+</html>
