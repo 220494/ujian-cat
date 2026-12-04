@@ -1061,11 +1061,11 @@
                 <div class="min-w-0">
                   <label class="block text-xs font-bold text-slate-700 mb-1.5">Bentuk Soal TKA</label>
                   <select id="ai-type-select" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-extrabold bg-white text-indigo-900">
-                    <option value="mixed" selected>Campuran TKA (Semua Bentuk)</option>
+                    <option value="mixed" selected>Campuran TKA (Semua Bentuk HOTS)</option>
                     <option value="mcq">Pilihan Ganda Analitis (A,B,C,D)</option>
+                    <option value="mcma">Pilihan Ganda Kompleks (Jawaban > 1)</option>
                     <option value="match">Menjodohkan Konsep &amp; Fakta</option>
                     <option value="tf">Evaluasi Pernyataan (Benar/Salah)</option>
-                    <option value="short">Isian Singkat Numerasi/Literasi</option>
                   </select>
                 </div>
                 <div class="min-w-0">
@@ -1135,9 +1135,9 @@
                   <label class="block text-xs font-bold text-slate-700 mb-1.5">Tipe Soal Manual</label>
                   <div class="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl">
                     <button type="button" data-manual-type="mcq" class="manual-type-btn py-2 px-2 rounded-lg text-[11px] font-extrabold bg-white text-sky-700 shadow-sm">Pilihan Ganda</button>
+                    <button type="button" data-manual-type="mcma" class="manual-type-btn py-2 px-2 rounded-lg text-[11px] font-extrabold text-slate-600">PG Kompleks</button>
                     <button type="button" data-manual-type="match" class="manual-type-btn py-2 px-2 rounded-lg text-[11px] font-extrabold text-slate-600">Mencocokkan</button>
                     <button type="button" data-manual-type="tf" class="manual-type-btn py-2 px-2 rounded-lg text-[11px] font-extrabold text-slate-600">Benar/Salah</button>
-                    <button type="button" data-manual-type="short" class="manual-type-btn py-2 px-2 rounded-lg text-[11px] font-extrabold text-slate-600">Isian Singkat</button>
                   </div>
                 </div>
                 <div class="sm:col-span-4 min-w-0">
@@ -1179,9 +1179,12 @@
                 </div>
               </div>
 
-              <div id="manual-fields-short" class="hidden space-y-2">
-                <label class="block text-xs font-bold text-slate-700">Kunci Jawaban Singkat (pisahkan koma untuk variasi)</label>
-                <input type="text" id="manual-short-answer" placeholder="Contoh: 24, 24 liter" class="w-full px-4 py-2.5 rounded-xl border-2 border-emerald-300 text-sm font-extrabold" />
+              <div id="manual-fields-mcma" class="hidden space-y-2.5">
+                <label class="block text-xs font-bold text-slate-700">Pilihan Jawaban Kompleks (Centang semua jawaban yang benar)</label>
+                <div class="flex items-center gap-2"><input type="checkbox" id="mcma-check-0" checked class="w-5 h-5 accent-indigo-600 rounded shrink-0 cursor-pointer" /><span class="font-black text-xs text-indigo-800 w-4">A</span><input type="text" id="mcma-opt-0" placeholder="Pernyataan / Opsi A..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold min-w-0" /></div>
+                <div class="flex items-center gap-2"><input type="checkbox" id="mcma-check-1" checked class="w-5 h-5 accent-indigo-600 rounded shrink-0 cursor-pointer" /><span class="font-black text-xs text-indigo-800 w-4">B</span><input type="text" id="mcma-opt-1" placeholder="Pernyataan / Opsi B..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold min-w-0" /></div>
+                <div class="flex items-center gap-2"><input type="checkbox" id="mcma-check-2" class="w-5 h-5 accent-indigo-600 rounded shrink-0 cursor-pointer" /><span class="font-black text-xs text-indigo-800 w-4">C</span><input type="text" id="mcma-opt-2" placeholder="Pernyataan / Opsi C..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold min-w-0" /></div>
+                <div class="flex items-center gap-2"><input type="checkbox" id="mcma-check-3" class="w-5 h-5 accent-indigo-600 rounded shrink-0 cursor-pointer" /><span class="font-black text-xs text-indigo-800 w-4">D</span><input type="text" id="mcma-opt-3" placeholder="Pernyataan / Opsi D..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold min-w-0" /></div>
               </div>
 
               <div>
@@ -1229,9 +1232,9 @@
                 <select id="bank-type-filter" class="sm:col-span-4 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-extrabold min-w-0">
                   <option value="all">Semua Tipe Soal</option>
                   <option value="mcq">Pilihan Ganda</option>
+                  <option value="mcma">PG Kompleks (PGK)</option>
                   <option value="match">Mencocokkan</option>
                   <option value="tf">Benar / Salah</option>
-                  <option value="short">Isian Singkat</option>
                 </select>
                 <select id="bank-cognitive-filter" class="sm:col-span-3 px-3 py-2 rounded-xl border border-indigo-200 bg-indigo-50/50 text-xs font-extrabold min-w-0">
                   <option value="all">Semua Level</option>
@@ -1409,9 +1412,9 @@
 
     const TYPE_LABELS = {
       mcq: { label: 'Pilihan Ganda Analitis', badge: 'bg-sky-100 text-sky-800 border-sky-200' },
+      mcma: { label: 'Pilihan Ganda Kompleks (PGK)', badge: 'bg-indigo-100 text-indigo-800 border-indigo-200' },
       match: { label: 'Menjodohkan Konsep', badge: 'bg-purple-100 text-purple-800 border-purple-200' },
-      tf: { label: 'Evaluasi Benar/Salah', badge: 'bg-amber-100 text-amber-800 border-amber-200' },
-      short: { label: 'Isian Singkat Penalaran', badge: 'bg-emerald-100 text-emerald-800 border-emerald-200' }
+      tf: { label: 'Evaluasi Benar/Salah', badge: 'bg-amber-100 text-amber-800 border-amber-200' }
     };
 
     const COGNITIVE_LABELS = {
@@ -1474,11 +1477,17 @@
             },
             {
               id: 'tka-q4',
-              type: 'short',
+              type: 'mcma',
               cognitiveLevel: 'HOTS',
-              question: 'Stimulus Numerasi:\nSebuah tangki penampungan air sekolah mula-mula berisi 240 liter air. Pada pagi hari, air digunakan sebanyak 3/8 bagian untuk menyiram kebun sekolah. Siang harinya, petugas mengisi kembali tangki tersebut sebanyak 65 liter.\n\nBerapa liter air yang ada di dalam tangki sekarang? (Tulis angkanya saja)',
-              correctText: '215, 215 liter',
-              explanation: 'Air yang digunakan = 3/8 × 240 = 90 liter. Sisa air = 240 - 90 = 150 liter. Setelah diisi 65 liter, total air = 150 + 65 = 215 liter.'
+              question: 'Stimulus Numerasi:\nSebuah tangki penampungan air sekolah mula-mula berisi 240 liter air. Pada pagi hari, air digunakan sebanyak 3/8 bagian untuk menyiram kebun sekolah. Siang harinya, petugas mengisi kembali tangki tersebut sebanyak 65 liter.\n\nPilihlah DUA pernyataan analisis yang BENAR berdasarkan situasi di atas!',
+              options: [
+                'Volume air yang digunakan untuk menyiram kebun pada pagi hari adalah 90 liter.',
+                'Total air di dalam tangki setelah diisi kembali pada siang hari menjadi 215 liter.',
+                'Sisa air sebelum diisi kembali pada siang hari adalah 160 liter.',
+                'Air di dalam tangki pada siang hari berkurang 25 liter dibandingkan kondisi mula-mula.'
+              ],
+              correctIndices: [0, 1],
+              explanation: 'Air yang digunakan = 3/8 × 240 = 90 liter (Pernyataan A benar). Sisa air = 240 - 90 = 150 liter. Setelah diisi 65 liter, total air = 150 + 65 = 215 liter (Pernyataan B benar).'
             }
           ]
         },
@@ -2383,7 +2392,7 @@
     // =========================================================================
     function generateFallbackTemplateQuestions(topic, qType, grade, cognitiveMode, count) {
       const cleanTopic = topic.trim() || 'Literasi & Numerasi Lingkungan';
-      const allTypes = ['mcq', 'match', 'tf', 'short'];
+      const allTypes = ['mcq', 'mcma', 'match', 'tf'];
       const effectiveCog = (cognitiveMode === 'HOTS' || cognitiveMode === 'HOTS_OLYMPIAD') ? 'HOTS' : cognitiveMode;
       const levels = effectiveCog === 'proportional' ? ['HOTS', 'HOTS', 'MOTS', 'HOTS', 'LOTS'] : [effectiveCog];
       const generated = [];
@@ -2441,15 +2450,17 @@
               : `Salah, dalam penalaran ilmiah/TKA diperlukan data pembanding yang terkontrol untuk memastikan hubungan sebab-akibat.`
           });
         } else {
-          const baseVal = 40 + (num * 10);
-          const partVal = baseVal / 2;
-          const addVal = 15;
-          const ans = baseVal - partVal + addVal;
           generated.push({
-            id, type: 'short', cognitiveLevel: cogLevel,
-            question: `Penalaran Numerasi TKA #${num} (${cleanTopic}):\nDalam kegiatan praktik "${cleanTopic}", tersedia ${baseVal} unit bahan pengamatan. Sebanyak 1/2 bagian digunakan pada tahap pertama, kemudian guru menambahkan ${addVal} unit bahan cadangan. Berapa total unit bahan yang tersedia sekarang? (Tulis angkanya saja)`,
-            correctText: `${ans}, ${ans} unit`,
-            explanation: `Tahap pertama menggunakan 1/2 × ${baseVal} = ${partVal} unit. Sisa = ${baseVal} - ${partVal} = ${partVal} unit. Ditambah ${addVal} unit cadangan menjadi ${ans} unit.`
+            id, type: 'mcma', cognitiveLevel: cogLevel,
+            question: `Pilihan Ganda Kompleks TKA #${num} (${cleanTopic}):\n"${stim}"\n\nBerdasarkan stimulus tersebut, pilihlah SEMUA simpulan dan langkah analisis yang tepat! (Jawaban benar lebih dari satu)`,
+            options: [
+              `Melakukan pengamatan terstruktur dengan variabel pembanding pada "${cleanTopic}" menghasilkan bukti ilmiah yang valid.`,
+              `Perubahan satu komponen utama pada "${cleanTopic}" dapat memengaruhi keseimbangan sistem secara keseluruhan.`,
+              `Data pengamatan awal tidak diperlukan untuk mengevaluasi keberhasilan suatu perlakuan.`,
+              `Semua faktor luar dapat diabaikan tanpa memengaruhi hasil percobaan "${cleanTopic}".`
+            ],
+            correctIndices: [0, 1],
+            explanation: `Soal Pilihan Ganda Kompleks (PGK) TKA SD menguji kemampuan mengevaluasi beberapa pernyataan sekaligus. Opsi A dan B merupakan analisis yang valid terkait ${cleanTopic}.`
           });
         }
       }
@@ -2458,12 +2469,12 @@
 
     async function requestGroqBatch({ apiKey, topic, qType, grade, cognitiveMode, count, startNumber }) {
       const typeInstruction = {
-        mixed: "Campurkan secara bervariasi bentuk soal khas TKA SD / ANBK: 'mcq' (pilihan ganda analitis 4 opsi), 'match' (menjodohkan sebab-akibat/konsep 3-4 pasang), 'tf' (evaluasi kebenaran pernyataan berbasis stimulus), dan 'short' (isian singkat penalaran numerasi/literasi).",
+        mixed: "Campurkan secara bervariasi bentuk soal khas TKA SD / ANBK HOTS: 'mcq' (pilihan ganda analitis 4 opsi), 'mcma' (pilihan ganda kompleks dengan 2 atau 3 jawaban benar dari 4 opsi), 'match' (menjodohkan sebab-akibat/konsep 3-4 pasang), dan 'tf' (evaluasi kebenaran pernyataan berbasis stimulus).",
         mcq: "Semua soal WAJIB bertipe 'mcq' (Pilihan Ganda Analitis 4 opsi dengan pengecoh/distractor yang logis).",
+        mcma: "Semua soal WAJIB bertipe 'mcma' (Pilihan Ganda Kompleks / PGK: memiliki 4 pernyataan/opsi dan 2 atau 3 jawaban benar sekaligus untuk menguji evaluasi kritis).",
         match: "Semua soal WAJIB bertipe 'match' (Menjodohkan analisis kondisi/konsep di kiri dengan dampak/simpulan logis di kanan, 3-4 pasang).",
-        tf: "Semua soal WAJIB bertipe 'tf' (Evaluasi Pernyataan Benar/Salah berdasarkan stimulus kasus).",
-        short: "Semua soal WAJIB bertipe 'short' (Isian Singkat berbasis masalah multi-langkah dengan jawaban pasti berupa angka atau 1-2 kata kunci)."
-      }[qType] || "Campurkan variasi bentuk soal TKA SD.";
+        tf: "Semua soal WAJIB bertipe 'tf' (Evaluasi Pernyataan Benar/Salah berdasarkan stimulus kasus)."
+      }[qType] || "Campurkan variasi bentuk soal TKA SD HOTS.";
 
       const cogInstruction = {
         HOTS: "WAJIB 100% berlevel 'HOTS' (C4 Menganalisis, C5 Mengevaluasi, C6 Menyimpulkan/Merancang) sesuai standar Tes Kemampuan Akademik (TKA) SD & ANBK. DILARANG membuat soal hafalan langsung!",
@@ -2477,9 +2488,9 @@
 Anda WAJIB merespons HANYA dalam format JSON valid: { "questions": [ ... ] }.
 Skema setiap objek soal di dalam array "questions":
 1. "mcq": { "type": "mcq", "cognitiveLevel": "HOTS"|"MOTS"|"LOTS", "question": "Stimulus + Pertanyaan analitis", "options": ["Opsi A", "Opsi B", "Opsi C", "Opsi D"], "correctIndex": 0..3, "explanation": "Langkah analisis jawaban" }
-2. "match": { "type": "match", "cognitiveLevel": "HOTS"|"MOTS"|"LOTS", "question": "Stimulus + Instruksi menjodohkan", "pairs": [{"left": "Kondisi/Premis", "right": "Analisis/Dampak"}], "explanation": "Penjelasan hubungan pasangan" }
-3. "tf": { "type": "tf", "cognitiveLevel": "HOTS"|"MOTS"|"LOTS", "question": "Stimulus + Pernyataan yang harus dievaluasi", "correctBool": true|false, "explanation": "Alasan mengapa pernyataan benar/salah" }
-4. "short": { "type": "short", "cognitiveLevel": "HOTS"|"MOTS"|"LOTS", "question": "Stimulus masalah + Pertanyaan isian singkat", "correctText": "jawaban utama, variasi jawaban", "explanation": "Langkah penyelesaian" }`;
+2. "mcma": { "type": "mcma", "cognitiveLevel": "HOTS"|"MOTS"|"LOTS", "question": "Stimulus + Instruksi memilih lebih dari satu jawaban benar", "options": ["Pernyataan A", "Pernyataan B", "Pernyataan C", "Pernyataan D"], "correctIndices": [0, 2], "explanation": "Analisis setiap pernyataan yang benar" }
+3. "match": { "type": "match", "cognitiveLevel": "HOTS"|"MOTS"|"LOTS", "question": "Stimulus + Instruksi menjodohkan", "pairs": [{"left": "Kondisi/Premis", "right": "Analisis/Dampak"}], "explanation": "Penjelasan hubungan pasangan" }
+4. "tf": { "type": "tf", "cognitiveLevel": "HOTS"|"MOTS"|"LOTS", "question": "Stimulus + Pernyataan yang harus dievaluasi", "correctBool": true|false, "explanation": "Alasan mengapa pernyataan benar/salah" }`;
 
       const userPrompt = `Susun tepat ${count} butir soal TKA SD yang unik dan tidak berulang (mulai variasi ke-${startNumber}) untuk jenjang "${grade}" dengan topik/konteks "${topic}".
 Ketentuan Bentuk Soal: ${typeInstruction}
@@ -2533,11 +2544,18 @@ Ketentuan Level Kognitif: ${cogInstruction}`;
             explanation: String(item.explanation || '')
           };
         }
-        if (item.type === 'short') {
+        if (item.type === 'mcma') {
+          const opts = Array.isArray(item.options) && item.options.length === 4 ? item.options.map(String) : ['Opsi A', 'Opsi B', 'Opsi C', 'Opsi D'];
+          let cIndices = Array.isArray(item.correctIndices)
+            ? item.correctIndices.map(Number).filter((n) => Number.isInteger(n) && n >= 0 && n <= 3)
+            : [0, 1];
+          cIndices = [...new Set(cIndices)].sort((a, b) => a - b);
+          if (cIndices.length === 0) cIndices = [0, 1];
           return {
-            id, type: 'short', cognitiveLevel: cog,
+            id, type: 'mcma', cognitiveLevel: cog,
             question: String(item.question || ''),
-            correctText: String(item.correctText || ''),
+            options: opts,
+            correctIndices: cIndices,
             explanation: String(item.explanation || '')
           };
         }
@@ -3004,8 +3022,8 @@ Ketentuan Level Kognitif: ${cogInstruction}`;
     function isQuestionAnswered(q, ansVal) {
       if (ansVal === undefined || ansVal === null) return false;
       if (q.type === 'mcq') return typeof ansVal === 'number';
+      if (q.type === 'mcma') return Array.isArray(ansVal) && ansVal.length > 0;
       if (q.type === 'tf') return typeof ansVal === 'boolean';
-      if (q.type === 'short') return String(ansVal).trim().length > 0;
       if (q.type === 'match') {
         if (typeof ansVal !== 'object') return false;
         const pairCount = (q.pairs || []).length;
@@ -3101,18 +3119,42 @@ Ketentuan Level Kognitif: ${cogInstruction}`;
           row.appendChild(select);
           container.appendChild(row);
         });
-      } else if (q.type === 'short') {
-        const input = document.createElement('input');
-        input.type = 'text';
-        input.value = studentState.answers[studentState.currentIdx] || '';
-        input.placeholder = 'Ketik jawaban singkatmu...';
-        input.className = 'w-full px-5 py-4 rounded-2xl border-2 border-emerald-400 bg-white text-base sm:text-lg font-black outline-none focus:ring-4 focus:ring-emerald-100';
-        input.oninput = (e) => {
-          studentState.answers[studentState.currentIdx] = e.target.value;
-          updateQuestionNavGridOnly();
-          syncStudentAnswerProgressRealtime(false);
-        };
-        container.appendChild(input);
+      } else if (q.type === 'mcma') {
+        const letters = ['A', 'B', 'C', 'D'];
+        const selectedArr = Array.isArray(studentState.answers[studentState.currentIdx])
+          ? studentState.answers[studentState.currentIdx]
+          : [];
+        const hintEl = document.createElement('div');
+        hintEl.className = 'text-xs font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-3.5 py-2 rounded-xl flex items-center gap-2';
+        hintEl.innerHTML = `<span data-icon-wrap><i data-lucide="check-square" class="w-4 h-4"></i></span><span>Pilih lebih dari satu jawaban yang benar (centang semua yang sesuai).</span>`;
+        container.appendChild(hintEl);
+
+        (q.options || []).forEach((optText, idx) => {
+          const isSelected = selectedArr.includes(idx);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = isSelected
+            ? 'w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 flex items-start gap-3 sm:gap-4 bg-indigo-50 border-indigo-500 shadow-md transition-all'
+            : 'w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 flex items-start gap-3 sm:gap-4 bg-white border-slate-200 hover:border-indigo-300 transition-all';
+          btn.innerHTML = `
+            <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-black flex items-center justify-center shrink-0 mt-0.5 ${isSelected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700'}">
+              ${isSelected ? '✓' : letters[idx]}
+            </span>
+            <span class="font-bold text-sm sm:text-base text-slate-800 whitespace-normal break-words leading-snug min-w-0 flex-1">${escapeHtml(optText)}</span>
+          `;
+          btn.onclick = () => {
+            const cur = Array.isArray(studentState.answers[studentState.currentIdx])
+              ? [...studentState.answers[studentState.currentIdx]]
+              : [];
+            const pos = cur.indexOf(idx);
+            if (pos >= 0) cur.splice(pos, 1);
+            else cur.push(idx);
+            studentState.answers[studentState.currentIdx] = cur.sort((a, b) => a - b);
+            renderStudentExamQuestion();
+            syncStudentAnswerProgressRealtime(true);
+          };
+          container.appendChild(btn);
+        });
       }
 
       document.getElementById('btn-prev-question').disabled = studentState.currentIdx === 0;
@@ -3153,12 +3195,16 @@ Ketentuan Level Kognitif: ${cogInstruction}`;
 
     function evaluateSingleQuestion(q, userAns) {
       if (q.type === 'mcq') return userAns === q.correctIndex ? 1 : 0;
-      if (q.type === 'tf') return userAns === q.correctBool ? 1 : 0;
-      if (q.type === 'short') {
-        if (!userAns) return 0;
-        const clean = String(userAns).trim().toLowerCase();
-        return String(q.correctText || '').split(',').map((s) => s.trim().toLowerCase()).includes(clean) ? 1 : 0;
+      if (q.type === 'mcma') {
+        if (!Array.isArray(userAns) || userAns.length === 0) return 0;
+        const keys = Array.isArray(q.correctIndices) ? q.correctIndices : [];
+        if (keys.length === 0) return 0;
+        const wrongPicked = userAns.filter((i) => !keys.includes(i)).length;
+        if (wrongPicked > 0) return 0;
+        const rightPicked = userAns.filter((i) => keys.includes(i)).length;
+        return rightPicked / keys.length;
       }
+      if (q.type === 'tf') return userAns === q.correctBool ? 1 : 0;
       if (q.type === 'match' && userAns && typeof userAns === 'object') {
         const pairs = q.pairs || [];
         let ok = 0;
@@ -3226,8 +3272,8 @@ Ketentuan Level Kognitif: ${cogInstruction}`;
           const isOk = evaluateSingleQuestion(q, userAns) >= 0.99;
           let keySummary = '';
           if (q.type === 'mcq') keySummary = `Kunci: ${letters[q.correctIndex]}. ${escapeHtml(q.options[q.correctIndex])}`;
+          else if (q.type === 'mcma') keySummary = `Kunci PGK: ${(q.correctIndices || []).map((i) => `${letters[i]}. ${escapeHtml((q.options || [])[i] || '')}`).join(' | ')}`;
           else if (q.type === 'tf') keySummary = `Kunci: ${q.correctBool ? 'BENAR' : 'SALAH'}`;
-          else if (q.type === 'short') keySummary = `Kunci: ${escapeHtml(q.correctText)}`;
           else if (q.type === 'match') keySummary = `Pasangan Benar: ${(q.pairs || []).map((p) => `${escapeHtml(p.left)} → ${escapeHtml(p.right)}`).join('; ')}`;
 
           return `<div class="p-4 rounded-2xl border-2 ${isOk ? 'bg-emerald-50/50 border-emerald-200' : 'bg-rose-50/50 border-rose-200'}">
@@ -3344,7 +3390,7 @@ Ketentuan Level Kognitif: ${cogInstruction}`;
       `;
 
       questions.forEach((q, idx) => {
-        const typeShort = q.type === 'mcq' ? 'PG' : q.type === 'match' ? 'Jodoh' : q.type === 'tf' ? 'B/S' : 'Isian';
+        const typeShort = q.type === 'mcq' ? 'PG' : q.type === 'mcma' ? 'PGK' : q.type === 'match' ? 'Jodoh' : 'B/S';
         const snippet = String(q.question || '').replace(/\s+/g, ' ').slice(0, 110);
         headerColsHtml += `
           <th title="Soal No. ${idx + 1} (${typeShort} - ${q.cognitiveLevel || 'HOTS'}): ${escapeHtml(snippet)}..." class="py-2.5 px-2 text-center min-w-[82px] border-r border-slate-200 bg-slate-100 hover:bg-indigo-100 transition-colors cursor-help">
@@ -3784,10 +3830,15 @@ Ketentuan Level Kognitif: ${cogInstruction}`;
                 <strong>${letters[i]}.</strong> ${escapeHtml(opt)}
               </div>
             `).join('')}</div>`;
+          } else if (q.type === 'mcma') {
+            const keys = Array.isArray(q.correctIndices) ? q.correctIndices : [];
+            detailHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">${(q.options || []).map((opt, i) => `
+              <div class="px-3 py-2 rounded-xl border text-xs font-bold ${keys.includes(i) ? 'bg-indigo-50 border-indigo-400 text-indigo-900' : 'bg-slate-50 border-slate-200 text-slate-700'}">
+                <strong>${keys.includes(i) ? '✓ ' : ''}${letters[i]}.</strong> ${escapeHtml(opt)}
+              </div>
+            `).join('')}</div>`;
           } else if (q.type === 'tf') {
             detailHtml = `<p class="text-xs font-extrabold text-emerald-700 mt-2">Kunci Jawaban: ${q.correctBool ? 'BENAR' : 'SALAH'}</p>`;
-          } else if (q.type === 'short') {
-            detailHtml = `<p class="text-xs font-extrabold text-emerald-700 mt-2">Kunci Jawaban: ${escapeHtml(q.correctText)}</p>`;
           } else if (q.type === 'match') {
             detailHtml = `<div class="space-y-1.5 mt-2">${(q.pairs || []).map((p) => `
               <div class="text-xs font-bold bg-purple-50/70 border border-purple-200 px-3 py-1.5 rounded-xl flex flex-wrap items-center gap-2">
@@ -3929,8 +3980,8 @@ Ketentuan Level Kognitif: ${cogInstruction}`;
           const typeMeta = TYPE_LABELS[q.type] || TYPE_LABELS.mcq;
           let keyInfo = '';
           if (q.type === 'mcq') keyInfo = `Kunci: ${letters[q.correctIndex]}. ${escapeHtml((q.options || [])[q.correctIndex] || '')}`;
+          else if (q.type === 'mcma') keyInfo = `Kunci PGK: ${(q.correctIndices || []).map((i) => letters[i]).join(', ')}`;
           else if (q.type === 'tf') keyInfo = `Kunci: ${q.correctBool ? 'BENAR' : 'SALAH'}`;
-          else if (q.type === 'short') keyInfo = `Kunci: ${escapeHtml(q.correctText)}`;
           else if (q.type === 'match') keyInfo = `${(q.pairs || []).length} Pasangan Konsep`;
 
           return `
@@ -4680,7 +4731,7 @@ Ketentuan Level Kognitif: ${cogInstruction}`;
               ? 'manual-type-btn py-2 px-2 rounded-lg text-[11px] font-extrabold bg-white text-sky-700 shadow-sm'
               : 'manual-type-btn py-2 px-2 rounded-lg text-[11px] font-extrabold text-slate-600';
           });
-          ['mcq', 'match', 'tf', 'short'].forEach((t) => {
+          ['mcq', 'mcma', 'match', 'tf'].forEach((t) => {
             document.getElementById(`manual-fields-${t}`).classList.toggle('hidden', t !== manualQuestionType);
           });
         };
@@ -4749,13 +4800,18 @@ Ketentuan Level Kognitif: ${cogInstruction}`;
           newQuestion = { id, type: 'match', cognitiveLevel: cogLevel, question: qText, pairs, explanation };
         } else if (manualQuestionType === 'tf') {
           newQuestion = { id, type: 'tf', cognitiveLevel: cogLevel, question: qText, correctBool: selectedTfAnswer, explanation };
-        } else if (manualQuestionType === 'short') {
-          const ansText = document.getElementById('manual-short-answer').value.trim();
-          if (!ansText) {
-            showToast('Kunci jawaban singkat wajib diisi!', 'warning');
+        } else if (manualQuestionType === 'mcma') {
+          const opts = [0, 1, 2, 3].map((i) => document.getElementById(`mcma-opt-${i}`).value.trim());
+          if (opts.some((o) => !o)) {
+            showToast('Keempat pilihan jawaban (A, B, C, D) wajib diisi!', 'warning');
             return;
           }
-          newQuestion = { id, type: 'short', cognitiveLevel: cogLevel, question: qText, correctText: ansText, explanation };
+          const checkedIndices = [0, 1, 2, 3].filter((i) => document.getElementById(`mcma-check-${i}`).checked);
+          if (checkedIndices.length < 1) {
+            showToast('Centang minimal 1 jawaban benar (disarankan 2 atau lebih untuk PG Kompleks)!', 'warning');
+            return;
+          }
+          newQuestion = { id, type: 'mcma', cognitiveLevel: cogLevel, question: qText, options: opts, correctIndices: checkedIndices, explanation };
         }
 
         teacher.questions.push(newQuestion);
@@ -4921,11 +4977,11 @@ Ketentuan Level Kognitif: ${cogInstruction}`;
             const pts = ansBool === q.correctBool ? 1 : 0;
             itemScores.push(pts);
             pointSum += pts;
-          } else if (q.type === 'short') {
-            const firstKey = String(q.correctText || '0').split(',')[0].trim();
-            const ansStr = isCorrect ? firstKey : 'Jawaban Lain';
-            simAnswers[idx] = ansStr;
-            const pts = isCorrect ? 1 : 0;
+          } else if (q.type === 'mcma') {
+            const keys = Array.isArray(q.correctIndices) && q.correctIndices.length > 0 ? q.correctIndices : [0, 1];
+            const ansArr = isCorrect ? [...keys] : [0];
+            simAnswers[idx] = ansArr;
+            const pts = Number(evaluateSingleQuestion(q, ansArr).toFixed(2));
             itemScores.push(pts);
             pointSum += pts;
           } else if (q.type === 'match') {
@@ -4982,3 +5038,4 @@ Ketentuan Level Kognitif: ${cogInstruction}`;
   </script>
 </body>
 </html>
+Analyzing
