@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAT Ceria Kids - Firebase Cloud, Groq AI TKA SD HOTS & Proktor</title>
+  <title>CAT Ceria Kids - Laporan Nilai Per Kolom, Firebase Cloud & Groq AI TKA SD HOTS</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Nunito -->
@@ -28,6 +28,25 @@
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 999px; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Sticky columns untuk Tabel Laporan Nilai Per Kolom */
+    .sticky-col-no {
+      position: sticky;
+      left: 0;
+      z-index: 20;
+    }
+    .sticky-col-name {
+      position: sticky;
+      left: 3rem;
+      z-index: 20;
+    }
+    .sticky-col-class {
+      position: sticky;
+      left: 15.5rem;
+      z-index: 20;
+      box-shadow: 4px 0 8px -2px rgba(15, 23, 42, 0.08);
+    }
   </style>
 </head>
 <body class="min-h-screen bg-gradient-to-br from-sky-50 via-blue-50 to-amber-50 text-slate-800 selection:bg-amber-200">
@@ -36,13 +55,101 @@
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <!-- ===================================================================== -->
+  <!-- MODAL LAPORAN NILAI SISWA & ANALISIS BUTIR SOAL PER KOLOM             -->
+  <!-- ===================================================================== -->
+  <div id="column-report-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white rounded-3xl w-full max-w-[96vw] max-h-[92vh] flex flex-col shadow-2xl border-2 border-indigo-200 overflow-hidden animate-pop">
+      <!-- Header Modal Laporan -->
+      <div class="p-4 sm:p-6 bg-gradient-to-r from-indigo-700 via-sky-700 to-teal-600 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4 shrink-0">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+            <span data-icon-wrap><i data-lucide="table-properties" class="w-6 h-6 text-amber-300"></i></span>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[10px] font-black uppercase tracking-wider">Rekapitulasi Butir Soal</span>
+              <span id="report-modal-exam-badge" class="text-xs font-bold text-sky-100">Paket Ujian Aktif</span>
+            </div>
+            <h3 class="text-lg sm:text-2xl font-black tracking-tight mt-0.5">Laporan Nilai Siswa &amp; Analisis Per Kolom</h3>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Filter Kelas di dalam Modal -->
+          <div class="flex items-center gap-2 bg-white/15 px-3 py-1.5 rounded-2xl border border-white/20">
+            <label for="report-class-select" class="text-xs font-extrabold text-sky-100 whitespace-nowrap">Kelas:</label>
+            <select id="report-class-select" class="bg-white text-slate-900 text-xs sm:text-sm font-black px-3 py-1.5 rounded-xl outline-none cursor-pointer"></select>
+          </div>
+
+          <!-- Filter Status Peserta di dalam Modal -->
+          <select id="report-status-select" class="bg-white/95 text-slate-800 text-xs sm:text-sm font-extrabold px-3.5 py-2.5 rounded-2xl outline-none cursor-pointer">
+            <option value="all">Semua Peserta</option>
+            <option value="finished">Sudah Selesai Saja</option>
+            <option value="active">Sedang Mengerjakan</option>
+          </select>
+
+          <button type="button" id="btn-report-export-csv" class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-emerald-950 font-black text-xs sm:text-sm shadow-md transition-all">
+            <span data-icon-wrap><i data-lucide="file-spreadsheet" class="w-4 h-4"></i></span>
+            <span>Ekspor CSV Per Kolom</span>
+          </button>
+
+          <button type="button" id="btn-close-column-report" class="p-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white transition-colors" title="Tutup Laporan">
+            <span data-icon-wrap><i data-lucide="x" class="w-5 h-5"></i></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bar Ringkasan Statistik & Legenda Warna -->
+      <div class="px-4 sm:px-6 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs">
+          <div class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 font-extrabold text-slate-700">
+            Total Peserta: <span id="report-stat-students" class="text-indigo-700 font-black">0</span>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 font-extrabold text-slate-700">
+            Jumlah Kolom Soal: <span id="report-stat-qcount" class="text-sky-700 font-black">0</span>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 font-extrabold text-slate-700">
+            Rata-Rata Nilai Kelas: <span id="report-stat-avg-score" class="text-emerald-700 font-black">0</span>
+          </div>
+          <div id="report-hardest-question-pill" class="hidden px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 font-extrabold text-rose-800">
+            Soal Tersulit: <span id="report-hardest-question-text" class="font-black">-</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 text-[11px] font-extrabold">
+          <span class="text-slate-500">Keterangan Sel:</span>
+          <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-300">✓ (1) = Benar</span>
+          <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-300">0.50 = Sebagian (Cocokkan)</span>
+          <span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 border border-rose-300">✗ (0) = Salah</span>
+          <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-500 border border-slate-300">- = Belum Dijawab</span>
+        </div>
+      </div>
+
+      <!-- Kontainer Tabel Scroll Horizontal & Vertikal -->
+      <div class="flex-1 overflow-auto bg-white relative">
+        <table id="column-report-table" class="min-w-max w-full text-left border-collapse text-xs sm:text-sm">
+          <thead id="column-report-thead" class="bg-slate-100 text-slate-700 font-black uppercase text-[11px] tracking-wider sticky top-0 z-30 shadow-sm">
+            <!-- Diisi dinamis oleh JS -->
+          </thead>
+          <tbody id="column-report-tbody" class="divide-y divide-slate-200">
+            <!-- Diisi dinamis oleh JS -->
+          </tbody>
+          <tfoot id="column-report-tfoot" class="bg-indigo-50/95 text-indigo-950 font-black text-xs sticky bottom-0 z-30 border-t-2 border-indigo-300">
+            <!-- Baris persentase ketuntasan per soal -->
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- MODAL PENGATURAN AI & SINKRONISASI CLOUD                              -->
   <!-- ===================================================================== -->
   <div id="cloud-settings-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-[32px] max-w-lg w-full p-7 sm:p-8 shadow-2xl relative animate-pop">
       <div class="flex items-center justify-between mb-6">
         <h3 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-          Pengaturan AI & Sinkronisasi Cloud
+          Pengaturan AI &amp; Sinkronisasi Cloud
         </h3>
         <button type="button" id="btn-close-cloud-settings" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-colors">
           <span data-icon-wrap><i data-lucide="x" class="w-5 h-5"></i></span>
@@ -188,7 +295,7 @@
     </div>
   </div>
 
-  <!-- MODAL KONFIRMASI KUSTOM (PENGGANTI CONFIRM BAWAAN BROWSER) -->
+  <!-- MODAL KONFIRMASI KUSTOM -->
   <div id="custom-confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-7 text-center shadow-2xl border-2 border-rose-200 space-y-4 animate-pop">
       <div class="w-16 h-16 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
@@ -261,7 +368,7 @@
             </span>
           </div>
           <p class="text-[11px] font-semibold text-slate-500 hidden sm:block truncate">
-            Generator TKA SD HOTS • Firebase Cloud • Token Dinamis
+            TKA SD HOTS • Analisis Butir Soal Per Kolom • Firebase Cloud
           </p>
         </div>
       </button>
@@ -301,13 +408,13 @@
         <div class="relative z-10 max-w-3xl space-y-4">
           <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-amber-200 border border-white/20">
             <span data-icon-wrap><i data-lucide="sparkles" class="w-4 h-4"></i></span>
-            <span>Standar TKA SD HOTS (Literasi &amp; Numerasi) • Token Dinamis Otomatis</span>
+            <span>Standar TKA SD HOTS • Analisis Butir Soal Per Kolom • Token Dinamis</span>
           </div>
           <h2 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
             Portal Ujian Digital <span class="text-amber-300">CAT Ceria Kids</span>
           </h2>
           <p class="text-sky-100 text-sm sm:text-base leading-relaxed">
-            Dilengkapi generator soal cerdas berbasis stimulus ala <strong>Tes Kemampuan Akademik (TKA) SD kategori HOTS</strong> serta keamanan <strong>Token Dinamis</strong> yang berganti otomatis setiap beberapa menit.
+            Dilengkapi generator soal cerdas berbasis stimulus ala <strong>Tes Kemampuan Akademik (TKA) SD kategori HOTS</strong>, keamanan <strong>Token Dinamis</strong>, serta <strong>Laporan Nilai &amp; Analisis Butir Soal Per Kolom</strong> siap unduh ke Excel/CSV.
           </p>
           <div class="pt-1 flex flex-wrap items-center gap-3">
             <button type="button" id="btn-home-open-settings" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-white text-indigo-900 hover:bg-amber-300 font-black text-xs sm:text-sm shadow-md transition-all">
@@ -355,7 +462,7 @@
             <div>
               <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 bg-sky-50 px-3 py-1 rounded-full">Panel Guru &amp; AI</span>
               <h3 class="text-xl font-black text-slate-800 mt-2">Generator TKA SD HOTS</h3>
-              <p class="text-sm text-slate-600 mt-2">Susun soal penalaran berbasis stimulus &amp; studi kasus ala TKA SD dengan Groq AI Llama 3.3 serta atur token dinamis.</p>
+              <p class="text-sm text-slate-600 mt-2">Susun soal penalaran berbasis stimulus dengan Groq AI Llama 3.3, atur token dinamis, dan lihat laporan nilai per kolom.</p>
             </div>
           </div>
           <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between text-sky-600 font-extrabold text-sm">
@@ -377,8 +484,8 @@
             </div>
             <div>
               <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">Ruang Pengawas Live</span>
-              <h3 class="text-xl font-black text-slate-800 mt-2">Dashboard Proktor Terpadu</h3>
-              <p class="text-sm text-slate-600 mt-2">Pantau token aktif tiap kelas secara real-time, buka kunci pelanggaran siswa, dan ekspor nilai CSV.</p>
+              <h3 class="text-xl font-black text-slate-800 mt-2">Dashboard Proktor &amp; Laporan</h3>
+              <p class="text-sm text-slate-600 mt-2">Pantau token aktif tiap kelas secara real-time, buka kunci pelanggaran siswa, dan unduh rekap nilai per soal.</p>
             </div>
           </div>
           <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between text-emerald-700 font-extrabold text-sm">
@@ -575,6 +682,10 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" id="btn-teacher-column-report" class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs sm:text-sm shadow-md transition-all">
+              <span data-icon-wrap><i data-lucide="table-properties" class="w-4 h-4 text-amber-300"></i></span>
+              <span>Laporan Nilai Per Kolom</span>
+            </button>
             <button type="button" id="btn-teacher-open-settings" class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-extrabold text-sm">
               <span data-icon-wrap><i data-lucide="settings" class="w-4 h-4"></i></span>
               <span>AI &amp; Cloud</span>
@@ -623,9 +734,13 @@
                 Monitoring Peserta Real-Time • Kelas
               </h4>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <button type="button" id="btn-teacher-toggle-students" class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-extrabold text-xs transition-all">
                 Lihat Daftar Peserta (0)
+              </button>
+              <button type="button" id="btn-teacher-open-report-inline" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs shadow-sm transition-all flex items-center gap-1">
+                <span data-icon-wrap><i data-lucide="table-properties" class="w-3.5 h-3.5"></i></span>
+                <span>Tabel Skor Per Soal</span>
               </button>
               <button type="button" id="btn-teacher-goto-proctor" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-sm transition-all flex items-center gap-1">
                 <span>Buka Proktor Penuh</span>
@@ -999,6 +1114,10 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" id="btn-proctor-column-report" class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs sm:text-sm shadow-md transition-all">
+            <span data-icon-wrap><i data-lucide="table-properties" class="w-4 h-4 text-amber-300"></i></span>
+            <span>Laporan Nilai Per Kolom</span>
+          </button>
           <button type="button" id="btn-proctor-lock" class="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-extrabold text-xs sm:text-sm">
             <span data-icon-wrap><i data-lucide="lock" class="w-4 h-4"></i></span>
             <span>Kunci Halaman</span>
@@ -1009,7 +1128,7 @@
           </button>
           <button type="button" id="btn-export-csv" class="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs sm:text-sm shadow-md">
             <span data-icon-wrap><i data-lucide="download" class="w-4 h-4"></i></span>
-            <span>Ekspor CSV</span>
+            <span>Ekspor CSV Per Kolom</span>
           </button>
         </div>
       </div>
@@ -1105,10 +1224,10 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT UTAMA: TOKEN DINAMIS + GROQ AI TKA SD HOTS + FIREBASE SYNC -->
+  <!-- JAVASCRIPT UTAMA: LAPORAN PER KOLOM + TOKEN DINAMIS + GROQ AI + SYNC  -->
   <!-- ===================================================================== -->
   <script>
-    // Helper aman untuk Lucide Icons agar tidak pernah crash jika CDN lambat/gagal
+    // Helper aman untuk Lucide Icons
     function safeRenderIcons() {
       try {
         if (window.lucide && typeof window.lucide.createIcons === 'function') {
@@ -1206,7 +1325,7 @@
       firebaseConfig: null
     };
 
-    // Firebase state & SDK container (dimuat dinamis agar tidak memblokir UI saat offline/sandboxed)
+    // Firebase state & SDK container
     let fbSdk = null;
     let db = null;
     let configDocRef = null;
@@ -1221,7 +1340,6 @@
       ? new BroadcastChannel('cat_ceria_realtime_channel')
       : null;
 
-    // Helper penyimpanan aman (localStorage + window.name fallback untuk sandbox/iframe)
     function readSafeStorage(key, fallbackVal) {
       try {
         const raw = localStorage.getItem(key);
@@ -1261,6 +1379,10 @@
     let proctorClassFilter = 'all';
     let isTeacherStudentsExpanded = false;
     let lastProgressSyncTime = 0;
+
+    // State Modal Laporan Per Kolom
+    let reportSelectedTeacherId = 'guru-1';
+    let reportSelectedStatus = 'all';
 
     let manualQuestionType = 'mcq';
     let selectedCorrectOption = 0;
@@ -1352,6 +1474,9 @@
         if (forceRender || activeView === 'proctor' || activeView === 'teacher' || activeView === 'home') {
           refreshAllUI();
         }
+        if (!document.getElementById('column-report-modal').classList.contains('hidden')) {
+          renderColumnReportTable();
+        }
       } catch (_) {}
     }
 
@@ -1362,17 +1487,22 @@
           mergeSessionsByFreshness([msg.payload]);
           syncStudentWithProctorCommands();
           refreshAllUI();
+          if (!document.getElementById('column-report-modal').classList.contains('hidden')) {
+            renderColumnReportTable();
+          }
         } else if (msg.type === 'SESSION_DELETED' && msg.payload) {
           sessionsData = sessionsData.filter((s) => s.id !== msg.payload);
           writeSafeStorage(LOCAL_KEYS.FALLBACK_SESSIONS, sessionsData);
           refreshAllUI();
+          if (!document.getElementById('column-report-modal').classList.contains('hidden')) {
+            renderColumnReportTable();
+          }
         } else if (msg.type === 'LOG_ADDED' && msg.payload) {
           mergeLogsById([msg.payload]);
           if (activeView === 'proctor') renderProctorDashboard();
         } else if (msg.type === 'APP_DATA_UPDATED') {
           reloadFromLocalStorageAndRefresh(true);
         } else if (msg.type === 'REQUEST_ACTIVE_SESSIONS') {
-          // Jika tab siswa sedang ujian, langsung kirim ulang state terbarunya ke tab proktor
           if (activeView === 'student' && studentState.stage === 'exam' && studentState.sessionId) {
             syncStudentAnswerProgressRealtime(true);
           }
@@ -1437,6 +1567,56 @@
       };
       cancelBtn.onclick = () => {
         modal.classList.add('hidden');
+      };
+    }
+
+    // =========================================================================
+    // HELPER PENILAIAN BUTIR SOAL (ITEM SCORES & SNAPSHOTS)
+    // =========================================================================
+    function computeStudentItemBreakdown(questions, answersMap) {
+      const itemScores = [];
+      const studentAnswers = {};
+      const questionSnapshots = [];
+      let totalPoints = 0;
+      let fullCorrectCount = 0;
+      let wrongCount = 0;
+
+      (questions || []).forEach((q, idx) => {
+        const ans = answersMap ? answersMap[idx] : undefined;
+        const answered = isQuestionAnswered(q, ans);
+
+        questionSnapshots.push({
+          id: q.id,
+          type: q.type,
+          cognitiveLevel: q.cognitiveLevel || 'HOTS',
+          question: q.question
+        });
+
+        if (ans !== undefined) {
+          studentAnswers[idx] = ans;
+        }
+
+        if (!answered) {
+          itemScores.push(null);
+        } else {
+          const pts = Number(evaluateSingleQuestion(q, ans).toFixed(2));
+          itemScores.push(pts);
+          totalPoints += pts;
+          if (pts >= 0.99) {
+            fullCorrectCount++;
+          } else {
+            wrongCount++;
+          }
+        }
+      });
+
+      return {
+        itemScores,
+        studentAnswers,
+        questionSnapshots,
+        totalPoints: Number(totalPoints.toFixed(2)),
+        fullCorrectCount,
+        wrongCount
       };
     }
 
@@ -1546,7 +1726,7 @@
     }
 
     // =========================================================================
-    // 1. PARSER & MODAL PENGATURAN AI & SINKRONISASI CLOUD (DYNAMIC FIREBASE SDK)
+    // 1. PARSER & MODAL PENGATURAN AI & SINKRONISASI CLOUD
     // =========================================================================
     async function ensureFirebaseSdkLoaded() {
       if (fbSdk) return fbSdk;
@@ -1675,7 +1855,6 @@
           appData = snap.data();
         }
 
-        // Sinkronkan data sesi lokal yang belum ada di cloud
         if (sessionsData.length > 0) {
           for (const localSes of sessionsData) {
             if (localSes && localSes.id) {
@@ -1709,12 +1888,14 @@
           (querySnap) => {
             const list = [];
             querySnap.forEach((d) => list.push(d.data()));
-            // Selalu gabungkan sesi dari localStorage agar sesi yang baru dibuat sebelum setDoc selesai tidak hilang
             const localCached = readSafeStorage(LOCAL_KEYS.FALLBACK_SESSIONS, []);
             if (localCached.length > 0) mergeSessionsByFreshness(localCached);
             if (list.length > 0) mergeSessionsByFreshness(list);
             syncStudentWithProctorCommands();
             refreshAllUI();
+            if (!document.getElementById('column-report-modal').classList.contains('hidden')) {
+              renderColumnReportTable();
+            }
           },
           (err) => handleFirestoreListenerError(err)
         );
@@ -1853,6 +2034,9 @@
       if (activeView === 'proctor' || activeView === 'teacher' || activeView === 'home') {
         refreshAllUI();
       }
+      if (!document.getElementById('column-report-modal').classList.contains('hidden')) {
+        renderColumnReportTable();
+      }
 
       if (isFirebaseConnected && fbSdk && db) {
         try {
@@ -1868,6 +2052,9 @@
       writeSafeStorage(LOCAL_KEYS.FALLBACK_SESSIONS, sessionsData);
       broadcastLocalUpdate('SESSION_DELETED', sid);
       refreshAllUI();
+      if (!document.getElementById('column-report-modal').classList.contains('hidden')) {
+        renderColumnReportTable();
+      }
 
       if (isFirebaseConnected && fbSdk && db && typeof fbSdk.deleteDoc === 'function') {
         try {
@@ -1908,6 +2095,8 @@
 
       const teacher = getTeacherById(studentState.teacherId);
       const answeredCount = countStudentAnsweredQuestions(teacher.questions);
+      const breakdown = computeStudentItemBreakdown(teacher.questions, studentState.answers);
+
       upsertStudentSession({
         id: studentState.sessionId,
         teacherId: teacher.id,
@@ -1919,7 +2108,10 @@
         answeredCount,
         totalQuestions: teacher.questions.length,
         remainingSeconds: studentState.remainingSeconds,
-        violations: studentState.violations
+        violations: studentState.violations,
+        itemScores: breakdown.itemScores,
+        studentAnswers: breakdown.studentAnswers,
+        questionSnapshots: breakdown.questionSnapshots
       });
     }
 
@@ -2418,10 +2610,15 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
         remainingSeconds: totalSec, violations: 0, isLocked: false, showReview: false
       };
 
+      const initialBreakdown = computeStudentItemBreakdown(teacher.questions, {});
+
       await upsertStudentSession({
         id: newId, createdAt: Date.now(), teacherId: teacher.id, className: teacher.className,
         teacherName: teacher.teacherName, name, absen, status: 'active', answeredCount: 0,
-        totalQuestions: teacher.questions.length, remainingSeconds: totalSec, violations: 0, score: null
+        totalQuestions: teacher.questions.length, remainingSeconds: totalSec, violations: 0, score: null,
+        itemScores: initialBreakdown.itemScores,
+        studentAnswers: {},
+        questionSnapshots: initialBreakdown.questionSnapshots
       });
       await addLog(`${name} (${teacher.className})`, `Mulai mengerjakan ujian (Absen ${absen}).`, 'info');
       startStudentTimer();
@@ -2435,7 +2632,6 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
         if (studentState.stage !== 'exam' || studentState.isLocked) return;
         studentState.remainingSeconds -= 1;
         document.getElementById('exam-timer-text').textContent = formatTime(studentState.remainingSeconds);
-        // Sinkronisasi heartbeat & progres setiap 2 detik agar tampil real-time di Proktor
         if (studentState.remainingSeconds % 2 === 0) {
           const teacher = getTeacherById(studentState.teacherId);
           upsertStudentSession({
@@ -2632,18 +2828,12 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
       const teacher = getTeacherById(studentState.teacherId);
       const questions = teacher.questions;
       const totalQ = questions.length;
-      let earnedPoints = 0;
-      let fullCorrectCount = 0;
-      questions.forEach((q, idx) => {
-        const pts = evaluateSingleQuestion(q, studentState.answers[idx]);
-        earnedPoints += pts;
-        if (pts >= 0.99) fullCorrectCount++;
-      });
-      const finalScore = totalQ > 0 ? Math.round((earnedPoints / totalQ) * 100) : 0;
+      const breakdown = computeStudentItemBreakdown(questions, studentState.answers);
+      const finalScore = totalQ > 0 ? Math.round((breakdown.totalPoints / totalQ) * 100) : 0;
 
       studentState.stage = 'result';
       studentState.finalScore = finalScore;
-      studentState.correctCount = fullCorrectCount;
+      studentState.correctCount = breakdown.fullCorrectCount;
 
       await upsertStudentSession({
         id: studentState.sessionId,
@@ -2657,7 +2847,10 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
         answeredCount: countStudentAnsweredQuestions(questions),
         totalQuestions: totalQ,
         remainingSeconds: studentState.remainingSeconds,
-        violations: studentState.violations
+        violations: studentState.violations,
+        itemScores: breakdown.itemScores,
+        studentAnswers: breakdown.studentAnswers,
+        questionSnapshots: breakdown.questionSnapshots
       });
       await addLog(`${studentState.name} (${teacher.className})`, `Selesai ujian. Nilai: ${finalScore}`, 'success');
       renderStudentView();
@@ -2701,12 +2894,363 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
       safeRenderIcons();
     }
 
+    // =========================================================================
+    // 5. MODAL LAPORAN NILAI SISWA & ANALISIS BUTIR SOAL PER KOLOM
+    // =========================================================================
+    function openColumnReportModal(preferredTeacherId = null) {
+      const latestStored = readSafeStorage(LOCAL_KEYS.FALLBACK_SESSIONS, []);
+      if (latestStored.length > 0) mergeSessionsByFreshness(latestStored);
+
+      if (preferredTeacherId && appData.teachers.some((t) => t.id === preferredTeacherId)) {
+        reportSelectedTeacherId = preferredTeacherId;
+      } else if (!appData.teachers.some((t) => t.id === reportSelectedTeacherId)) {
+        reportSelectedTeacherId = getActiveTeacher().id;
+      }
+
+      const classSelect = document.getElementById('report-class-select');
+      classSelect.innerHTML = appData.teachers.map((t) =>
+        `<option value="${t.id}" ${t.id === reportSelectedTeacherId ? 'selected' : ''}>${escapeHtml(t.className)} — ${escapeHtml(t.teacherName)}</option>`
+      ).join('');
+
+      document.getElementById('report-status-select').value = reportSelectedStatus;
+      document.getElementById('column-report-modal').classList.remove('hidden');
+      renderColumnReportTable();
+      safeRenderIcons();
+    }
+
+    function closeColumnReportModal() {
+      document.getElementById('column-report-modal').classList.add('hidden');
+    }
+
+    function getSessionNormalizedItemScores(session, questions) {
+      const qCount = questions.length;
+      const result = [];
+
+      // Jika sudah ada itemScores tersimpan, gunakan langsung dan sesuaikan panjangnya
+      if (Array.isArray(session.itemScores) && session.itemScores.length > 0) {
+        for (let i = 0; i < qCount; i++) {
+          const val = session.itemScores[i];
+          result.push(val === undefined ? null : val);
+        }
+        return result;
+      }
+
+      // Jika belum ada itemScores namun ada studentAnswers, hitung ulang dari jawaban
+      if (session.studentAnswers && typeof session.studentAnswers === 'object') {
+        const breakdown = computeStudentItemBreakdown(questions, session.studentAnswers);
+        return breakdown.itemScores;
+      }
+
+      // Fallback untuk sesi lama sebelum pembaruan fitur per kolom:
+      // Estimasi distribusi dari answeredCount / score agar tetap informatif
+      const ansCount = Number(session.answeredCount || 0);
+      const score = session.score !== null && session.score !== undefined ? Number(session.score) : null;
+      const estCorrect = score !== null ? Math.round((score / 100) * qCount) : 0;
+
+      for (let i = 0; i < qCount; i++) {
+        if (score !== null) {
+          result.push(i < estCorrect ? 1 : 0);
+        } else if (i < ansCount) {
+          result.push(1);
+        } else {
+          result.push(null);
+        }
+      }
+      return result;
+    }
+
+    function getReportFilteredData() {
+      const teacher = getTeacherById(reportSelectedTeacherId);
+      const questions = teacher.questions || [];
+      let list = sessionsData.filter(
+        (s) => s.teacherId === teacher.id || s.className === teacher.className
+      );
+      if (reportSelectedStatus !== 'all') {
+        list = list.filter((s) => (s.status || 'active') === reportSelectedStatus);
+      }
+      // Urutkan berdasarkan No. Absen jika numerik, lalu nama
+      list = [...list].sort((a, b) => {
+        const na = parseInt(a.absen, 10);
+        const nb = parseInt(b.absen, 10);
+        if (!isNaN(na) && !isNaN(nb) && na !== nb) return na - nb;
+        return String(a.name || '').localeCompare(String(b.name || ''));
+      });
+      return { teacher, questions, list };
+    }
+
+    function renderColumnReportTable() {
+      const { teacher, questions, list } = getReportFilteredData();
+      const qCount = questions.length;
+
+      document.getElementById('report-modal-exam-badge').textContent = `${teacher.className} • ${teacher.examTitle}`;
+      document.getElementById('report-stat-students').textContent = list.length;
+      document.getElementById('report-stat-qcount').textContent = `${qCount} Soal`;
+
+      const thead = document.getElementById('column-report-thead');
+      const tbody = document.getElementById('column-report-tbody');
+      const tfoot = document.getElementById('column-report-tfoot');
+
+      // 1. Render Header Kolom: No | Nama Siswa | Kelas | Soal No. 1 ... Soal No. N | Benar | Salah | Skor | Nilai Akhir
+      let headerColsHtml = `
+        <th class="sticky-col-no bg-slate-100 py-3.5 px-3 text-center w-12 border-r border-slate-200">No</th>
+        <th class="sticky-col-name bg-slate-100 py-3.5 px-3.5 min-w-[200px] border-r border-slate-200">Nama Siswa</th>
+        <th class="sticky-col-class bg-slate-100 py-3.5 px-3 min-w-[100px] border-r border-slate-300">Kelas</th>
+      `;
+
+      questions.forEach((q, idx) => {
+        const typeShort = q.type === 'mcq' ? 'PG' : q.type === 'match' ? 'Jodoh' : q.type === 'tf' ? 'B/S' : 'Isian';
+        const snippet = String(q.question || '').replace(/\s+/g, ' ').slice(0, 110);
+        headerColsHtml += `
+          <th title="Soal No. ${idx + 1} (${typeShort} - ${q.cognitiveLevel || 'HOTS'}): ${escapeHtml(snippet)}..." class="py-3 px-2.5 text-center min-w-[84px] border-r border-slate-200 bg-slate-100 hover:bg-indigo-100 transition-colors cursor-help">
+            <div class="text-slate-800 font-black">Soal No.${idx + 1}</div>
+            <div class="text-[10px] font-bold text-indigo-600 mt-0.5">${typeShort} • ${q.cognitiveLevel || 'HOTS'}</div>
+          </th>
+        `;
+      });
+
+      headerColsHtml += `
+        <th class="py-3.5 px-3 text-center min-w-[74px] bg-emerald-50 text-emerald-900 border-r border-slate-200">Benar</th>
+        <th class="py-3.5 px-3 text-center min-w-[74px] bg-rose-50 text-rose-900 border-r border-slate-200">Salah</th>
+        <th class="py-3.5 px-3 text-center min-w-[82px] bg-sky-50 text-sky-900 border-r border-slate-200">Total Poin</th>
+        <th class="py-3.5 px-3.5 text-center min-w-[96px] bg-indigo-100 text-indigo-950">Nilai Akhir</th>
+      `;
+      thead.innerHTML = `<tr>${headerColsHtml}</tr>`;
+
+      // 2. Render Baris Setiap Siswa
+      const perQuestionSum = new Array(qCount).fill(0);
+      const perQuestionAttempted = new Array(qCount).fill(0);
+      let totalFinalScoreSum = 0;
+      let validFinalScoreCount = 0;
+
+      if (list.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="${7 + qCount}" class="py-12 text-center text-slate-400 font-bold text-sm">
+              Belum ada data peserta ujian untuk <strong>${escapeHtml(teacher.className)}</strong> pada filter ini.
+            </td>
+          </tr>
+        `;
+        tfoot.innerHTML = '';
+        document.getElementById('report-stat-avg-score').textContent = '-';
+        document.getElementById('report-hardest-question-pill').classList.add('hidden');
+        return;
+      }
+
+      tbody.innerHTML = list.map((s, rowIdx) => {
+        const scores = getSessionNormalizedItemScores(s, questions);
+        let correctCount = 0;
+        let wrongCount = 0;
+        let pointSum = 0;
+
+        const qCellsHtml = scores.map((val, qIdx) => {
+          if (val === null || val === undefined) {
+            return `<td class="py-2.5 px-2 text-center border-r border-slate-100 bg-slate-50/50 text-slate-400 font-extrabold">-</td>`;
+          }
+          const numVal = Number(val);
+          pointSum += numVal;
+          perQuestionSum[qIdx] += numVal;
+          perQuestionAttempted[qIdx] += 1;
+
+          if (numVal >= 0.99) {
+            correctCount++;
+            return `<td class="py-2.5 px-2 text-center border-r border-slate-100 bg-emerald-50/80 text-emerald-700 font-black">✓ (1)</td>`;
+          } else if (numVal > 0) {
+            wrongCount++;
+            return `<td class="py-2.5 px-2 text-center border-r border-slate-100 bg-amber-50/90 text-amber-800 font-black">${numVal.toFixed(2)}</td>`;
+          } else {
+            wrongCount++;
+            return `<td class="py-2.5 px-2 text-center border-r border-slate-100 bg-rose-50/80 text-rose-700 font-black">✗ (0)</td>`;
+          }
+        }).join('');
+
+        const computedFinal = qCount > 0 ? Math.round((pointSum / qCount) * 100) : 0;
+        const displayFinal = s.score !== null && s.score !== undefined ? Number(s.score) : computedFinal;
+        totalFinalScoreSum += displayFinal;
+        validFinalScoreCount++;
+
+        const scoreBadgeCls = displayFinal >= 80
+          ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+          : displayFinal >= 60
+          ? 'bg-amber-100 text-amber-900 border-amber-300'
+          : 'bg-rose-100 text-rose-800 border-rose-300';
+
+        const statusDot = s.status === 'finished'
+          ? '<span class="inline-block w-2 h-2 rounded-full bg-emerald-500 mr-1.5" title="Selesai"></span>'
+          : s.status === 'locked'
+          ? '<span class="inline-block w-2 h-2 rounded-full bg-rose-500 mr-1.5" title="Terkunci"></span>'
+          : '<span class="inline-block w-2 h-2 rounded-full bg-amber-400 mr-1.5 animate-pulse" title="Sedang Mengerjakan"></span>';
+
+        return `
+          <tr class="hover:bg-sky-50/50 transition-colors group">
+            <td class="sticky-col-no bg-white group-hover:bg-sky-50 py-2.5 px-3 text-center font-black text-slate-600 border-r border-slate-200">${rowIdx + 1}</td>
+            <td class="sticky-col-name bg-white group-hover:bg-sky-50 py-2.5 px-3.5 border-r border-slate-200">
+              <div class="font-extrabold text-slate-800 flex items-center">${statusDot}${escapeHtml(s.name)}</div>
+              <div class="text-[11px] font-bold text-slate-400">No. Absen: ${escapeHtml(s.absen || '-')}</div>
+            </td>
+            <td class="sticky-col-class bg-white group-hover:bg-sky-50 py-2.5 px-3 font-extrabold text-sky-800 border-r border-slate-300">${escapeHtml(s.className || teacher.className)}</td>
+            ${qCellsHtml}
+            <td class="py-2.5 px-3 text-center font-black text-emerald-700 bg-emerald-50/30 border-r border-slate-100">${correctCount}</td>
+            <td class="py-2.5 px-3 text-center font-black text-rose-700 bg-rose-50/30 border-r border-slate-100">${wrongCount}</td>
+            <td class="py-2.5 px-3 text-center font-extrabold text-slate-700 bg-sky-50/30 border-r border-slate-100">${Number(pointSum.toFixed(2))} / ${qCount}</td>
+            <td class="py-2.5 px-3.5 text-center bg-indigo-50/30">
+              <span class="inline-block px-3 py-1 rounded-xl border font-black text-xs sm:text-sm ${scoreBadgeCls}">${displayFinal}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // 3. Render Footer Persentase Ketuntasan Per Kolom Soal
+      const avgClassScore = validFinalScoreCount > 0 ? Math.round(totalFinalScoreSum / validFinalScoreCount) : 0;
+      document.getElementById('report-stat-avg-score').textContent = avgClassScore;
+
+      let hardestIdx = -1;
+      let lowestPct = 101;
+
+      const footerQCellsHtml = perQuestionSum.map((sumVal, qIdx) => {
+        const denom = list.length;
+        const pct = denom > 0 ? Math.round((sumVal / denom) * 100) : 0;
+        if (pct < lowestPct) {
+          lowestPct = pct;
+          hardestIdx = qIdx;
+        }
+        const pctColor = pct >= 75 ? 'text-emerald-700' : pct >= 50 ? 'text-amber-800' : 'text-rose-700';
+        return `<td class="py-3 px-2 text-center border-r border-indigo-200 ${pctColor}">${pct}%</td>`;
+      }).join('');
+
+      if (hardestIdx >= 0 && qCount > 0) {
+        document.getElementById('report-hardest-question-pill').classList.remove('hidden');
+        document.getElementById('report-hardest-question-text').textContent = `Soal No.${hardestIdx + 1} (${lowestPct}% Benar)`;
+      } else {
+        document.getElementById('report-hardest-question-pill').classList.add('hidden');
+      }
+
+      tfoot.innerHTML = `
+        <tr>
+          <td colspan="3" class="sticky-col-no bg-indigo-100 py-3 px-3.5 text-right uppercase tracking-wider text-indigo-950 border-r border-indigo-300">
+            Tingkat Ketuntasan (% Benar)
+          </td>
+          ${footerQCellsHtml}
+          <td colspan="3" class="py-3 px-3 text-right text-indigo-900 border-r border-indigo-200">Rata-Rata Nilai:</td>
+          <td class="py-3 px-3.5 text-center text-sm font-black text-indigo-950 bg-indigo-200/80">${avgClassScore}</td>
+        </tr>
+      `;
+    }
+
+    function exportColumnReportCsv(targetTeacherId = null) {
+      const latestStored = readSafeStorage(LOCAL_KEYS.FALLBACK_SESSIONS, []);
+      if (latestStored.length > 0) mergeSessionsByFreshness(latestStored);
+
+      const useTeacherId = targetTeacherId || reportSelectedTeacherId || getActiveTeacher().id;
+      const teacher = getTeacherById(useTeacherId);
+      const questions = teacher.questions || [];
+      const qCount = questions.length;
+
+      let list = sessionsData.filter(
+        (s) => s.teacherId === teacher.id || s.className === teacher.className
+      );
+
+      if (list.length === 0) {
+        showToast(`Belum ada data peserta ujian di ${teacher.className} untuk diekspor.`, 'warning');
+        return;
+      }
+
+      list = [...list].sort((a, b) => {
+        const na = parseInt(a.absen, 10);
+        const nb = parseInt(b.absen, 10);
+        if (!isNaN(na) && !isNaN(nb) && na !== nb) return na - nb;
+        return String(a.name || '').localeCompare(String(b.name || ''));
+      });
+
+      // Header kolom sesuai permintaan: No, Nama Siswa, No Absen, Kelas, Soal No. 1 ... Soal No. N, Benar, Salah, Total Poin, Nilai Akhir
+      const questionHeaders = questions.map((_, idx) => `"Soal No. ${idx + 1}"`);
+      const headers = [
+        '"No"',
+        '"Nama Siswa"',
+        '"No Absen"',
+        '"Kelas"',
+        ...questionHeaders,
+        '"Benar"',
+        '"Salah"',
+        '"Total Poin"',
+        '"Nilai Akhir"'
+      ];
+
+      const perQuestionSum = new Array(qCount).fill(0);
+      let totalScoreSum = 0;
+
+      const rows = list.map((s, idx) => {
+        const scores = getSessionNormalizedItemScores(s, questions);
+        let correctCount = 0;
+        let wrongCount = 0;
+        let pointSum = 0;
+
+        const scoreCells = scores.map((val, qIdx) => {
+          if (val === null || val === undefined) return '"-"';
+          const numVal = Number(val);
+          pointSum += numVal;
+          perQuestionSum[qIdx] += numVal;
+          if (numVal >= 0.99) correctCount++;
+          else wrongCount++;
+          return numVal;
+        });
+
+        const computedFinal = qCount > 0 ? Math.round((pointSum / qCount) * 100) : 0;
+        const displayFinal = s.score !== null && s.score !== undefined ? Number(s.score) : computedFinal;
+        totalScoreSum += displayFinal;
+
+        return [
+          idx + 1,
+          `"${String(s.name || '').replace(/"/g, '""')}"`,
+          `"${String(s.absen || '-').replace(/"/g, '""')}"`,
+          `"${String(s.className || teacher.className).replace(/"/g, '""')}"`,
+          ...scoreCells,
+          correctCount,
+          wrongCount,
+          Number(pointSum.toFixed(2)),
+          displayFinal
+        ].join(',');
+      });
+
+      // Baris ringkasan persentase ketuntasan per soal di bagian bawah CSV
+      const pctCells = perQuestionSum.map((sumVal) => {
+        const pct = list.length > 0 ? Math.round((sumVal / list.length) * 100) : 0;
+        return `"${pct}%"`;
+      });
+      const avgScore = list.length > 0 ? Math.round(totalScoreSum / list.length) : 0;
+      const summaryRow = [
+        '""',
+        '"Tingkat Ketuntasan (% Benar)"',
+        '""',
+        '""',
+        ...pctCells,
+        '""',
+        '""',
+        '"Rata-Rata"',
+        avgScore
+      ].join(',');
+
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows, summaryRow].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      const safeClassName = String(teacher.className || 'Kelas').replace(/[^a-zA-Z0-9_-]/g, '_');
+      link.download = `Laporan_Nilai_Per_Kolom_${safeClassName}_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast(`Laporan CSV per kolom (${teacher.className}) berhasil diunduh!`, 'success');
+    }
+
+    // =========================================================================
+    // 6. PANEL GURU & DASHBOARD PROKTOR RENDERERS
+    // =========================================================================
     function renderTeacherPanel() {
       const teacher = getActiveTeacher();
       const selector = document.getElementById('teacher-class-selector');
       selector.innerHTML = appData.teachers.map((t) => `<option value="${t.id}" ${t.id === teacher.id ? 'selected' : ''}>${escapeHtml(t.className)} — ${escapeHtml(t.teacherName)} (${t.questions.length} Soal)</option>`).join('');
 
-      // Ringkasan Real-Time Peserta Khusus Kelas Guru Terpilih
       const classSessions = sessionsData.filter((s) => s.teacherId === teacher.id || s.className === teacher.className);
       const activeList = classSessions.filter((s) => s.status === 'active' || s.status === 'locked');
       const finishedList = classSessions.filter((s) => s.status === 'finished');
@@ -2882,7 +3426,6 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
     }
 
     function renderProctorDashboard() {
-      // Pastikan membaca sesi terbaru dari storage sebelum merender
       const latestStored = readSafeStorage(LOCAL_KEYS.FALLBACK_SESSIONS, []);
       if (latestStored.length > 0) mergeSessionsByFreshness(latestStored);
 
@@ -2949,42 +3492,6 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
       safeRenderIcons();
     }
 
-    function exportProctorResultsCsv() {
-      const classFiltered = proctorClassFilter === 'all'
-        ? sessionsData
-        : sessionsData.filter((s) => s.teacherId === proctorClassFilter);
-
-      if (classFiltered.length === 0) {
-        showToast('Belum ada data peserta ujian untuk diekspor.', 'warning');
-        return;
-      }
-
-      const headers = ['Nama Siswa', 'No Absen', 'Kelas', 'Guru Wali Kelas', 'Status', 'Terjawab', 'Total Soal', 'Pelanggaran', 'Nilai Akhir'];
-      const rows = classFiltered.map((s) => [
-        `"${String(s.name || '').replace(/"/g, '""')}"`,
-        `"${String(s.absen || '').replace(/"/g, '""')}"`,
-        `"${String(s.className || '').replace(/"/g, '""')}"`,
-        `"${String(s.teacherName || '').replace(/"/g, '""')}"`,
-        `"${String(s.status || '').toUpperCase()}"`,
-        s.answeredCount ?? 0,
-        s.totalQuestions ?? 0,
-        s.violations ?? 0,
-        s.score !== null && s.score !== undefined ? s.score : '-'
-      ].join(','));
-
-      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `Hasil_Ujian_CAT_Ceria_${new Date().toISOString().slice(0, 10)}.csv`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-      showToast('File CSV hasil ujian berhasil diunduh!', 'success');
-    }
-
     function refreshAllUI() {
       updateNavbarUI();
       if (activeView === 'home') renderHomeView();
@@ -2995,7 +3502,7 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
     }
 
     // =========================================================================
-    // 5. EVENT LISTENERS (LENGKAP & AKTIF 100%)
+    // 7. EVENT LISTENERS (LENGKAP & AKTIF 100%)
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       loadExternalConfigOnBoot();
@@ -3004,13 +3511,36 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
 
       setInterval(updateDynamicTokenTickers, 1000);
 
-      // Polling cepat setiap 1.5 detik pada saat view proctor/teacher/home aktif & minta broadcast sesi aktif dari tab siswa
       setInterval(() => {
         if (activeView === 'proctor' || activeView === 'teacher' || activeView === 'home') {
           reloadFromLocalStorageAndRefresh(true);
           broadcastLocalUpdate('REQUEST_ACTIVE_SESSIONS', null);
         }
       }, 1500);
+
+      // Event Modal Laporan Nilai & Analisis Butir Soal Per Kolom
+      document.getElementById('btn-teacher-column-report').onclick = () => {
+        openColumnReportModal(getActiveTeacher().id);
+      };
+      document.getElementById('btn-teacher-open-report-inline').onclick = () => {
+        openColumnReportModal(getActiveTeacher().id);
+      };
+      document.getElementById('btn-proctor-column-report').onclick = () => {
+        const targetId = proctorClassFilter !== 'all' ? proctorClassFilter : getActiveTeacher().id;
+        openColumnReportModal(targetId);
+      };
+      document.getElementById('btn-close-column-report').onclick = closeColumnReportModal;
+      document.getElementById('report-class-select').onchange = (e) => {
+        reportSelectedTeacherId = e.target.value;
+        renderColumnReportTable();
+      };
+      document.getElementById('report-status-select').onchange = (e) => {
+        reportSelectedStatus = e.target.value;
+        renderColumnReportTable();
+      };
+      document.getElementById('btn-report-export-csv').onclick = () => {
+        exportColumnReportCsv(reportSelectedTeacherId);
+      };
 
       // Anti-cheating listeners
       document.addEventListener('visibilitychange', () => {
@@ -3333,7 +3863,6 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
         aiFormEl.classList.add('hidden');
       };
 
-      // Sinkronisasi Slider, Input Angka & Tombol Cepat Jumlah Soal AI
       const aiCountInput = document.getElementById('ai-count-input');
       const aiCountSlider = document.getElementById('ai-count-slider');
       const aiGenBtnLabel = document.getElementById('btn-generate-ai-label');
@@ -3370,13 +3899,13 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
         const insertMode = document.querySelector('input[name="ai-insert-mode"]:checked')?.value || 'append';
 
         if (!topic) {
-          showToast('Silakan ketik topik materi pelajaran terlebih dahulu!', 'warning');
+          showToast('Isi topik atau konteks materi pelajaran terlebih dahulu!', 'warning');
           return;
         }
         await handleGenerateQuestions(topic, qType, grade, cognitiveMode, count, insertMode);
       };
 
-      // Input Manual: Ganti Tipe Soal, Pilih Kunci A/B/C/D, Pilih Benar/Salah & Simpan
+      // Sub-tab Tipe Soal Manual
       document.querySelectorAll('.manual-type-btn').forEach((btn) => {
         btn.onclick = () => {
           manualQuestionType = btn.getAttribute('data-manual-type');
@@ -3394,37 +3923,30 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
       document.querySelectorAll('.correct-selector').forEach((btn) => {
         btn.onclick = () => {
           selectedCorrectOption = parseInt(btn.getAttribute('data-correct-btn'), 10);
-          document.querySelectorAll('.correct-selector').forEach((b, idx) => {
-            const optInput = document.getElementById(`manual-opt-${idx}`);
-            if (idx === selectedCorrectOption) {
-              b.className = 'correct-selector w-9 h-9 rounded-xl font-black text-sm shrink-0 bg-emerald-500 text-white';
-              if (optInput) optInput.className = 'w-full px-3.5 py-2 rounded-xl border border-emerald-400 text-sm font-semibold';
-            } else {
-              b.className = 'correct-selector w-9 h-9 rounded-xl font-black text-sm shrink-0 bg-slate-100 text-slate-600';
-              if (optInput) optInput.className = 'w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold';
-            }
+          document.querySelectorAll('.correct-selector').forEach((b, i) => {
+            b.className = i === selectedCorrectOption
+              ? 'correct-selector w-9 h-9 rounded-xl font-black text-sm shrink-0 bg-emerald-500 text-white'
+              : 'correct-selector w-9 h-9 rounded-xl font-black text-sm shrink-0 bg-slate-100 text-slate-600';
           });
         };
       });
 
-      const tfTrueBtn = document.getElementById('tf-btn-true');
-      const tfFalseBtn = document.getElementById('tf-btn-false');
-      tfTrueBtn.onclick = () => {
+      document.getElementById('tf-btn-true').onclick = () => {
         selectedTfAnswer = true;
-        tfTrueBtn.className = 'py-3 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-800 font-black text-sm';
-        tfFalseBtn.className = 'py-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-600 font-black text-sm';
+        document.getElementById('tf-btn-true').className = 'py-3 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-800 font-black text-sm';
+        document.getElementById('tf-btn-false').className = 'py-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-600 font-black text-sm';
       };
-      tfFalseBtn.onclick = () => {
+      document.getElementById('tf-btn-false').onclick = () => {
         selectedTfAnswer = false;
-        tfFalseBtn.className = 'py-3 rounded-2xl border-2 border-rose-500 bg-rose-50 text-rose-800 font-black text-sm';
-        tfTrueBtn.className = 'py-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-600 font-black text-sm';
+        document.getElementById('tf-btn-false').className = 'py-3 rounded-2xl border-2 border-rose-500 bg-rose-50 text-rose-800 font-black text-sm';
+        document.getElementById('tf-btn-true').className = 'py-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-600 font-black text-sm';
       };
 
       manualFormEl.onsubmit = async (e) => {
         e.preventDefault();
         const teacher = getActiveTeacher();
         if (teacher.questions.length >= 100) {
-          showToast('Kapasitas bank soal kelas sudah mencapai batas maksimal 100 soal!', 'warning');
+          showToast('Kapasitas maksimal 100 soal sudah penuh!', 'warning');
           return;
         }
 
@@ -3433,17 +3955,12 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
         const explanation = document.getElementById('manual-explanation').value.trim();
 
         if (!qText) {
-          showToast('Pertanyaan soal wajib diisi!', 'warning');
+          showToast('Stimulus & pertanyaan soal wajib diisi!', 'warning');
           return;
         }
 
-        const newQ = {
-          id: 'manual-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
-          type: manualQuestionType,
-          cognitiveLevel: cogLevel,
-          question: qText,
-          explanation
-        };
+        const id = 'manual-' + Date.now();
+        let newQuestion = null;
 
         if (manualQuestionType === 'mcq') {
           const opts = [0, 1, 2, 3].map((i) => document.getElementById(`manual-opt-${i}`).value.trim());
@@ -3451,8 +3968,7 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
             showToast('Keempat pilihan jawaban (A, B, C, D) wajib diisi!', 'warning');
             return;
           }
-          newQ.options = opts;
-          newQ.correctIndex = selectedCorrectOption;
+          newQuestion = { id, type: 'mcq', cognitiveLevel: cogLevel, question: qText, options: opts, correctIndex: selectedCorrectOption, explanation };
         } else if (manualQuestionType === 'match') {
           const pairs = [];
           for (let i = 0; i < 4; i++) {
@@ -3461,28 +3977,28 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
             if (l && r) pairs.push({ left: l, right: r });
           }
           if (pairs.length < 2) {
-            showToast('Isi minimal 2 pasangan item kiri & kanan!', 'warning');
+            showToast('Isi minimal 2 pasangan item kiri dan kanan!', 'warning');
             return;
           }
-          newQ.pairs = pairs;
+          newQuestion = { id, type: 'match', cognitiveLevel: cogLevel, question: qText, pairs, explanation };
         } else if (manualQuestionType === 'tf') {
-          newQ.correctBool = selectedTfAnswer;
+          newQuestion = { id, type: 'tf', cognitiveLevel: cogLevel, question: qText, correctBool: selectedTfAnswer, explanation };
         } else if (manualQuestionType === 'short') {
-          const shortAns = document.getElementById('manual-short-answer').value.trim();
-          if (!shortAns) {
+          const ansText = document.getElementById('manual-short-answer').value.trim();
+          if (!ansText) {
             showToast('Kunci jawaban singkat wajib diisi!', 'warning');
             return;
           }
-          newQ.correctText = shortAns;
+          newQuestion = { id, type: 'short', cognitiveLevel: cogLevel, question: qText, correctText: ansText, explanation };
         }
 
-        teacher.questions.push(newQ);
+        teacher.questions.push(newQuestion);
         manualFormEl.reset();
         await saveAppData();
         showToast('Soal manual berhasil ditambahkan ke bank soal!', 'success');
       };
 
-      // Bank Soal: Cari, Filter, Hapus Satuan, Kosongkan, Muat Contoh TKA
+      // Filter, Hapus Satu Soal, Kosongkan, & Muat Contoh TKA
       document.getElementById('bank-search-input').oninput = (e) => {
         bankSearchQuery = e.target.value;
         renderTeacherPanel();
@@ -3503,36 +4019,31 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
         const teacher = getActiveTeacher();
         teacher.questions = teacher.questions.filter((q) => q.id !== qId);
         await saveAppData();
-        showToast('Soal berhasil dihapus dari daftar.', 'info');
+        showToast('Soal dihapus dari daftar.', 'info');
       };
 
       document.getElementById('btn-clear-all-questions').onclick = () => {
         const teacher = getActiveTeacher();
-        if (teacher.questions.length === 0) return;
         openCustomConfirm(
           'Kosongkan Semua Soal?',
-          `Semua ${teacher.questions.length} soal di ${teacher.className} akan dihapus.`,
+          `Seluruh soal di ${teacher.className} akan dihapus.`,
           async () => {
             teacher.questions = [];
             await saveAppData();
-            showToast('Seluruh soal pada kelas ini telah dikosongkan.', 'info');
+            showToast('Bank soal kelas berhasil dikosongkan.', 'info');
           }
         );
       };
 
       document.getElementById('btn-reset-default-questions').onclick = async () => {
         const teacher = getActiveTeacher();
-        const sampleQuestions = JSON.parse(JSON.stringify(DEFAULT_APP_DATA.teachers[0].questions)).map((q, idx) => ({
-          ...q,
-          id: `tka-sample-${Date.now()}-${idx}`
-        }));
-        teacher.questions = [...teacher.questions, ...sampleQuestions].slice(0, 100);
+        teacher.questions = JSON.parse(JSON.stringify(DEFAULT_APP_DATA.teachers[0].questions));
         await saveAppData();
-        showToast('4 contoh soal standar TKA SD HOTS berhasil ditambahkan!', 'success');
+        showToast('4 Contoh soal standar TKA SD HOTS berhasil dimuat!', 'success');
       };
 
       // =======================================================================
-      // DASHBOARD PROKTOR: FILTER, AKSI SISWA, TAMBAH SIMULASI & EKSPOR CSV
+      // DASHBOARD PROKTOR: FILTER, AKSI PESERTA, PESERTA SIMULASI & EKSPOR CSV
       // =======================================================================
       document.getElementById('proctor-class-filter').onchange = (e) => {
         proctorClassFilter = e.target.value;
@@ -3542,7 +4053,7 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
       document.getElementById('btn-proctor-refresh-sessions').onclick = () => {
         reloadFromLocalStorageAndRefresh(true);
         broadcastLocalUpdate('REQUEST_ACTIVE_SESSIONS', null);
-        showToast('Data peserta ujian berhasil dimuat ulang!', 'info');
+        showToast('Daftar peserta diperbarui.', 'info');
       };
 
       document.querySelectorAll('.proctor-filter-btn').forEach((btn) => {
@@ -3558,56 +4069,111 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
       });
 
       document.getElementById('proctor-students-tbody').onclick = async (e) => {
-        const actionBtn = e.target.closest('[data-proctor-action]');
-        if (!actionBtn) return;
-
-        const action = actionBtn.getAttribute('data-proctor-action');
-        const sid = actionBtn.getAttribute('data-sid');
+        const btn = e.target.closest('[data-proctor-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-proctor-action');
+        const sid = btn.getAttribute('data-sid');
         const session = sessionsData.find((s) => s.id === sid);
         if (!session) return;
 
         if (action === 'unlock') {
           await upsertStudentSession({ id: sid, status: 'active', violations: 0 });
-          await addLog(`Proktor → ${session.name}`, 'Membuka kunci layar ujian siswa.', 'success');
+          await addLog(`Proktor (${session.className})`, `Membuka kunci ujian untuk ${session.name}.`, 'success');
           showToast(`Kunci ujian ${session.name} berhasil dibuka!`, 'success');
         } else if (action === 'add_time') {
-          const updatedSec = (session.remainingSeconds || 0) + 300;
-          await upsertStudentSession({ id: sid, remainingSeconds: updatedSec });
-          await addLog(`Proktor → ${session.name}`, 'Menambahkan waktu ujian +5 menit.', 'info');
-          showToast(`Berhasil menambah waktu +5 menit untuk ${session.name}.`, 'success');
+          await upsertStudentSession({ id: sid, remainingSeconds: (session.remainingSeconds || 0) + 300 });
+          await addLog(`Proktor (${session.className})`, `Menambah waktu +5 menit untuk ${session.name}.`, 'info');
+          showToast(`Waktu +5 menit ditambahkan untuk ${session.name}.`, 'info');
         } else if (action === 'force_finish') {
+          const teacher = getTeacherById(session.teacherId);
+          const qCount = teacher.questions.length;
+          const scores = getSessionNormalizedItemScores(session, teacher.questions);
+          const pointSum = scores.reduce((acc, v) => acc + (v !== null ? Number(v) : 0), 0);
+          const finalScore = qCount > 0 ? Math.round((pointSum / qCount) * 100) : 0;
+
           await upsertStudentSession({
             id: sid,
             status: 'finished',
-            score: session.score !== null && session.score !== undefined
-              ? session.score
-              : Math.round(((session.answeredCount || 0) / Math.max(1, session.totalQuestions || 1)) * 100)
+            score: session.score !== null && session.score !== undefined ? session.score : finalScore,
+            itemScores: scores
           });
-          await addLog(`Proktor → ${session.name}`, 'Menyelesaikan sesi ujian siswa secara paksa.', 'warning');
-          showToast(`Sesi ujian ${session.name} telah diselesaikan.`, 'info');
+          await addLog(`Proktor (${session.className})`, `Menyelesaikan paksa ujian ${session.name}.`, 'warning');
+          showToast(`Ujian ${session.name} diselesaikan oleh Proktor.`, 'warning');
         } else if (action === 'delete') {
-          openCustomConfirm(
-            `Hapus Data ${session.name}?`,
-            `Riwayat pengerjaan ujian milik ${session.name} (${session.className}) akan dihapus dari daftar proktor.`,
-            async () => {
-              await deleteStudentSessionById(sid);
-              await addLog(`Proktor`, `Menghapus data peserta ${session.name} (${session.className}).`, 'warning');
-              showToast(`Data peserta ${session.name} berhasil dihapus.`, 'info');
-            }
-          );
-          return;
+          await deleteStudentSessionById(sid);
+          showToast(`Sesi peserta ${session.name} dihapus.`, 'info');
         }
-        renderProctorDashboard();
       };
 
       document.getElementById('btn-add-sim-student').onclick = async () => {
-        const teacher = getActiveTeacher();
-        const sampleNames = ['Raka Pratama', 'Nabila Putri', 'Fajar Ramadhan', 'Zahra Aulia', 'Dimas Saputra', 'Kirana Dewi'];
-        const randomName = sampleNames[Math.floor(Math.random() * sampleNames.length)];
-        const randomAbsen = String(Math.floor(Math.random() * 32) + 1).padStart(2, '0');
-        const totalQ = Math.max(1, teacher.questions.length);
-        const answered = Math.floor(Math.random() * totalQ);
-        const simId = 'sim-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5);
+        const teacher = proctorClassFilter !== 'all' ? getTeacherById(proctorClassFilter) : getActiveTeacher();
+        const sampleNames = ['Rafa Pratama', 'Nadia Putri', 'Bagas Saputra', 'Keisha Azzahra', 'Dimas Aditya', 'Salsa Nabila', 'Fajar Nugroho', 'Alya Rahma'];
+        const randName = sampleNames[Math.floor(Math.random() * sampleNames.length)] + ' ' + Math.floor(10 + Math.random() * 89);
+        const randAbsen = String(Math.floor(1 + Math.random() * 35)).padStart(2, '0');
+        const qCount = teacher.questions.length;
+
+        // Simulasikan status Selesai (70%) atau Sedang Mengerjakan (30%) beserta rincian itemScores per butir soal!
+        const isFinished = Math.random() < 0.7;
+        const simAnswers = {};
+        const itemScores = [];
+        const questionSnapshots = [];
+        let pointSum = 0;
+        let answeredCount = 0;
+
+        teacher.questions.forEach((q, idx) => {
+          questionSnapshots.push({
+            id: q.id,
+            type: q.type,
+            cognitiveLevel: q.cognitiveLevel || 'HOTS',
+            question: q.question
+          });
+
+          const shouldAnswer = isFinished ? true : Math.random() < 0.65;
+          if (!shouldAnswer) {
+            itemScores.push(null);
+            return;
+          }
+
+          answeredCount++;
+          const isCorrect = Math.random() < 0.68;
+          if (q.type === 'mcq') {
+            const ansIdx = isCorrect ? q.correctIndex : ((q.correctIndex + 1) % 4);
+            simAnswers[idx] = ansIdx;
+            const pts = ansIdx === q.correctIndex ? 1 : 0;
+            itemScores.push(pts);
+            pointSum += pts;
+          } else if (q.type === 'tf') {
+            const ansBool = isCorrect ? q.correctBool : !q.correctBool;
+            simAnswers[idx] = ansBool;
+            const pts = ansBool === q.correctBool ? 1 : 0;
+            itemScores.push(pts);
+            pointSum += pts;
+          } else if (q.type === 'short') {
+            const firstKey = String(q.correctText || '0').split(',')[0].trim();
+            const ansStr = isCorrect ? firstKey : 'Jawaban Lain';
+            simAnswers[idx] = ansStr;
+            const pts = isCorrect ? 1 : 0;
+            itemScores.push(pts);
+            pointSum += pts;
+          } else if (q.type === 'match') {
+            const pairs = q.pairs || [];
+            const pairMap = {};
+            pairs.forEach((p, pIdx) => {
+              if (isCorrect || pIdx === 0) {
+                pairMap[pIdx] = p.right;
+              } else {
+                pairMap[pIdx] = pairs[(pIdx + 1) % pairs.length]?.right || '';
+              }
+            });
+            simAnswers[idx] = pairMap;
+            const pts = Number(evaluateSingleQuestion(q, pairMap).toFixed(2));
+            itemScores.push(pts);
+            pointSum += pts;
+          }
+        });
+
+        const simScore = isFinished && qCount > 0 ? Math.round((pointSum / qCount) * 100) : null;
+        const simId = 'sim-' + Date.now();
 
         await upsertStudentSession({
           id: simId,
@@ -3615,21 +4181,26 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
           teacherId: teacher.id,
           className: teacher.className,
           teacherName: teacher.teacherName,
-          name: `${randomName} (Simulasi)`,
-          absen: randomAbsen,
-          status: 'active',
-          answeredCount: answered,
-          totalQuestions: totalQ,
-          remainingSeconds: (teacher.durationMinutes || 15) * 60 - 120,
+          name: randName,
+          absen: randAbsen,
+          status: isFinished ? 'finished' : 'active',
+          answeredCount,
+          totalQuestions: qCount,
+          remainingSeconds: isFinished ? Math.floor(Math.random() * 400) : teacher.durationMinutes * 60 - 120,
           violations: 0,
-          score: null
+          score: simScore,
+          itemScores,
+          studentAnswers: simAnswers,
+          questionSnapshots
         });
-        await addLog(`${randomName} (${teacher.className})`, 'Peserta simulasi bergabung ke ruang ujian.', 'info');
-        renderProctorDashboard();
-        showToast(`Peserta simulasi "${randomName}" ditambahkan!`, 'success');
+        await addLog(`${randName} (${teacher.className})`, `Peserta simulasi bergabung (${isFinished ? `Selesai • Nilai ${simScore}` : 'Sedang Mengerjakan'}).`, 'info');
+        showToast(`Peserta simulasi ${randName} (${teacher.className}) ditambahkan!`, 'success');
       };
 
-      document.getElementById('btn-export-csv').onclick = exportProctorResultsCsv;
+      document.getElementById('btn-export-csv').onclick = () => {
+        const targetId = proctorClassFilter !== 'all' ? proctorClassFilter : getActiveTeacher().id;
+        exportColumnReportCsv(targetId);
+      };
     });
   </script>
 </body>
