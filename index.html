@@ -1061,6 +1061,10 @@
               <select id="proctor-class-filter" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold text-slate-700">
                 <option value="all">Semua Kelas / Guru</option>
               </select>
+              <button type="button" id="btn-proctor-refresh-sessions" title="Muat Ulang Data Peserta" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-extrabold transition-all">
+                <span data-icon-wrap><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i></span>
+                <span class="hidden sm:inline">Muat Ulang</span>
+              </button>
             </div>
             <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl text-xs font-bold">
               <button type="button" data-proctor-filter="all" class="proctor-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm">Semua</button>
@@ -1217,9 +1221,38 @@
       ? new BroadcastChannel('cat_ceria_realtime_channel')
       : null;
 
-    let appData = JSON.parse(localStorage.getItem(LOCAL_KEYS.FALLBACK_DATA) || 'null') || JSON.parse(JSON.stringify(DEFAULT_APP_DATA));
-    let sessionsData = JSON.parse(localStorage.getItem(LOCAL_KEYS.FALLBACK_SESSIONS) || '[]');
-    let logsData = JSON.parse(localStorage.getItem(LOCAL_KEYS.FALLBACK_LOGS) || '[]');
+    // Helper penyimpanan aman (localStorage + window.name fallback untuk sandbox/iframe)
+    function readSafeStorage(key, fallbackVal) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw !== null) return JSON.parse(raw);
+      } catch (_) {}
+      try {
+        if (window.name && window.name.startsWith('CAT_CERIA_STORE:')) {
+          const store = JSON.parse(window.name.slice('CAT_CERIA_STORE:'.length));
+          if (store && key in store) return store[key];
+        }
+      } catch (_) {}
+      return fallbackVal;
+    }
+
+    function writeSafeStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (_) {}
+      try {
+        let store = {};
+        if (window.name && window.name.startsWith('CAT_CERIA_STORE:')) {
+          store = JSON.parse(window.name.slice('CAT_CERIA_STORE:'.length)) || {};
+        }
+        store[key] = value;
+        window.name = 'CAT_CERIA_STORE:' + JSON.stringify(store);
+      } catch (_) {}
+    }
+
+    let appData = readSafeStorage(LOCAL_KEYS.FALLBACK_DATA, null) || JSON.parse(JSON.stringify(DEFAULT_APP_DATA));
+    let sessionsData = readSafeStorage(LOCAL_KEYS.FALLBACK_SESSIONS, []);
+    let logsData = readSafeStorage(LOCAL_KEYS.FALLBACK_LOGS, []);
 
     let activeView = 'home';
     let isAdminUnlocked = false;
@@ -1267,12 +1300,16 @@
       incomingList.forEach((inc) => {
         if (!inc || !inc.id) return;
         const existing = map.get(inc.id);
-        if (!existing || (inc.updatedAt || inc.createdAt || 0) >= (existing.updatedAt || existing.createdAt || 0)) {
-          map.set(inc.id, { ...existing, ...inc });
+        const incFreshness = Number(inc.updatedAt || inc.createdAt || 0);
+        const extFreshness = existing ? Number(existing.updatedAt || existing.createdAt || 0) : -1;
+        if (!existing || incFreshness >= extFreshness) {
+          const merged = { ...existing, ...inc };
+          if (!merged.status) merged.status = 'active';
+          map.set(inc.id, merged);
         }
       });
       sessionsData = Array.from(map.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      localStorage.setItem(LOCAL_KEYS.FALLBACK_SESSIONS, JSON.stringify(sessionsData));
+      writeSafeStorage(LOCAL_KEYS.FALLBACK_SESSIONS, sessionsData);
     }
 
     function mergeLogsById(incomingLogs) {
@@ -1284,7 +1321,7 @@
         }
       });
       logsData = Array.from(map.values()).slice(0, 60);
-      localStorage.setItem(LOCAL_KEYS.FALLBACK_LOGS, JSON.stringify(logsData));
+      writeSafeStorage(LOCAL_KEYS.FALLBACK_LOGS, logsData);
     }
 
     function broadcastLocalUpdate(type, payload) {
@@ -1295,9 +1332,9 @@
       }
     }
 
-    function reloadFromLocalStorageAndRefresh() {
+    function reloadFromLocalStorageAndRefresh(forceRender = false) {
       try {
-        const storedData = JSON.parse(localStorage.getItem(LOCAL_KEYS.FALLBACK_DATA) || 'null');
+        const storedData = readSafeStorage(LOCAL_KEYS.FALLBACK_DATA, null);
         if (storedData && Array.isArray(storedData.teachers)) {
           const keepTeacher = appData.activeTeacherId;
           appData = storedData;
@@ -1305,14 +1342,16 @@
             appData.activeTeacherId = keepTeacher;
           }
         }
-        const storedSessions = JSON.parse(localStorage.getItem(LOCAL_KEYS.FALLBACK_SESSIONS) || '[]');
+        const storedSessions = readSafeStorage(LOCAL_KEYS.FALLBACK_SESSIONS, []);
         mergeSessionsByFreshness(storedSessions);
 
-        const storedLogs = JSON.parse(localStorage.getItem(LOCAL_KEYS.FALLBACK_LOGS) || '[]');
+        const storedLogs = readSafeStorage(LOCAL_KEYS.FALLBACK_LOGS, []);
         mergeLogsById(storedLogs);
 
         syncStudentWithProctorCommands();
-        refreshAllUI();
+        if (forceRender || activeView === 'proctor' || activeView === 'teacher' || activeView === 'home') {
+          refreshAllUI();
+        }
       } catch (_) {}
     }
 
@@ -1325,24 +1364,30 @@
           refreshAllUI();
         } else if (msg.type === 'SESSION_DELETED' && msg.payload) {
           sessionsData = sessionsData.filter((s) => s.id !== msg.payload);
-          localStorage.setItem(LOCAL_KEYS.FALLBACK_SESSIONS, JSON.stringify(sessionsData));
+          writeSafeStorage(LOCAL_KEYS.FALLBACK_SESSIONS, sessionsData);
           refreshAllUI();
         } else if (msg.type === 'LOG_ADDED' && msg.payload) {
           mergeLogsById([msg.payload]);
           if (activeView === 'proctor') renderProctorDashboard();
         } else if (msg.type === 'APP_DATA_UPDATED') {
-          reloadFromLocalStorageAndRefresh();
+          reloadFromLocalStorageAndRefresh(true);
+        } else if (msg.type === 'REQUEST_ACTIVE_SESSIONS') {
+          // Jika tab siswa sedang ujian, langsung kirim ulang state terbarunya ke tab proktor
+          if (activeView === 'student' && studentState.stage === 'exam' && studentState.sessionId) {
+            syncStudentAnswerProgressRealtime(true);
+          }
         }
       };
     }
 
     window.addEventListener('storage', (e) => {
       if (
+        !e.key ||
         e.key === LOCAL_KEYS.FALLBACK_SESSIONS ||
         e.key === LOCAL_KEYS.FALLBACK_LOGS ||
         e.key === LOCAL_KEYS.FALLBACK_DATA
       ) {
-        reloadFromLocalStorageAndRefresh();
+        reloadFromLocalStorageAndRefresh(true);
       }
     });
 
@@ -1664,9 +1709,10 @@
           (querySnap) => {
             const list = [];
             querySnap.forEach((d) => list.push(d.data()));
-            if (list.length > 0) {
-              mergeSessionsByFreshness(list);
-            }
+            // Selalu gabungkan sesi dari localStorage agar sesi yang baru dibuat sebelum setDoc selesai tidak hilang
+            const localCached = readSafeStorage(LOCAL_KEYS.FALLBACK_SESSIONS, []);
+            if (localCached.length > 0) mergeSessionsByFreshness(localCached);
+            if (list.length > 0) mergeSessionsByFreshness(list);
             syncStudentWithProctorCommands();
             refreshAllUI();
           },
@@ -1770,7 +1816,7 @@
     }
 
     async function saveAppData() {
-      localStorage.setItem(LOCAL_KEYS.FALLBACK_DATA, JSON.stringify(appData));
+      writeSafeStorage(LOCAL_KEYS.FALLBACK_DATA, appData);
       broadcastLocalUpdate('APP_DATA_UPDATED', null);
       refreshAllUI();
       if (isFirebaseConnected && fbSdk && configDocRef) {
@@ -1784,15 +1830,24 @@
 
     async function upsertStudentSession(sessionObj) {
       const now = Date.now();
+      const latestLocal = readSafeStorage(LOCAL_KEYS.FALLBACK_SESSIONS, []);
+      if (latestLocal.length > 0) mergeSessionsByFreshness(latestLocal);
+
       const idx = sessionsData.findIndex((s) => s.id === sessionObj.id);
-      const mergedSession = idx >= 0
-        ? { ...sessionsData[idx], ...sessionObj, updatedAt: now }
-        : { createdAt: now, ...sessionObj, updatedAt: now };
+      const baseExisting = idx >= 0 ? sessionsData[idx] : {};
+      const mergedSession = {
+        createdAt: now,
+        status: 'active',
+        ...baseExisting,
+        ...sessionObj,
+        updatedAt: now
+      };
+      if (!mergedSession.status) mergedSession.status = 'active';
 
       if (idx >= 0) sessionsData[idx] = mergedSession;
       else sessionsData = [mergedSession, ...sessionsData];
 
-      localStorage.setItem(LOCAL_KEYS.FALLBACK_SESSIONS, JSON.stringify(sessionsData));
+      writeSafeStorage(LOCAL_KEYS.FALLBACK_SESSIONS, sessionsData);
       broadcastLocalUpdate('SESSION_UPSERT', mergedSession);
 
       if (activeView === 'proctor' || activeView === 'teacher' || activeView === 'home') {
@@ -1810,7 +1865,7 @@
 
     async function deleteStudentSessionById(sid) {
       sessionsData = sessionsData.filter((s) => s.id !== sid);
-      localStorage.setItem(LOCAL_KEYS.FALLBACK_SESSIONS, JSON.stringify(sessionsData));
+      writeSafeStorage(LOCAL_KEYS.FALLBACK_SESSIONS, sessionsData);
       broadcastLocalUpdate('SESSION_DELETED', sid);
       refreshAllUI();
 
@@ -1832,7 +1887,7 @@
         message
       };
       logsData = [entry, ...logsData].slice(0, 60);
-      localStorage.setItem(LOCAL_KEYS.FALLBACK_LOGS, JSON.stringify(logsData));
+      writeSafeStorage(LOCAL_KEYS.FALLBACK_LOGS, logsData);
       broadcastLocalUpdate('LOG_ADDED', entry);
       if (activeView === 'proctor') renderProctorDashboard();
 
@@ -2380,12 +2435,21 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
         if (studentState.stage !== 'exam' || studentState.isLocked) return;
         studentState.remainingSeconds -= 1;
         document.getElementById('exam-timer-text').textContent = formatTime(studentState.remainingSeconds);
-        if (studentState.remainingSeconds % 5 === 0) {
+        // Sinkronisasi heartbeat & progres setiap 2 detik agar tampil real-time di Proktor
+        if (studentState.remainingSeconds % 2 === 0) {
           const teacher = getTeacherById(studentState.teacherId);
           upsertStudentSession({
             id: studentState.sessionId,
+            teacherId: teacher.id,
+            className: teacher.className,
+            teacherName: teacher.teacherName,
+            name: studentState.name,
+            absen: studentState.absen,
+            status: studentState.isLocked ? 'locked' : 'active',
             answeredCount: countStudentAnsweredQuestions(teacher.questions),
-            remainingSeconds: studentState.remainingSeconds
+            totalQuestions: teacher.questions.length,
+            remainingSeconds: studentState.remainingSeconds,
+            violations: studentState.violations
           });
         }
         if (studentState.remainingSeconds <= 0) {
@@ -2514,6 +2578,7 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
         ? `<span>Selesai Ujian</span>`
         : `<span>Selanjutnya</span><span data-icon-wrap><i data-lucide="chevron-right" class="w-5 h-5"></i></span>`;
       updateQuestionNavGridOnly();
+      syncStudentAnswerProgressRealtime(false);
       safeRenderIcons();
     }
 
@@ -2807,35 +2872,69 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
       safeRenderIcons();
     }
 
+    function formatHeartbeatAgo(updatedAt) {
+      if (!updatedAt) return 'Aktif';
+      const diffSec = Math.max(0, Math.floor((Date.now() - Number(updatedAt)) / 1000));
+      if (diffSec <= 4) return 'Baru saja';
+      if (diffSec < 60) return `${diffSec} dtk lalu`;
+      const diffMin = Math.floor(diffSec / 60);
+      return `${diffMin} mnt lalu`;
+    }
+
     function renderProctorDashboard() {
+      // Pastikan membaca sesi terbaru dari storage sebelum merender
+      const latestStored = readSafeStorage(LOCAL_KEYS.FALLBACK_SESSIONS, []);
+      if (latestStored.length > 0) mergeSessionsByFreshness(latestStored);
+
       const classFilterEl = document.getElementById('proctor-class-filter');
+      if (proctorClassFilter !== 'all' && !appData.teachers.some((t) => t.id === proctorClassFilter)) {
+        proctorClassFilter = 'all';
+      }
       classFilterEl.innerHTML = `<option value="all">Semua Kelas / Guru</option>` + appData.teachers.map((t) => `<option value="${t.id}" ${proctorClassFilter === t.id ? 'selected' : ''}>${escapeHtml(t.className)} (${escapeHtml(t.teacherName)})</option>`).join('');
 
-      const classFiltered = proctorClassFilter === 'all' ? sessionsData : sessionsData.filter((s) => s.teacherId === proctorClassFilter);
+      const selectedTeacherObj = proctorClassFilter === 'all' ? null : appData.teachers.find((t) => t.id === proctorClassFilter);
+      const classFiltered = proctorClassFilter === 'all'
+        ? sessionsData
+        : sessionsData.filter((s) => s.teacherId === proctorClassFilter || (selectedTeacherObj && s.className === selectedTeacherObj.className));
+
       document.getElementById('stat-total-students').textContent = classFiltered.length;
-      document.getElementById('stat-active-students').textContent = classFiltered.filter((s) => s.status === 'active').length;
+      document.getElementById('stat-active-students').textContent = classFiltered.filter((s) => (s.status || 'active') === 'active').length;
       document.getElementById('stat-locked-students').textContent = classFiltered.filter((s) => s.status === 'locked').length;
       document.getElementById('stat-finished-students').textContent = classFiltered.filter((s) => s.status === 'finished').length;
 
-      const filtered = classFiltered.filter((s) => proctorStatusFilter === 'all' || s.status === proctorStatusFilter);
+      const filtered = classFiltered.filter((s) => {
+        const st = s.status || 'active';
+        return proctorStatusFilter === 'all' || st === proctorStatusFilter;
+      });
       const tbody = document.getElementById('proctor-students-tbody');
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-slate-400 text-sm font-bold">Belum ada peserta ujian.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-slate-400 text-sm font-bold">Belum ada peserta ujian pada filter ini.</td></tr>`;
       } else {
-        tbody.innerHTML = filtered.map((s) => `
-          <tr>
-            <td class="py-3 px-3"><p class="font-extrabold text-slate-800">${escapeHtml(s.name)}</p><p class="text-[11px] font-bold text-sky-700">${escapeHtml(s.className)} • Absen ${escapeHtml(s.absen)}</p></td>
+        tbody.innerHTML = filtered.map((s) => {
+          const st = s.status || 'active';
+          const statusLabel = st === 'locked' ? 'Terkunci' : st === 'finished' ? 'Selesai' : 'Mengerjakan';
+          const heartbeatText = st === 'active'
+            ? `<span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-600 mt-0.5"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span></span>Online • ${formatHeartbeatAgo(s.updatedAt)}</span>`
+            : '';
+          return `
+          <tr class="hover:bg-slate-50/80 transition-colors">
+            <td class="py-3 px-3">
+              <p class="font-extrabold text-slate-800">${escapeHtml(s.name)}</p>
+              <p class="text-[11px] font-bold text-sky-700">${escapeHtml(s.className || 'Kelas')} • Absen ${escapeHtml(s.absen || '-')}</p>
+              ${heartbeatText}
+            </td>
             <td class="py-3 px-3 text-xs font-extrabold">${s.answeredCount ?? 0}/${s.totalQuestions ?? 0} Soal</td>
-            <td class="py-3 px-3 text-xs font-black">${s.status === 'finished' ? `Nilai: ${s.score}` : formatTime(s.remainingSeconds)}</td>
-            <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-full text-xs font-extrabold uppercase ${s.status === 'locked' ? 'bg-rose-100 text-rose-800' : s.status === 'finished' ? 'bg-emerald-100 text-emerald-800' : 'bg-sky-100 text-sky-800'}">${s.status}</span></td>
+            <td class="py-3 px-3 text-xs font-black">${st === 'finished' ? `Nilai: ${s.score}` : formatTime(s.remainingSeconds)}</td>
+            <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-full text-xs font-extrabold uppercase ${st === 'locked' ? 'bg-rose-100 text-rose-800' : st === 'finished' ? 'bg-emerald-100 text-emerald-800' : 'bg-sky-100 text-sky-800'}">${statusLabel}</span></td>
             <td class="py-3 px-3 text-right space-x-1">
-              ${s.status === 'locked' ? `<button type="button" data-proctor-action="unlock" data-sid="${s.id}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">Buka Kunci</button>` : ''}
-              ${s.status === 'active' ? `<button type="button" data-proctor-action="add_time" data-sid="${s.id}" class="px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-700 text-xs font-extrabold">+5m</button>` : ''}
-              ${s.status === 'active' ? `<button type="button" data-proctor-action="force_finish" data-sid="${s.id}" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-extrabold">Selesaikan</button>` : ''}
+              ${st === 'locked' ? `<button type="button" data-proctor-action="unlock" data-sid="${s.id}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">Buka Kunci</button>` : ''}
+              ${st === 'active' ? `<button type="button" data-proctor-action="add_time" data-sid="${s.id}" class="px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-700 text-xs font-extrabold">+5m</button>` : ''}
+              ${st === 'active' ? `<button type="button" data-proctor-action="force_finish" data-sid="${s.id}" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-extrabold">Selesaikan</button>` : ''}
               <button type="button" data-proctor-action="delete" data-sid="${s.id}" title="Hapus Sesi Peserta" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-700 text-xs font-extrabold">Hapus</button>
             </td>
           </tr>
-        `).join('');
+        `;
+        }).join('');
       }
 
       document.getElementById('proctor-logs-list').innerHTML = logsData.length === 0
@@ -2905,12 +3004,13 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
 
       setInterval(updateDynamicTokenTickers, 1000);
 
-      // Polling ringan setiap 2 detik saat Mode Lokal untuk menjamin sinkronisasi antar tab
+      // Polling cepat setiap 1.5 detik pada saat view proctor/teacher/home aktif & minta broadcast sesi aktif dari tab siswa
       setInterval(() => {
-        if (!isFirebaseConnected && (activeView === 'proctor' || activeView === 'teacher' || activeView === 'home')) {
-          reloadFromLocalStorageAndRefresh();
+        if (activeView === 'proctor' || activeView === 'teacher' || activeView === 'home') {
+          reloadFromLocalStorageAndRefresh(true);
+          broadcastLocalUpdate('REQUEST_ACTIVE_SESSIONS', null);
         }
-      }, 2000);
+      }, 1500);
 
       // Anti-cheating listeners
       document.addEventListener('visibilitychange', () => {
@@ -3437,6 +3537,12 @@ Pastikan setiap soal memiliki skenario stimulus yang berbeda-beda dan menguji da
       document.getElementById('proctor-class-filter').onchange = (e) => {
         proctorClassFilter = e.target.value;
         renderProctorDashboard();
+      };
+
+      document.getElementById('btn-proctor-refresh-sessions').onclick = () => {
+        reloadFromLocalStorageAndRefresh(true);
+        broadcastLocalUpdate('REQUEST_ACTIVE_SESSIONS', null);
+        showToast('Data peserta ujian berhasil dimuat ulang!', 'info');
       };
 
       document.querySelectorAll('.proctor-filter-btn').forEach((btn) => {
