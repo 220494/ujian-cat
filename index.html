@@ -105,143 +105,174 @@
   <div id="toast-container" class="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL LAPORAN NILAI SISWA & ANALISIS BUTIR SOAL PER KOLOM (z-50)      -->
+  <!-- MODAL PENGATURAN AI & SINKRONISASI CLOUD (z-65)                       -->
   <!-- ===================================================================== -->
-  <div id="column-report-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
-    <div class="bg-white rounded-3xl w-full max-w-[96vw] max-h-[92vh] flex flex-col shadow-2xl border-2 border-indigo-200 overflow-hidden animate-pop my-auto">
-      <!-- Header Modal Laporan -->
-      <div class="p-4 sm:p-5 bg-gradient-to-r from-indigo-700 via-sky-700 to-teal-600 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-3 shrink-0">
-        <div class="flex items-start sm:items-center gap-3 min-w-0">
+  <div id="cloud-settings-modal" class="hidden fixed inset-0 z-[65] bg-slate-900/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border-2 border-indigo-200 animate-pop my-auto">
+      <div class="p-5 sm:p-6 bg-gradient-to-r from-indigo-700 via-sky-700 to-slate-900 text-white flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
           <div class="w-11 h-11 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
-            <span data-icon-wrap><i data-lucide="table-properties" class="w-6 h-6 text-amber-300"></i></span>
+            <span data-icon-wrap><i data-lucide="settings" class="w-6 h-6 text-amber-300"></i></span>
           </div>
           <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[10px] font-black uppercase tracking-wider">Rekapitulasi Butir Soal</span>
-              <span id="report-modal-exam-badge" class="text-xs font-bold text-sky-100 truncate">Paket Ujian Aktif</span>
-            </div>
-            <h3 class="text-base sm:text-xl font-black tracking-tight mt-0.5 truncate">Laporan Nilai Siswa &amp; Analisis Per Kolom</h3>
+            <span class="inline-block px-2 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[10px] font-black uppercase tracking-wider">Konfigurasi Sistem</span>
+            <h4 class="font-black text-base sm:text-lg truncate mt-0.5">Pengaturan Groq AI &amp; Firebase Cloud</h4>
           </div>
         </div>
+        <button type="button" id="btn-close-cloud-settings" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white shrink-0 transition-colors">
+          <span data-icon-wrap><i data-lucide="x" class="w-5 h-5"></i></span>
+        </button>
+      </div>
 
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <!-- Filter Kelas di dalam Modal (Dibatasi sesuai hak akses privasi kelas!) -->
-          <div class="flex items-center gap-2 bg-white/15 px-3 py-1.5 rounded-2xl border border-white/20">
-            <label for="report-class-select" class="text-xs font-extrabold text-sky-100 whitespace-nowrap">Kelas:</label>
-            <select id="report-class-select" class="bg-white text-slate-900 text-xs sm:text-sm font-black px-2.5 py-1 rounded-xl outline-none cursor-pointer max-w-[190px] truncate"></select>
-          </div>
+      <form id="cloud-settings-form" class="p-5 sm:p-6 space-y-4">
+        <div>
+          <label for="modal-groq-apikey" class="block text-xs font-extrabold text-slate-700 mb-1.5">Groq API Key (Opsional untuk Generator AI Llama 3.3)</label>
+          <input type="password" id="modal-groq-apikey" placeholder="gsk_..." class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-indigo-500 outline-none text-sm font-mono font-bold text-slate-800" />
+          <p class="text-[11px] text-slate-500 mt-1">Jika dikosongkan, sistem otomatis menggunakan Generator Template Cerdas TKA SD HOTS.</p>
+        </div>
 
-          <!-- Filter Status Peserta -->
-          <select id="report-status-select" class="bg-white/95 text-slate-800 text-xs sm:text-sm font-extrabold px-3 py-2 rounded-2xl outline-none cursor-pointer">
-            <option value="all">Semua Peserta</option>
+        <div>
+          <label for="modal-firebase-json" class="block text-xs font-extrabold text-slate-700 mb-1.5">Konfigurasi Firebase Firestore (JSON / Object)</label>
+          <textarea rows="5" id="modal-firebase-json" placeholder='{ "apiKey": "...", "authDomain": "...", "projectId": "..." }' class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-indigo-500 outline-none text-xs font-mono text-slate-800"></textarea>
+          <p class="text-[11px] text-slate-500 mt-1">Tempelkan konfigurasi proyek Firebase agar ujian siswa lintas perangkat sinkron secara real-time.</p>
+        </div>
+
+        <div class="pt-2">
+          <button type="submit" id="btn-submit-cloud-settings" class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-sky-600 hover:brightness-105 text-white font-black text-sm shadow-md flex items-center justify-center gap-2">
+            <span>Simpan Pengaturan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL LAPORAN NILAI SISWA & ANALISIS BUTIR SOAL PER KOLOM (z-65)      -->
+  <!-- ===================================================================== -->
+  <div id="column-report-modal" class="hidden fixed inset-0 z-[65] bg-slate-900/75 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-6xl w-full max-h-[92vh] flex flex-col shadow-2xl border-2 border-indigo-200 overflow-hidden animate-pop my-auto">
+      <div class="p-4 sm:p-5 bg-gradient-to-r from-indigo-900 via-slate-900 to-sky-900 text-white flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <span id="report-modal-exam-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[11px] font-black uppercase tracking-wider truncate max-w-full">Kelas • Judul Ujian</span>
+          <h3 class="text-lg sm:text-xl font-black mt-1">Laporan Nilai Siswa &amp; Analisis Butir Soal Per Kolom</h3>
+        </div>
+        <button type="button" id="btn-close-column-report" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white shrink-0">
+          <span data-icon-wrap><i data-lucide="x" class="w-5 h-5"></i></span>
+        </button>
+      </div>
+
+      <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="report-class-select" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-extrabold text-slate-800"></select>
+          <select id="report-status-select" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-extrabold text-slate-800">
+            <option value="all">Semua Status</option>
             <option value="finished">Sudah Selesai</option>
             <option value="active">Sedang Mengerjakan</option>
+            <option value="locked">Terkunci</option>
           </select>
-
-          <button type="button" id="btn-report-export-csv" class="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-emerald-950 font-black text-xs sm:text-sm shadow-md transition-all">
-            <span data-icon-wrap><i data-lucide="file-spreadsheet" class="w-4 h-4"></i></span>
-            <span>Unduh CSV (Excel)</span>
-          </button>
-
-          <button type="button" id="btn-report-export-xls" class="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-amber-300 hover:bg-amber-200 text-amber-950 font-black text-xs sm:text-sm shadow-md transition-all">
-            <span data-icon-wrap><i data-lucide="table" class="w-4 h-4"></i></span>
-            <span>Unduh Excel (.xls)</span>
-          </button>
-
-          <button type="button" id="btn-close-column-report" class="p-2 rounded-2xl bg-white/15 hover:bg-white/25 text-white transition-colors" title="Tutup Laporan">
-            <span data-icon-wrap><i data-lucide="x" class="w-5 h-5"></i></span>
-          </button>
         </div>
-      </div>
 
-      <!-- Bar Ringkasan Statistik & Legenda Warna -->
-      <div class="px-4 sm:px-6 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <div class="px-2.5 py-1 rounded-xl bg-white border border-slate-200 font-extrabold text-slate-700">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-extrabold text-slate-700">
             Peserta: <span id="report-stat-students" class="text-indigo-700 font-black">0</span>
           </div>
-          <div class="px-2.5 py-1 rounded-xl bg-white border border-slate-200 font-extrabold text-slate-700">
-            Kolom Soal: <span id="report-stat-qcount" class="text-sky-700 font-black">0</span>
+          <div class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-extrabold text-slate-700">
+            Paket: <span id="report-stat-qcount" class="text-sky-700 font-black">0 Soal</span>
           </div>
-          <div class="px-2.5 py-1 rounded-xl bg-white border border-slate-200 font-extrabold text-slate-700">
-            Rata-Rata: <span id="report-stat-avg-score" class="text-emerald-700 font-black">0</span>
+          <div class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-extrabold text-slate-700">
+            Rata-Rata: <span id="report-stat-avg-score" class="text-emerald-700 font-black">-</span>
           </div>
-          <div id="report-hardest-question-pill" class="hidden px-2.5 py-1 rounded-xl bg-rose-50 border border-rose-200 font-extrabold text-rose-800">
-            Tersulit: <span id="report-hardest-question-text" class="font-black">-</span>
+          <div id="report-hardest-question-pill" class="hidden px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-extrabold text-rose-800">
+            Tersulit: <span id="report-hardest-question-text">-</span>
           </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold">
-          <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-300">✓ (1) = Benar</span>
-          <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-300">0.50 = Sebagian</span>
-          <span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 border border-rose-300">✗ (0) = Salah</span>
-          <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-500 border border-slate-300">- = Kosong</span>
+          <button type="button" id="btn-report-export-csv" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-sm flex items-center gap-1.5">
+            <span data-icon-wrap><i data-lucide="download" class="w-4 h-4"></i></span>
+            <span>CSV</span>
+          </button>
+          <button type="button" id="btn-report-export-xls" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 text-xs font-black shadow-sm flex items-center gap-1.5">
+            <span data-icon-wrap><i data-lucide="file-spreadsheet" class="w-4 h-4"></i></span>
+            <span>Excel (.xls)</span>
+          </button>
         </div>
       </div>
 
-      <!-- Kontainer Tabel Scroll Horizontal & Vertikal -->
-      <div class="flex-1 overflow-auto bg-white relative min-h-[260px]">
-        <table id="column-report-table" class="min-w-max w-full text-left border-collapse text-xs sm:text-sm">
-          <thead id="column-report-thead" class="bg-slate-100 text-slate-700 font-black uppercase text-[11px] tracking-wider sticky top-0 z-30 shadow-sm"></thead>
+      <div class="flex-1 overflow-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead id="column-report-thead" class="sticky top-0 z-30 border-b-2 border-slate-300 text-slate-700 font-black uppercase"></thead>
           <tbody id="column-report-tbody" class="divide-y divide-slate-200"></tbody>
-          <tfoot id="column-report-tfoot" class="bg-indigo-50 text-indigo-950 font-black text-xs sticky bottom-0 z-30 border-t-2 border-indigo-300"></tfoot>
+          <tfoot id="column-report-tfoot" class="sticky bottom-0 z-30 border-t-2 border-indigo-300 font-black"></tfoot>
         </table>
       </div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL PENGATURAN AI & SINKRONISASI CLOUD (z-50)                       -->
+  <!-- MODAL UBAH PIN HALAMAN PROKTOR / SUPER ADMIN (z-65)                   -->
   <!-- ===================================================================== -->
-  <div id="cloud-settings-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-[28px] max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative animate-pop my-auto">
-      <div class="flex items-center justify-between mb-5 gap-2">
-        <h3 class="text-lg sm:text-2xl font-black text-slate-900 tracking-tight">
-          Pengaturan AI &amp; Sinkronisasi Cloud
-        </h3>
-        <button type="button" id="btn-close-cloud-settings" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center shrink-0 transition-colors">
+  <div id="change-proctor-pin-modal" class="hidden fixed inset-0 z-[65] bg-slate-900/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl border-2 border-emerald-200 animate-pop my-auto">
+      <div class="p-5 sm:p-6 bg-gradient-to-r from-emerald-700 via-teal-700 to-slate-900 text-white flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+            <span data-icon-wrap><i data-lucide="key-round" class="w-6 h-6 text-amber-300"></i></span>
+          </div>
+          <div class="min-w-0">
+            <span class="inline-block px-2 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[10px] font-black uppercase tracking-wider">Keamanan Proktor</span>
+            <h4 class="font-black text-base sm:text-lg truncate mt-0.5">Ubah PIN Halaman Proktor</h4>
+          </div>
+        </div>
+        <button type="button" id="btn-close-change-proctor-pin" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white shrink-0 transition-colors">
           <span data-icon-wrap><i data-lucide="x" class="w-5 h-5"></i></span>
         </button>
       </div>
 
-      <form id="cloud-settings-form" class="space-y-4">
-        <div>
-          <label for="modal-groq-apikey" class="block text-xs sm:text-sm font-extrabold text-slate-700 mb-1.5">
-            Groq API Key (Opsional - Llama 3.3 70B)
-          </label>
-          <input
-            type="text"
-            id="modal-groq-apikey"
-            placeholder="gsk_..."
-            class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none font-mono text-sm text-slate-800 placeholder:text-slate-400 transition-all"
-          />
-          <p class="text-xs text-slate-500 mt-1">
-            Kosongkan untuk menggunakan template cerdas TKA SD HOTS bawaan.
-          </p>
+      <form id="change-proctor-pin-form" class="p-5 sm:p-6 space-y-4">
+        <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 leading-relaxed">
+          <strong>PIN Proktor / Super Admin</strong> digunakan untuk membuka akses penuh ke Dashboard Proktor &amp; seluruh kelas. Pastikan Anda mencatat PIN baru dengan aman.
         </div>
 
         <div>
-          <label for="modal-firebase-json" class="block text-xs sm:text-sm font-extrabold text-slate-700 mb-1.5">
-            Konfigurasi Firebase JSON (Opsional)
-          </label>
-          <textarea
-            id="modal-firebase-json"
-            rows="4"
-            placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'
-            class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none font-mono text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 transition-all"
-          ></textarea>
-          <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-            Tempel objek JSON Firebase dari Firebase Console untuk sinkronisasi real-time lintas perangkat siswa &amp; guru.
-          </p>
+          <label for="proctor-pin-current-input" class="block text-xs font-extrabold text-slate-700 mb-1.5">PIN Proktor Saat Ini</label>
+          <div class="relative">
+            <input type="password" id="proctor-pin-current-input" required placeholder="Masukkan PIN Proktor lama..." class="w-full px-4 py-2.5 pr-11 rounded-xl border-2 border-slate-200 focus:border-emerald-500 outline-none text-sm font-black tracking-widest text-slate-800" />
+            <button type="button" data-toggle-pin-vis="proctor-pin-current-input" title="Tampilkan / Sembunyikan PIN" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1">
+              <span data-icon-wrap><i data-lucide="eye" class="w-4 h-4"></i></span>
+            </button>
+          </div>
         </div>
 
-        <div class="pt-2">
-          <button
-            type="submit"
-            id="btn-submit-cloud-settings"
-            class="w-full py-3.5 px-6 rounded-2xl bg-[#4338ca] hover:bg-[#3730a3] active:scale-[0.99] text-white font-extrabold text-base shadow-lg shadow-indigo-200 transition-all flex items-center justify-center gap-2"
-          >
-            <span>Simpan Pengaturan</span>
+        <div>
+          <label for="proctor-pin-new-input" class="block text-xs font-extrabold text-slate-700 mb-1.5">PIN Proktor Baru (Minimal 4 Karakter)</label>
+          <div class="relative">
+            <input type="password" id="proctor-pin-new-input" required minlength="4" placeholder="Ketik PIN Proktor baru..." class="w-full px-4 py-2.5 pr-11 rounded-xl border-2 border-emerald-300 bg-emerald-50/40 focus:border-emerald-600 outline-none text-sm font-black tracking-widest text-emerald-950" />
+            <button type="button" data-toggle-pin-vis="proctor-pin-new-input" title="Tampilkan / Sembunyikan PIN" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1">
+              <span data-icon-wrap><i data-lucide="eye" class="w-4 h-4"></i></span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label for="proctor-pin-confirm-input" class="block text-xs font-extrabold text-slate-700 mb-1.5">Konfirmasi PIN Proktor Baru</label>
+          <div class="relative">
+            <input type="password" id="proctor-pin-confirm-input" required minlength="4" placeholder="Ulangi PIN Proktor baru..." class="w-full px-4 py-2.5 pr-11 rounded-xl border-2 border-slate-200 focus:border-emerald-500 outline-none text-sm font-black tracking-widest text-slate-800" />
+            <button type="button" data-toggle-pin-vis="proctor-pin-confirm-input" title="Tampilkan / Sembunyikan PIN" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1">
+              <span data-icon-wrap><i data-lucide="eye" class="w-4 h-4"></i></span>
+            </button>
+          </div>
+        </div>
+
+        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer text-xs font-bold text-slate-700">
+          <input type="checkbox" id="proctor-pin-hide-hint-checkbox" class="accent-emerald-600 w-4 h-4 rounded shrink-0" />
+          <span>Sembunyikan petunjuk PIN Proktor di layar login demi keamanan</span>
+        </label>
+
+        <p id="change-proctor-pin-error" class="hidden text-xs font-extrabold text-rose-600 bg-rose-50 border border-rose-200 px-3 py-2 rounded-xl"></p>
+
+        <div class="grid grid-cols-2 gap-3 pt-2">
+          <button type="button" id="btn-cancel-change-proctor-pin" class="py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Batal</button>
+          <button type="submit" class="py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-105 text-white font-black text-sm shadow-md flex items-center justify-center gap-1.5">
+            <span data-icon-wrap><i data-lucide="check-circle-2" class="w-4 h-4"></i></span>
+            <span>Simpan PIN Baru</span>
           </button>
         </div>
       </form>
@@ -261,19 +292,22 @@
           Privasi Akses Terisolasi Per Kelas
         </span>
         <h3 id="pin-modal-title" class="text-lg sm:text-xl font-black tracking-tight">Masuk ke Panel Guru / Proktor</h3>
-        <p class="text-xs text-slate-300 mt-1">Masukkan PIN Kelas Anda atau PIN Super Admin</p>
+        <p id="pin-modal-subtitle" class="text-xs text-slate-300 mt-1">Masukkan PIN Kelas Anda atau PIN Proktor / Super Admin</p>
       </div>
 
       <form id="pin-form" class="p-5 sm:p-6 space-y-4">
         <div>
-          <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">PIN Keamanan Kelas / Super Admin</label>
+          <label id="pin-input-label" class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">PIN Keamanan Kelas / Proktor</label>
           <div class="relative">
             <span data-icon-wrap class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
               <i data-lucide="key-round" class="w-5 h-5"></i>
             </span>
-            <input type="password" id="pin-input" placeholder="Masukkan PIN..." class="w-full pl-12 pr-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 outline-none text-lg font-black tracking-widest text-slate-800" />
+            <input type="password" id="pin-input" placeholder="Masukkan PIN..." class="w-full pl-12 pr-11 py-3 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 outline-none text-lg font-black tracking-widest text-slate-800" />
+            <button type="button" data-toggle-pin-vis="pin-input" title="Tampilkan / Sembunyikan PIN" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1">
+              <span data-icon-wrap><i data-lucide="eye" class="w-4 h-4"></i></span>
+            </button>
           </div>
-          <p id="pin-error" class="hidden text-xs font-bold text-rose-600 mt-2">PIN tidak cocok dengan kelas mana pun maupun Super Admin!</p>
+          <p id="pin-error" class="hidden text-xs font-bold text-rose-600 mt-2">PIN tidak cocok dengan kelas mana pun maupun Proktor!</p>
 
           <!-- Daftar Hint PIN Kelas untuk Demo/Kemudahan Sekolah -->
           <div id="pin-hints-box" class="mt-3 p-3 rounded-2xl bg-amber-50 border border-amber-200/90 space-y-2 text-xs">
@@ -1238,6 +1272,10 @@
             <span data-icon-wrap><i data-lucide="table-properties" class="w-4 h-4 text-amber-300"></i></span>
             <span>Laporan Nilai Per Kolom</span>
           </button>
+          <button type="button" id="btn-proctor-change-pin" class="flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-extrabold text-xs sm:text-sm transition-all">
+            <span data-icon-wrap><i data-lucide="key-round" class="w-4 h-4 text-amber-700"></i></span>
+            <span>Ubah PIN Proktor</span>
+          </button>
           <button type="button" id="btn-proctor-lock" class="flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-extrabold text-xs sm:text-sm">
             <span data-icon-wrap><i data-lucide="lock" class="w-4 h-4"></i></span>
             <span>Kunci Halaman</span>
@@ -1384,6 +1422,7 @@
 
     const DEFAULT_APP_DATA = {
       adminPin: '123456',
+      hideAdminPinHint: false,
       activeTeacherId: 'guru-1',
       teachers: [
         {
@@ -1536,6 +1575,7 @@
         ? raw
         : JSON.parse(JSON.stringify(DEFAULT_APP_DATA));
       if (!data.adminPin) data.adminPin = '123456';
+      if (typeof data.hideAdminPinHint !== 'boolean') data.hideAdminPinHint = false;
       data.teachers.forEach((t, idx) => {
         if (!t.teacherPin) {
           t.teacherPin = idx === 0 ? '555555' : idx === 1 ? '666666' : String(111111 * (idx + 1)).slice(0, 6);
@@ -2693,28 +2733,81 @@ Ketentuan Level Kognitif: ${cogInstruction}`;
 
     function openPinGate(targetRole) {
       pendingAdminTarget = targetRole;
-      document.getElementById('pin-modal-title').textContent = `Masuk ke ${targetRole === 'teacher' ? 'Panel Guru Kelas' : 'Dashboard Proktor'}`;
-      document.getElementById('pin-input').value = '';
+      const isProctorTarget = targetRole === 'proctor';
+      document.getElementById('pin-modal-title').textContent = isProctorTarget
+        ? 'Masuk ke Dashboard Proktor'
+        : 'Masuk ke Panel Guru Kelas';
+      document.getElementById('pin-modal-subtitle').textContent = isProctorTarget
+        ? 'Masukkan PIN Proktor / Super Admin atau PIN Kelas Anda'
+        : 'Masukkan PIN Kelas Anda atau PIN Proktor / Super Admin';
+      document.getElementById('pin-input-label').textContent = isProctorTarget
+        ? 'PIN Keamanan Proktor / Kelas'
+        : 'PIN Keamanan Kelas / Proktor';
+
+      const pinInputEl = document.getElementById('pin-input');
+      pinInputEl.type = 'password';
+      pinInputEl.value = '';
       document.getElementById('pin-error').classList.add('hidden');
 
-      // Render tombol akses cepat PIN per kelas dan Super Admin
+      // Render tombol akses cepat PIN per kelas dan Proktor / Super Admin
       const quickBox = document.getElementById('pin-quick-buttons');
-      if (quickBox) {
+      const hintsContainer = document.getElementById('pin-hints-box');
+      if (quickBox && hintsContainer) {
         const classBtns = appData.teachers.map((t) => `
           <button type="button" data-quick-pin="${escapeHtml(t.teacherPin)}" class="px-2.5 py-1 rounded-xl bg-white hover:bg-amber-200 border border-amber-300 text-amber-950 font-extrabold text-[11px] transition-colors">
             ${escapeHtml(getTeacherRoomDisplayName(t))} (${escapeHtml(t.teacherPin)})
           </button>
         `).join('');
-        const superBtn = `
-          <button type="button" data-quick-pin="${escapeHtml(appData.adminPin || '123456')}" class="px-2.5 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-[11px] transition-colors">
-            Super Admin (${escapeHtml(appData.adminPin || '123456')})
-          </button>
-        `;
+
+        const currentAdminPin = String(appData.adminPin || '123456');
+        const isDefaultPin = currentAdminPin === '123456';
+        const showProctorHint = !appData.hideAdminPinHint && isDefaultPin;
+
+        const superBtn = showProctorHint
+          ? `
+            <button type="button" data-quick-pin="${escapeHtml(currentAdminPin)}" class="px-2.5 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-[11px] transition-colors">
+              Proktor / Super Admin (${escapeHtml(currentAdminPin)})
+            </button>
+          `
+          : `
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900 font-extrabold text-[11px]">
+              <i data-lucide="shield-check" class="w-3 h-3"></i>
+              <span>PIN Proktor Kustom Aktif</span>
+            </span>
+          `;
+
         quickBox.innerHTML = classBtns + superBtn;
       }
 
       document.getElementById('pin-modal').classList.remove('hidden');
       safeRenderIcons();
+    }
+
+    function openChangeProctorPinModal() {
+      const modal = document.getElementById('change-proctor-pin-modal');
+      const curInput = document.getElementById('proctor-pin-current-input');
+      const newInput = document.getElementById('proctor-pin-new-input');
+      const confInput = document.getElementById('proctor-pin-confirm-input');
+      const hideChk = document.getElementById('proctor-pin-hide-hint-checkbox');
+      const errEl = document.getElementById('change-proctor-pin-error');
+
+      curInput.type = 'password';
+      newInput.type = 'password';
+      confInput.type = 'password';
+      curInput.value = '';
+      newInput.value = '';
+      confInput.value = '';
+      hideChk.checked = Boolean(appData.hideAdminPinHint) || String(appData.adminPin || '123456') !== '123456';
+      errEl.classList.add('hidden');
+      errEl.textContent = '';
+
+      modal.classList.remove('hidden');
+      safeRenderIcons();
+      setTimeout(() => curInput.focus(), 50);
+    }
+
+    function closeChangeProctorPinModal() {
+      document.getElementById('change-proctor-pin-modal').classList.add('hidden');
     }
 
     function lockAdminPages() {
@@ -3664,201 +3757,213 @@ Ketentuan Level Kognitif: ${cogInstruction}`;
     // =========================================================================
     // 6. PANEL GURU & DASHBOARD PROKTOR RENDERERS
     // =========================================================================
-    function renderTeacherPanel() {
-      const teacher = getActiveTeacher();
-      const accessible = getAccessibleTeachers();
-      const isSuperAdmin = authSession.role === 'super_admin';
-
-      const selector = document.getElementById('teacher-class-selector');
-      selector.innerHTML = accessible.map((t) => `<option value="${t.id}" ${t.id === teacher.id ? 'selected' : ''}>${escapeHtml(getTeacherRoomDisplayName(t))} — ${escapeHtml(t.teacherName)} (${t.questions.length} Soal)</option>`).join('');
-      selector.disabled = !isSuperAdmin && accessible.length <= 1;
-
-      // Sesuaikan kontrol Super Admin vs Wali Kelas Terisolasi
-      document.getElementById('teacher-privacy-locked-note').classList.toggle('hidden', isSuperAdmin);
-      document.getElementById('super-admin-class-controls').classList.toggle('hidden', !isSuperAdmin);
-      document.getElementById('super-admin-pin-row').classList.toggle('hidden', !isSuperAdmin);
-
-      const classSessions = sessionsData.filter((s) => s.teacherId === teacher.id || s.className === teacher.className);
-      const activeList = classSessions.filter((s) => s.status === 'active' || s.status === 'locked');
-      const finishedList = classSessions.filter((s) => s.status === 'finished');
-      const scoredList = finishedList.filter((s) => s.score !== null && s.score !== undefined);
-      const avgScore = scoredList.length > 0
-        ? Math.round(scoredList.reduce((acc, s) => acc + Number(s.score || 0), 0) / scoredList.length)
-        : null;
-
-      document.getElementById('teacher-live-title').textContent = `Monitoring Peserta Real-Time • ${getTeacherRoomDisplayName(teacher)}`;
-      document.getElementById('teacher-stat-total').textContent = classSessions.length;
-      document.getElementById('teacher-stat-active').textContent = activeList.length;
-      document.getElementById('teacher-stat-finished').textContent = finishedList.length;
-      document.getElementById('teacher-stat-avg').textContent = avgScore !== null ? avgScore : '-';
-
-      const toggleBtn = document.getElementById('btn-teacher-toggle-students');
-      const drawerEl = document.getElementById('teacher-students-drawer');
-      if (toggleBtn && drawerEl) {
-        toggleBtn.textContent = isTeacherStudentsExpanded
-          ? 'Sembunyikan Daftar'
-          : `Lihat Daftar Peserta (${classSessions.length})`;
-        drawerEl.classList.toggle('hidden', !isTeacherStudentsExpanded);
-
-        if (isTeacherStudentsExpanded) {
-          const tbody = document.getElementById('teacher-students-tbody');
-          if (classSessions.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="4" class="py-5 text-center text-slate-400 font-bold">Belum ada peserta ${escapeHtml(teacher.className)} yang masuk ujian.</td></tr>`;
-          } else {
-            tbody.innerHTML = classSessions.map((s) => `
-              <tr>
-                <td class="py-2.5 px-3 font-extrabold text-slate-800">${escapeHtml(s.name)} <span class="text-slate-400 font-bold">(Absen ${escapeHtml(s.absen)})</span></td>
-                <td class="py-2.5 px-3 font-bold text-slate-600">${s.answeredCount ?? 0}/${s.totalQuestions ?? teacher.questions.length} Soal</td>
-                <td class="py-2.5 px-3">
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold uppercase ${
-                    s.status === 'finished'
-                      ? 'bg-emerald-100 text-emerald-800'
-                      : s.status === 'locked'
-                      ? 'bg-rose-100 text-rose-800'
-                      : 'bg-amber-100 text-amber-800'
-                  }">${s.status === 'finished' ? 'Selesai' : s.status === 'locked' ? 'Terkunci' : 'Mengerjakan'}</span>
-                </td>
-                <td class="py-2.5 px-3 text-right font-black ${s.status === 'finished' ? 'text-emerald-700' : 'text-sky-700'}">
-                  ${s.status === 'finished' ? `Nilai: ${s.score}` : formatTime(s.remainingSeconds)}
-                </td>
-              </tr>
-            `).join('');
-          }
-        }
-      }
-      document.getElementById('cfg-room-name').value = getTeacherRoomDisplayName(teacher);
-      document.getElementById('cfg-teacher-name').value = teacher.teacherName;
-      document.getElementById('cfg-class-name').value = teacher.className;
-      document.getElementById('cfg-exam-title').value = teacher.examTitle;
-      document.getElementById('cfg-exam-duration').value = teacher.durationMinutes;
-      document.getElementById('cfg-teacher-pin').value = teacher.teacherPin || '555555';
-      document.getElementById('cfg-exam-token').value = teacher.token;
-      document.getElementById('cfg-token-mode').value = teacher.tokenMode || 'dynamic';
-      document.getElementById('cfg-token-interval').value = String(teacher.tokenIntervalMinutes || 5);
-      document.getElementById('cfg-admin-pin').value = appData.adminPin || '123456';
-
-      const totalQ = teacher.questions.length;
-      document.getElementById('bank-soal-title').textContent = `Bank Soal ${getTeacherRoomDisplayName(teacher)} (${totalQ} / 100 Soal)`;
-      document.getElementById('capacity-label').textContent = `${totalQ} / 100 Soal`;
-      document.getElementById('capacity-bar').style.width = `${Math.min(100, totalQ)}%`;
-
-      const lotsCount = teacher.questions.filter((q) => (q.cognitiveLevel || 'HOTS') === 'LOTS').length;
-      const motsCount = teacher.questions.filter((q) => (q.cognitiveLevel || 'HOTS') === 'MOTS').length;
-      const hotsCount = teacher.questions.filter((q) => (q.cognitiveLevel || 'HOTS') === 'HOTS').length;
-      document.getElementById('cognitive-summary-badges').innerHTML = `
-        <span class="px-2 py-0.5 rounded-md bg-fuchsia-100 text-fuchsia-900">HOTS: ${hotsCount}</span>
-        <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">MOTS: ${motsCount}</span>
-        <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">LOTS: ${lotsCount}</span>
-      `;
-
-      const listEl = document.getElementById('teacher-questions-list');
-      const filtered = teacher.questions
-        .map((q, originalIdx) => ({ q, originalIdx }))
-        .filter(({ q }) => {
-          const matchSearch = !bankSearchQuery || q.question.toLowerCase().includes(bankSearchQuery.toLowerCase());
-          const matchType = bankTypeFilter === 'all' || q.type === bankTypeFilter;
-          const matchCog = bankCognitiveFilter === 'all' || (q.cognitiveLevel || 'HOTS') === bankCognitiveFilter;
-          return matchSearch && matchType && matchCog;
-        });
-
-      if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="text-center py-10 text-slate-400 text-sm font-bold">Belum ada soal yang sesuai filter.</div>`;
-      } else {
-        listEl.innerHTML = filtered.map(({ q, originalIdx }) => {
-          const typeMeta = TYPE_LABELS[q.type] || TYPE_LABELS.mcq;
-          const cogMeta = COGNITIVE_LABELS[(q.cognitiveLevel || 'HOTS').toUpperCase()] || COGNITIVE_LABELS.HOTS;
-          return `<div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white transition-all min-w-0">
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-1.5 min-w-0">
-                <span class="w-6 h-6 rounded-lg bg-sky-600 text-white font-black text-xs flex items-center justify-center shrink-0">${originalIdx + 1}</span>
-                <span class="px-2 py-0.5 rounded-lg border text-[11px] font-extrabold ${typeMeta.badge}">${typeMeta.label}</span>
-                <span class="px-2 py-0.5 rounded-lg border text-[11px] font-extrabold ${cogMeta.badge}">${cogMeta.label}</span>
-              </div>
-              <button type="button" data-delete-q="${q.id}" title="Hapus Soal" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors shrink-0">
-                <span data-icon-wrap><i data-lucide="trash-2" class="w-4 h-4"></i></span>
-              </button>
-            </div>
-            <p class="font-extrabold text-sm text-slate-800 mt-2 whitespace-pre-line break-words">${escapeHtml(q.question)}</p>
-          </div>`;
-        }).join('');
-      }
-      updateDynamicTokenTickers();
-      safeRenderIcons();
+    function formatHeartbeatAgo(ts) {
+      if (!ts) return 'baru saja';
+      const diffSec = Math.max(0, Math.floor((Date.now() - Number(ts)) / 1000));
+      if (diffSec < 10) return 'baru saja';
+      if (diffSec < 60) return `${diffSec} dtk lalu`;
+      return `${Math.floor(diffSec / 60)} mnt lalu`;
     }
 
     function openPreviewModal() {
       const teacher = getActiveTeacher();
-      const modal = document.getElementById('preview-modal');
-      const subtitle = document.getElementById('preview-subtitle');
-      const content = document.getElementById('preview-content');
+      const questions = teacher.questions || [];
+      document.getElementById('preview-subtitle').textContent = `${getTeacherRoomDisplayName(teacher)} • ${teacher.examTitle} (${questions.length} Soal)`;
+      const container = document.getElementById('preview-content');
 
-      subtitle.textContent = `${teacher.className} • ${teacher.examTitle} (${teacher.questions.length} Soal • ${teacher.durationMinutes} Menit)`;
-
-      if (!teacher.questions || teacher.questions.length === 0) {
-        content.innerHTML = `<div class="text-center py-12 text-slate-400 font-bold text-sm">Belum ada soal di paket kelas ini.</div>`;
+      if (questions.length === 0) {
+        container.innerHTML = `<div class="text-center py-10 text-slate-400 font-bold text-sm">Belum ada soal di paket ujian kelas ini.</div>`;
       } else {
         const letters = ['A', 'B', 'C', 'D'];
-        content.innerHTML = teacher.questions.map((q, idx) => {
+        container.innerHTML = questions.map((q, idx) => {
           const typeMeta = TYPE_LABELS[q.type] || TYPE_LABELS.mcq;
-          const cogMeta = COGNITIVE_LABELS[(q.cognitiveLevel || 'HOTS').toUpperCase()] || COGNITIVE_LABELS.HOTS;
           let detailHtml = '';
-
-          if (q.type === 'mcq' && Array.isArray(q.options)) {
-            detailHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">` +
-              q.options.map((opt, oIdx) => `
-                <div class="px-3 py-2 rounded-xl text-xs font-bold border break-words ${oIdx === q.correctIndex ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-white border-slate-200 text-slate-600'}">
-                  <span class="font-black mr-1.5">${letters[oIdx]}.</span>${escapeHtml(opt)}
-                </div>
-              `).join('') + `</div>`;
+          if (q.type === 'mcq') {
+            detailHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">${(q.options || []).map((opt, i) => `
+              <div class="px-3 py-2 rounded-xl border text-xs font-bold ${i === q.correctIndex ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-slate-50 border-slate-200 text-slate-700'}">
+                <strong>${letters[i]}.</strong> ${escapeHtml(opt)}
+              </div>
+            `).join('')}</div>`;
           } else if (q.type === 'tf') {
-            detailHtml = `<p class="mt-2.5 text-xs font-extrabold text-emerald-700">Kunci Jawaban: ${q.correctBool ? 'BENAR' : 'SALAH'}</p>`;
+            detailHtml = `<p class="text-xs font-extrabold text-emerald-700 mt-2">Kunci Jawaban: ${q.correctBool ? 'BENAR' : 'SALAH'}</p>`;
           } else if (q.type === 'short') {
-            detailHtml = `<p class="mt-2.5 text-xs font-extrabold text-emerald-700">Kunci Jawaban: ${escapeHtml(q.correctText)}</p>`;
-          } else if (q.type === 'match' && Array.isArray(q.pairs)) {
-            detailHtml = `<div class="mt-3 space-y-1.5">` +
-              q.pairs.map((p) => `
-                <div class="text-xs bg-white p-2.5 rounded-xl border border-purple-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-                  <span class="font-bold text-slate-800 break-words">${escapeHtml(p.left)}</span>
-                  <span class="text-purple-600 font-black hidden sm:inline">→</span>
-                  <span class="font-extrabold text-emerald-700 break-words">${escapeHtml(p.right)}</span>
-                </div>
-              `).join('') + `</div>`;
+            detailHtml = `<p class="text-xs font-extrabold text-emerald-700 mt-2">Kunci Jawaban: ${escapeHtml(q.correctText)}</p>`;
+          } else if (q.type === 'match') {
+            detailHtml = `<div class="space-y-1.5 mt-2">${(q.pairs || []).map((p) => `
+              <div class="text-xs font-bold bg-purple-50/70 border border-purple-200 px-3 py-1.5 rounded-xl flex flex-wrap items-center gap-2">
+                <span class="text-slate-800">${escapeHtml(p.left)}</span>
+                <span class="text-purple-600 font-black">→</span>
+                <span class="text-emerald-800">${escapeHtml(p.right)}</span>
+              </div>
+            `).join('')}</div>`;
           }
 
           return `
-            <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-lg bg-sky-600 text-white font-black text-xs">Soal ${idx + 1}</span>
-                <span class="px-2 py-0.5 rounded-lg border text-[11px] font-extrabold ${typeMeta.badge}">${typeMeta.label}</span>
-                <span class="px-2 py-0.5 rounded-lg border text-[11px] font-extrabold ${cogMeta.badge}">${cogMeta.label}</span>
+            <div class="p-4 rounded-2xl border border-slate-200 bg-white space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-sky-600 text-white text-xs font-black">No. ${idx + 1}</span>
+                <span class="px-2.5 py-0.5 rounded-lg border text-[11px] font-extrabold ${typeMeta.badge}">${typeMeta.label}</span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-fuchsia-100 text-fuchsia-900 text-[11px] font-extrabold">${escapeHtml(q.cognitiveLevel || 'HOTS')}</span>
               </div>
-              <p class="font-extrabold text-sm text-slate-800 whitespace-pre-line break-words">${escapeHtml(q.question)}</p>
+              <p class="text-sm font-extrabold text-slate-800 whitespace-pre-line break-words">${escapeHtml(q.question)}</p>
               ${detailHtml}
-              ${q.explanation ? `<p class="text-xs text-slate-600 bg-white p-2.5 rounded-xl border border-slate-200 mt-2 break-words"><strong>Pembahasan:</strong> ${escapeHtml(q.explanation)}</p>` : ''}
+              ${q.explanation ? `<p class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-200/80"><strong>Pembahasan:</strong> ${escapeHtml(q.explanation)}</p>` : ''}
             </div>
           `;
         }).join('');
       }
 
-      modal.classList.remove('hidden');
+      document.getElementById('preview-modal').classList.remove('hidden');
       safeRenderIcons();
     }
 
-    function formatHeartbeatAgo(updatedAt) {
-      if (!updatedAt) return 'Aktif';
-      const diffSec = Math.max(0, Math.floor((Date.now() - Number(updatedAt)) / 1000));
-      if (diffSec <= 4) return 'Baru saja';
-      if (diffSec < 60) return `${diffSec} dtk lalu`;
-      const diffMin = Math.floor(diffSec / 60);
-      return `${diffMin} mnt lalu`;
+    function renderTeacherPanel() {
+      const teacher = getActiveTeacher();
+      const accessible = getAccessibleTeachers();
+      const isSuperAdmin = authSession.role === 'super_admin';
+
+      const selectorEl = document.getElementById('teacher-class-selector');
+      selectorEl.innerHTML = accessible.map((t) =>
+        `<option value="${t.id}" ${t.id === teacher.id ? 'selected' : ''}>${escapeHtml(getTeacherRoomDisplayName(t))} — ${escapeHtml(t.teacherName)} (${t.questions.length} Soal)</option>`
+      ).join('');
+      selectorEl.disabled = accessible.length <= 1;
+
+      document.getElementById('teacher-privacy-locked-note').classList.toggle('hidden', isSuperAdmin);
+      document.getElementById('super-admin-class-controls').classList.toggle('hidden', !isSuperAdmin);
+      document.getElementById('super-admin-pin-row').classList.toggle('hidden', !isSuperAdmin);
+
+      // Isi form pengaturan ruang kelas aktif
+      document.getElementById('cfg-room-name').value = getTeacherRoomDisplayName(teacher);
+      document.getElementById('cfg-teacher-name').value = teacher.teacherName || '';
+      document.getElementById('cfg-class-name').value = teacher.className || '';
+      document.getElementById('cfg-exam-title').value = teacher.examTitle || '';
+      document.getElementById('cfg-exam-duration').value = teacher.durationMinutes || 20;
+      document.getElementById('cfg-teacher-pin').value = teacher.teacherPin || '';
+      document.getElementById('cfg-token-mode').value = teacher.tokenMode || 'dynamic';
+      document.getElementById('cfg-token-interval').value = String(teacher.tokenIntervalMinutes || 5);
+      document.getElementById('cfg-exam-token').value = teacher.token || '';
+      if (isSuperAdmin) {
+        document.getElementById('cfg-admin-pin').value = appData.adminPin || '123456';
+      }
+
+      // Ringkasan monitoring peserta kelas di Panel Guru
+      const classSessions = sessionsData.filter(
+        (s) => s.teacherId === teacher.id || s.className === teacher.className
+      );
+      const activeList = classSessions.filter((s) => (s.status || 'active') === 'active');
+      const finishedList = classSessions.filter((s) => s.status === 'finished');
+      const scoredList = finishedList.filter((s) => s.score !== null && s.score !== undefined);
+      const avgScore = scoredList.length > 0
+        ? Math.round(scoredList.reduce((acc, s) => acc + Number(s.score), 0) / scoredList.length)
+        : '-';
+
+      document.getElementById('teacher-live-title').textContent = `Monitoring Peserta Real-Time • ${teacher.className}`;
+      document.getElementById('teacher-stat-total').textContent = classSessions.length;
+      document.getElementById('teacher-stat-active').textContent = activeList.length;
+      document.getElementById('teacher-stat-finished').textContent = finishedList.length;
+      document.getElementById('teacher-stat-avg').textContent = avgScore;
+
+      const toggleBtn = document.getElementById('btn-teacher-toggle-students');
+      toggleBtn.textContent = isTeacherStudentsExpanded
+        ? `Sembunyikan Peserta (${classSessions.length})`
+        : `Lihat Daftar Peserta (${classSessions.length})`;
+
+      const drawerEl = document.getElementById('teacher-students-drawer');
+      drawerEl.classList.toggle('hidden', !isTeacherStudentsExpanded);
+      if (isTeacherStudentsExpanded) {
+        const tBody = document.getElementById('teacher-students-tbody');
+        if (classSessions.length === 0) {
+          tBody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-slate-400 font-bold">Belum ada siswa yang masuk ke ${escapeHtml(teacher.className)}.</td></tr>`;
+        } else {
+          tBody.innerHTML = classSessions.map((s) => {
+            const st = s.status || 'active';
+            const badgeCls = st === 'finished'
+              ? 'bg-emerald-100 text-emerald-800'
+              : st === 'locked'
+              ? 'bg-rose-100 text-rose-800'
+              : 'bg-amber-100 text-amber-900';
+            const label = st === 'finished' ? 'Selesai' : st === 'locked' ? 'Terkunci' : 'Mengerjakan';
+            return `
+              <tr>
+                <td class="py-2 px-3 font-extrabold text-slate-800">${escapeHtml(s.name)} <span class="text-slate-400 font-bold">(Absen ${escapeHtml(s.absen || '-')})</span></td>
+                <td class="py-2 px-3 font-bold text-slate-600">${s.answeredCount ?? 0}/${s.totalQuestions ?? teacher.questions.length} Soal</td>
+                <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${badgeCls}">${label}</span></td>
+                <td class="py-2 px-3 text-right font-black text-slate-800">${st === 'finished' ? `Nilai: ${s.score}` : formatTime(s.remainingSeconds)}</td>
+              </tr>
+            `;
+          }).join('');
+        }
+      }
+
+      // Render Bank Soal Kelas
+      const allQuestions = teacher.questions || [];
+      const totalQ = allQuestions.length;
+      document.getElementById('bank-soal-title').textContent = `Bank Soal ${teacher.className} (${totalQ} / 100 Soal)`;
+      document.getElementById('capacity-label').textContent = `${totalQ} / 100 Soal`;
+      document.getElementById('capacity-bar').style.width = `${Math.min(100, totalQ)}%`;
+
+      const hotsCount = allQuestions.filter((q) => (q.cognitiveLevel || 'HOTS') === 'HOTS').length;
+      const motsCount = allQuestions.filter((q) => q.cognitiveLevel === 'MOTS').length;
+      const lotsCount = allQuestions.filter((q) => q.cognitiveLevel === 'LOTS').length;
+      document.getElementById('cognitive-summary-badges').innerHTML = `
+        <span class="px-2 py-0.5 rounded-md bg-fuchsia-100 text-fuchsia-900 font-extrabold">HOTS: ${hotsCount}</span>
+        <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 font-extrabold">MOTS: ${motsCount}</span>
+        <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 font-extrabold">LOTS: ${lotsCount}</span>
+      `;
+
+      const qQuery = bankSearchQuery.trim().toLowerCase();
+      const filteredQuestions = allQuestions.filter((q) => {
+        if (bankTypeFilter !== 'all' && q.type !== bankTypeFilter) return false;
+        if (bankCognitiveFilter !== 'all' && (q.cognitiveLevel || 'HOTS') !== bankCognitiveFilter) return false;
+        if (qQuery && !String(q.question || '').toLowerCase().includes(qQuery)) return false;
+        return true;
+      });
+
+      const listContainer = document.getElementById('teacher-questions-list');
+      if (filteredQuestions.length === 0) {
+        listContainer.innerHTML = `<div class="text-center py-12 text-slate-400 font-bold text-sm bg-slate-50 rounded-2xl border border-dashed border-slate-200">Tidak ada soal yang sesuai filter saat ini.</div>`;
+      } else {
+        const letters = ['A', 'B', 'C', 'D'];
+        listContainer.innerHTML = filteredQuestions.map((q) => {
+          const originalIndex = allQuestions.findIndex((item) => item.id === q.id);
+          const typeMeta = TYPE_LABELS[q.type] || TYPE_LABELS.mcq;
+          let keyInfo = '';
+          if (q.type === 'mcq') keyInfo = `Kunci: ${letters[q.correctIndex]}. ${escapeHtml((q.options || [])[q.correctIndex] || '')}`;
+          else if (q.type === 'tf') keyInfo = `Kunci: ${q.correctBool ? 'BENAR' : 'SALAH'}`;
+          else if (q.type === 'short') keyInfo = `Kunci: ${escapeHtml(q.correctText)}`;
+          else if (q.type === 'match') keyInfo = `${(q.pairs || []).length} Pasangan Konsep`;
+
+          return `
+            <div class="p-4 rounded-2xl border border-slate-200 hover:border-sky-300 bg-slate-50/50 transition-all space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-sky-600 text-white text-xs font-black">#${originalIndex + 1}</span>
+                  <span class="px-2.5 py-0.5 rounded-lg border text-[11px] font-extrabold ${typeMeta.badge}">${typeMeta.label}</span>
+                  <span class="px-2.5 py-0.5 rounded-lg bg-fuchsia-100 text-fuchsia-900 text-[11px] font-extrabold">${escapeHtml(q.cognitiveLevel || 'HOTS')}</span>
+                </div>
+                <button type="button" data-delete-q="${escapeHtml(q.id)}" title="Hapus Soal" class="p-1.5 rounded-xl bg-white hover:bg-rose-100 text-slate-400 hover:text-rose-600 border border-slate-200 shrink-0 transition-colors">
+                  <span data-icon-wrap><i data-lucide="trash-2" class="w-4 h-4"></i></span>
+                </button>
+              </div>
+              <p class="text-xs sm:text-sm font-extrabold text-slate-800 whitespace-pre-line break-words">${escapeHtml(q.question)}</p>
+              <p class="text-xs font-bold text-emerald-700 break-words">${keyInfo}</p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      updateDynamicTokenTickers();
+      safeRenderIcons();
     }
 
     function renderProctorDashboard() {
-      const latestStored = readSafeStorage(LOCAL_KEYS.FALLBACK_SESSIONS, []);
-      if (latestStored.length > 0) mergeSessionsByFreshness(latestStored);
-
       const accessible = getAccessibleTeachers();
       const isSuperAdmin = authSession.role === 'super_admin';
+
+      const changePinBtn = document.getElementById('btn-proctor-change-pin');
+      if (changePinBtn) {
+        changePinBtn.classList.toggle('hidden', !isSuperAdmin);
+      }
 
       const classFilterEl = document.getElementById('proctor-class-filter');
       if (!isSuperAdmin && authSession.allowedTeacherId) {
@@ -4080,6 +4185,79 @@ Ketentuan Level Kognitif: ${cogInstruction}`;
       document.getElementById('nav-lock-admin-btn').onclick = lockAdminPages;
       document.getElementById('btn-proctor-lock').onclick = lockAdminPages;
 
+      // Toggle Tampilkan / Sembunyikan PIN pada input password
+      document.addEventListener('click', (e) => {
+        const toggleBtn = e.target.closest('[data-toggle-pin-vis]');
+        if (!toggleBtn) return;
+        const targetId = toggleBtn.getAttribute('data-toggle-pin-vis');
+        const inputEl = document.getElementById(targetId);
+        if (!inputEl) return;
+        const isPassword = inputEl.type === 'password';
+        inputEl.type = isPassword ? 'text' : 'password';
+        toggleBtn.innerHTML = isPassword
+          ? `<span data-icon-wrap><i data-lucide="eye-off" class="w-4 h-4 text-emerald-600"></i></span>`
+          : `<span data-icon-wrap><i data-lucide="eye" class="w-4 h-4"></i></span>`;
+        safeRenderIcons();
+      });
+
+      // Modal Ubah PIN Halaman Proktor / Super Admin
+      document.getElementById('btn-proctor-change-pin').onclick = () => {
+        if (authSession.role !== 'super_admin') {
+          showToast('Hanya Proktor Global / Super Admin yang dapat mengubah PIN Proktor.', 'warning');
+          return;
+        }
+        openChangeProctorPinModal();
+      };
+      document.getElementById('btn-close-change-proctor-pin').onclick = closeChangeProctorPinModal;
+      document.getElementById('btn-cancel-change-proctor-pin').onclick = closeChangeProctorPinModal;
+
+      document.getElementById('change-proctor-pin-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const currentEntered = document.getElementById('proctor-pin-current-input').value.trim();
+        const newPin = document.getElementById('proctor-pin-new-input').value.trim();
+        const confirmPin = document.getElementById('proctor-pin-confirm-input').value.trim();
+        const hideHint = document.getElementById('proctor-pin-hide-hint-checkbox').checked;
+        const errEl = document.getElementById('change-proctor-pin-error');
+
+        const activeAdminPin = String(appData.adminPin || '123456').trim();
+
+        const showFormErr = (msg) => {
+          errEl.textContent = msg;
+          errEl.classList.remove('hidden');
+        };
+
+        if (currentEntered !== activeAdminPin) {
+          showFormErr('PIN Proktor saat ini tidak sesuai!');
+          return;
+        }
+        if (newPin.length < 4) {
+          showFormErr('PIN Proktor baru minimal harus 4 karakter!');
+          return;
+        }
+        if (newPin !== confirmPin) {
+          showFormErr('Konfirmasi PIN Proktor baru tidak cocok!');
+          return;
+        }
+        const conflictTeacher = appData.teachers.find(
+          (t) => String(t.teacherPin || '').trim() === newPin
+        );
+        if (conflictTeacher) {
+          showFormErr(`PIN "${newPin}" sudah digunakan oleh ${conflictTeacher.className}! Pilih PIN unik lain.`);
+          return;
+        }
+
+        appData.adminPin = newPin;
+        appData.hideAdminPinHint = hideHint;
+        await saveAppData();
+        await addLog(
+          'Proktor / Super Admin',
+          'Memperbarui PIN keamanan akses halaman Proktor.',
+          'success'
+        );
+        closeChangeProctorPinModal();
+        showToast('PIN Halaman Proktor berhasil diperbarui & disinkronkan!', 'success');
+      };
+
       // Modal PIN Privasi Kelas & Super Admin
       document.getElementById('pin-quick-buttons').onclick = (e) => {
         const btn = e.target.closest('[data-quick-pin]');
@@ -4099,7 +4277,7 @@ Ketentuan Level Kognitif: ${cogInstruction}`;
           return;
         }
 
-        // 1. Cek apakah PIN cocok dengan Super Admin
+        // 1. Cek apakah PIN cocok dengan Proktor / Super Admin
         if (enteredPin === superPin) {
           authSession = {
             unlocked: true,
@@ -4107,7 +4285,7 @@ Ketentuan Level Kognitif: ${cogInstruction}`;
             allowedTeacherId: null
           };
           document.getElementById('pin-modal').classList.add('hidden');
-          showToast('Akses Super Admin dibuka! Anda dapat mengelola semua kelas.', 'success');
+          showToast('Akses Proktor / Super Admin dibuka! Anda dapat mengelola semua kelas.', 'success');
           switchView(pendingAdminTarget || 'teacher');
           return;
         }
