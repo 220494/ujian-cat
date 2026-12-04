@@ -140,7 +140,12 @@
 
           <button type="button" id="btn-report-export-csv" class="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-emerald-950 font-black text-xs sm:text-sm shadow-md transition-all">
             <span data-icon-wrap><i data-lucide="file-spreadsheet" class="w-4 h-4"></i></span>
-            <span>Ekspor CSV</span>
+            <span>Unduh CSV (Excel)</span>
+          </button>
+
+          <button type="button" id="btn-report-export-xls" class="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-amber-300 hover:bg-amber-200 text-amber-950 font-black text-xs sm:text-sm shadow-md transition-all">
+            <span data-icon-wrap><i data-lucide="table" class="w-4 h-4"></i></span>
+            <span>Unduh Excel (.xls)</span>
           </button>
 
           <button type="button" id="btn-close-column-report" class="p-2 rounded-2xl bg-white/15 hover:bg-white/25 text-white transition-colors" title="Tutup Laporan">
@@ -1243,7 +1248,11 @@
           </button>
           <button type="button" id="btn-export-csv" class="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs sm:text-sm shadow-md">
             <span data-icon-wrap><i data-lucide="download" class="w-4 h-4"></i></span>
-            <span>Ekspor CSV</span>
+            <span>Unduh CSV (Excel)</span>
+          </button>
+          <button type="button" id="btn-export-xls" class="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-black text-xs sm:text-sm shadow-md">
+            <span data-icon-wrap><i data-lucide="file-spreadsheet" class="w-4 h-4"></i></span>
+            <span>Unduh Excel (.xls)</span>
           </button>
         </div>
       </div>
@@ -3439,7 +3448,7 @@ Ketentuan Level Kognitif: ${cogInstruction}`;
           perQuestionSum[qIdx] += numVal;
           if (numVal >= 0.99) correctCount++;
           else wrongCount++;
-          return numVal;
+          return String(numVal).replace('.', ',');
         });
 
         const computedFinal = qCount > 0 ? Math.round((pointSum / qCount) * 100) : 0;
@@ -3454,9 +3463,9 @@ Ketentuan Level Kognitif: ${cogInstruction}`;
           ...scoreCells,
           correctCount,
           wrongCount,
-          Number(pointSum.toFixed(2)),
+          String(Number(pointSum.toFixed(2))).replace('.', ','),
           displayFinal
-        ].join(',');
+        ].join(';');
       });
 
       const pctCells = perQuestionSum.map((sumVal) => {
@@ -3474,9 +3483,9 @@ Ketentuan Level Kognitif: ${cogInstruction}`;
         '""',
         '"Rata-Rata"',
         avgScore
-      ].join(',');
+      ].join(';');
 
-      const csvContent = '\uFEFF' + [headers.join(','), ...rows, summaryRow].join('\n');
+      const csvContent = '\uFEFF' + ['sep=;', headers.join(';'), ...rows, summaryRow].join('\r\n');
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
@@ -3488,6 +3497,168 @@ Ketentuan Level Kognitif: ${cogInstruction}`;
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
       showToast(`Laporan CSV per kolom (${teacher.className}) berhasil diunduh!`, 'success');
+    }
+
+    function exportColumnReportXls(targetTeacherId = null) {
+      const latestStored = readSafeStorage(LOCAL_KEYS.FALLBACK_SESSIONS, []);
+      if (latestStored.length > 0) mergeSessionsByFreshness(latestStored);
+
+      const accessible = getAccessibleTeachers();
+      let useTeacherId = targetTeacherId || reportSelectedTeacherId || getActiveTeacher().id;
+      if (authSession.unlocked && authSession.role === 'class_teacher' && authSession.allowedTeacherId) {
+        useTeacherId = authSession.allowedTeacherId;
+      } else if (!accessible.some((t) => t.id === useTeacherId)) {
+        useTeacherId = accessible[0]?.id || getActiveTeacher().id;
+      }
+
+      const teacher = getTeacherById(useTeacherId);
+      const questions = teacher.questions || [];
+      const qCount = questions.length;
+
+      let list = sessionsData.filter(
+        (s) => s.teacherId === teacher.id || s.className === teacher.className
+      );
+
+      if (list.length === 0) {
+        showToast(`Belum ada data peserta ujian di ${teacher.className} untuk diekspor.`, 'warning');
+        return;
+      }
+
+      list = [...list].sort((a, b) => {
+        const na = parseInt(a.absen, 10);
+        const nb = parseInt(b.absen, 10);
+        if (!isNaN(na) && !isNaN(nb) && na !== nb) return na - nb;
+        return String(a.name || '').localeCompare(String(b.name || ''));
+      });
+
+      const perQuestionSum = new Array(qCount).fill(0);
+      let totalScoreSum = 0;
+
+      const questionThHtml = questions.map((_, idx) =>
+        `<th style="background-color:#1e3a8a;color:#ffffff;font-weight:bold;border:1px solid #94a3b8;padding:8px;text-align:center;">Soal No. ${idx + 1}</th>`
+      ).join('');
+
+      const bodyRowsHtml = list.map((s, idx) => {
+        const scores = getSessionNormalizedItemScores(s, questions);
+        let correctCount = 0;
+        let wrongCount = 0;
+        let pointSum = 0;
+
+        const scoreTds = scores.map((val, qIdx) => {
+          if (val === null || val === undefined) {
+            return `<td style="border:1px solid #cbd5e1;padding:6px;text-align:center;color:#64748b;">-</td>`;
+          }
+          const numVal = Number(val);
+          pointSum += numVal;
+          perQuestionSum[qIdx] += numVal;
+          if (numVal >= 0.99) {
+            correctCount++;
+            return `<td style="border:1px solid #cbd5e1;padding:6px;text-align:center;background-color:#dcfce7;color:#166534;font-weight:bold;">${numVal}</td>`;
+          } else if (numVal > 0) {
+            wrongCount++;
+            return `<td style="border:1px solid #cbd5e1;padding:6px;text-align:center;background-color:#fef3c7;color:#92400e;font-weight:bold;">${numVal}</td>`;
+          } else {
+            wrongCount++;
+            return `<td style="border:1px solid #cbd5e1;padding:6px;text-align:center;background-color:#fee2e2;color:#991b1b;font-weight:bold;">0</td>`;
+          }
+        }).join('');
+
+        const computedFinal = qCount > 0 ? Math.round((pointSum / qCount) * 100) : 0;
+        const displayFinal = s.score !== null && s.score !== undefined ? Number(s.score) : computedFinal;
+        totalScoreSum += displayFinal;
+
+        return `
+          <tr>
+            <td style="border:1px solid #cbd5e1;padding:6px;text-align:center;">${idx + 1}</td>
+            <td style="border:1px solid #cbd5e1;padding:6px;font-weight:bold;">${escapeHtml(s.name || '')}</td>
+            <td style="border:1px solid #cbd5e1;padding:6px;text-align:center;mso-number-format:'\\@';">${escapeHtml(s.absen || '-')}</td>
+            <td style="border:1px solid #cbd5e1;padding:6px;text-align:center;">${escapeHtml(s.className || teacher.className)}</td>
+            ${scoreTds}
+            <td style="border:1px solid #cbd5e1;padding:6px;text-align:center;font-weight:bold;color:#166534;">${correctCount}</td>
+            <td style="border:1px solid #cbd5e1;padding:6px;text-align:center;font-weight:bold;color:#991b1b;">${wrongCount}</td>
+            <td style="border:1px solid #cbd5e1;padding:6px;text-align:center;font-weight:bold;">${Number(pointSum.toFixed(2))}</td>
+            <td style="border:1px solid #cbd5e1;padding:6px;text-align:center;font-weight:bold;background-color:#e0e7ff;color:#1e1b4b;">${displayFinal}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const pctTds = perQuestionSum.map((sumVal) => {
+        const pct = list.length > 0 ? Math.round((sumVal / list.length) * 100) : 0;
+        return `<td style="border:1px solid #94a3b8;padding:7px;text-align:center;font-weight:bold;background-color:#eef2ff;color:#1e3a8a;">${pct}%</td>`;
+      }).join('');
+
+      const avgScore = list.length > 0 ? Math.round(totalScoreSum / list.length) : 0;
+      const totalCols = 8 + qCount;
+
+      const htmlDoc = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="UTF-8" />
+          <!--[if gte mso 9]>
+          <xml>
+            <x:ExcelWorkbook>
+              <x:ExcelWorksheets>
+                <x:ExcelWorksheet>
+                  <x:Name>Laporan Nilai Per Kolom</x:Name>
+                  <x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions>
+                </x:ExcelWorksheet>
+              </x:ExcelWorksheets>
+            </x:ExcelWorkbook>
+          </xml>
+          <![endif]-->
+        </head>
+        <body style="font-family:Calibri,Arial,sans-serif;font-size:11pt;">
+          <table border="1" cellspacing="0" cellpadding="5" style="border-collapse:collapse;width:100%;">
+            <tr>
+              <th colspan="${totalCols}" style="font-size:14pt;font-weight:bold;text-align:left;background-color:#0f172a;color:#ffffff;padding:10px;">
+                LAPORAN NILAI SISWA &amp; ANALISIS BUTIR SOAL PER KOLOM — ${escapeHtml(getTeacherRoomDisplayName(teacher))}
+              </th>
+            </tr>
+            <tr>
+              <td colspan="${totalCols}" style="background-color:#f1f5f9;color:#334155;font-weight:bold;padding:6px;">
+                Paket Ujian: ${escapeHtml(teacher.examTitle)} | Wali Kelas: ${escapeHtml(teacher.teacherName)} | Tanggal Unduh: ${new Date().toLocaleDateString('id-ID')}
+              </td>
+            </tr>
+            <tr>
+              <th style="background-color:#1e3a8a;color:#ffffff;font-weight:bold;border:1px solid #94a3b8;padding:8px;text-align:center;">No</th>
+              <th style="background-color:#1e3a8a;color:#ffffff;font-weight:bold;border:1px solid #94a3b8;padding:8px;text-align:left;">Nama Siswa</th>
+              <th style="background-color:#1e3a8a;color:#ffffff;font-weight:bold;border:1px solid #94a3b8;padding:8px;text-align:center;">No Absen</th>
+              <th style="background-color:#1e3a8a;color:#ffffff;font-weight:bold;border:1px solid #94a3b8;padding:8px;text-align:center;">Kelas</th>
+              ${questionThHtml}
+              <th style="background-color:#065f46;color:#ffffff;font-weight:bold;border:1px solid #94a3b8;padding:8px;text-align:center;">Benar</th>
+              <th style="background-color:#991b1b;color:#ffffff;font-weight:bold;border:1px solid #94a3b8;padding:8px;text-align:center;">Salah</th>
+              <th style="background-color:#0369a1;color:#ffffff;font-weight:bold;border:1px solid #94a3b8;padding:8px;text-align:center;">Total Poin</th>
+              <th style="background-color:#312e81;color:#ffffff;font-weight:bold;border:1px solid #94a3b8;padding:8px;text-align:center;">Nilai Akhir</th>
+            </tr>
+            ${bodyRowsHtml}
+            <tr>
+              <td colspan="4" style="border:1px solid #94a3b8;padding:7px;text-align:right;font-weight:bold;background-color:#e0e7ff;color:#1e1b4b;">
+                Tingkat Ketuntasan (% Benar)
+              </td>
+              ${pctTds}
+              <td colspan="3" style="border:1px solid #94a3b8;padding:7px;text-align:right;font-weight:bold;background-color:#e0e7ff;color:#1e1b4b;">
+                Rata-Rata Kelas:
+              </td>
+              <td style="border:1px solid #94a3b8;padding:7px;text-align:center;font-weight:bold;background-color:#c7d2fe;color:#1e1b4b;">
+                ${avgScore}
+              </td>
+            </tr>
+          </table>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(['\uFEFF' + htmlDoc], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      const safeClassName = String(teacher.className || 'Kelas').replace(/[^a-zA-Z0-9_-]/g, '_');
+      link.download = `Laporan_Nilai_Per_Kolom_${safeClassName}_${new Date().toISOString().slice(0, 10)}.xls`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast(`File Excel (.xls) per kolom (${teacher.className}) berhasil diunduh!`, 'success');
     }
 
     // =========================================================================
@@ -3823,6 +3994,9 @@ Ketentuan Level Kognitif: ${cogInstruction}`;
       document.getElementById('btn-report-export-csv').onclick = () => {
         exportColumnReportCsv(reportSelectedTeacherId);
       };
+      document.getElementById('btn-report-export-xls').onclick = () => {
+        exportColumnReportXls(reportSelectedTeacherId);
+      };
 
       // Anti-cheating listeners
       document.addEventListener('visibilitychange', () => {
@@ -3933,7 +4107,7 @@ Ketentuan Level Kognitif: ${cogInstruction}`;
             allowedTeacherId: null
           };
           document.getElementById('pin-modal').classList.add('hidden');
-          showToast(`Selamat datang di ${getTeacherRoomDisplayName(matchedTeacher)} (${matchedTeacher.teacherName})!`, 'success');
+          showToast('Akses Super Admin dibuka! Anda dapat mengelola semua kelas.', 'success');
           switchView(pendingAdminTarget || 'teacher');
           return;
         }
@@ -4621,6 +4795,10 @@ Ketentuan Level Kognitif: ${cogInstruction}`;
       document.getElementById('btn-export-csv').onclick = () => {
         const targetId = proctorClassFilter !== 'all' ? proctorClassFilter : getActiveTeacher().id;
         exportColumnReportCsv(targetId);
+      };
+      document.getElementById('btn-export-xls').onclick = () => {
+        const targetId = proctorClassFilter !== 'all' ? proctorClassFilter : getActiveTeacher().id;
+        exportColumnReportXls(targetId);
       };
     });
   </script>
